@@ -5,7 +5,6 @@
 #include <dos.h>
 #include <malloc.h>
 #include "platform/dos16/devices.h"
-#include "platform/dos16/palette_expand.h"
 #include "platform/dos16/nibble_expand.h"
 #include "platform/dos16/slot_copy.h"
 
@@ -22,9 +21,15 @@ static int far_block_fits(mygames_kvm_u16 bytes)
     return output.x.bx>=paragraphs;
 }
 #endif
+#ifdef MYSMB_DOS16_TARGET
+int mysmb_dos16_root_initialize_palette_rows(struct mysmb_dos16_root *root,
+    const struct mysmb_dos16_hooks *hooks,mygames_kvm_u16 storage_bytes,
+    int (*present)(void *,const struct mysmb_palette_video_source *))
+#else
 static int initialize(struct mysmb_dos16_root *root,
     const struct mysmb_dos16_hooks *hooks,mygames_kvm_u16 storage_bytes,
     int (*present_rows)(void *,const struct mygames_kvm_video_source *))
+#endif
 {
 #ifdef MYSMB_DOS16_TARGET
     mysmb_u8 __far *pixels;
@@ -32,11 +37,12 @@ static int initialize(struct mysmb_dos16_root *root,
     mysmb_ppu_frame_workspace_bind(&root->ppu_workspace,0);
     mysmb_ppu_frame_end(&root->ppu_view);
     root->ppu_cache_attempted=0U;root->ppu_cache_near=0U;
-    root->ppu_pairs=0;
     root->initialized=0U;
-    root->present_rows=0;root->video_storage_bytes=storage_bytes;
+    root->video_storage_bytes=storage_bytes;
+#ifdef MYSMB_DOS16_TARGET
     root->present_palette_rows=0;
-#ifndef MYSMB_DOS16_TARGET
+#else
+    root->present_rows=0;
     root->should_present=0;
     root->resume_clock=0;
 #endif
@@ -45,20 +51,24 @@ static int initialize(struct mysmb_dos16_root *root,
     root->present_text=0;root->text_mode=0U;
     mysmb_io_control_initialize(&root->control);
     root->audio_available=MYSMB_IO_AUDIO_UNAVAILABLE;
-    if (hooks==0 || hooks->read_input==0 ||
-        (present_rows==0 && hooks->present_video==0) || storage_bytes<256U)return 0;
+    if (hooks==0 || hooks->read_input==0 || storage_bytes<256U)return 0;
 #ifdef MYSMB_DOS16_TARGET
+    if(!present)return 0;
     pixels=(mysmb_u8 __far *)_fmalloc(storage_bytes);
     if (pixels==0) return 0;
     mysmb_ppu_frame_bind_pixels(&root->ppu_frame,pixels);
-
+    root->present_palette_rows=present;
+#else
+    if(!present_rows && !hooks->present_video)return 0;
+    root->present_rows=present_rows;
 #endif
-    root->hooks=*hooks;root->present_rows=present_rows;
+    root->hooks=*hooks;
     mysmb_game_power_on(&root->game);
     mysmb_game_frame_initialize(&root->game_frame);
     root->initialized=1U;
     return 1;
 }
+#ifndef MYSMB_DOS16_TARGET
 int mysmb_dos16_root_initialize(struct mysmb_dos16_root *root,
     const struct mysmb_dos16_hooks *hooks)
 {
@@ -71,16 +81,19 @@ int mysmb_dos16_root_initialize_rows(struct mysmb_dos16_root *root,
     if(present_rows==0)storage_bytes=0U;
     return initialize(root,hooks,storage_bytes,present_rows);
 }
+#endif
 static int read_rows(void *context,mygames_kvm_u16 first,mygames_kvm_u16 rows,
     struct mygames_kvm_video_band *band)
 {
     struct mysmb_dos16_root *root=(struct mysmb_dos16_root *)context;
     if(band==0)return 0;
-    if(!(root->present_palette_rows?
-        mysmb_ppu_frame_slot_rows(&root->ppu_view,root->ppu_frame.pixels,
-            root->video_storage_bytes,first,rows):
-        mysmb_ppu_frame_rows(&root->ppu_view,root->ppu_frame.pixels,
-            root->video_storage_bytes,first,rows)))return 0;
+#ifdef MYSMB_DOS16_TARGET
+    if(!mysmb_ppu_frame_slot_rows(&root->ppu_view,root->ppu_frame.pixels,
+        root->video_storage_bytes,first,rows))return 0;
+#else
+    if(!mysmb_ppu_frame_rows(&root->ppu_view,root->ppu_frame.pixels,
+        root->video_storage_bytes,first,rows))return 0;
+#endif
     band->pixels=root->ppu_frame.pixels;
     band->first=first;band->rows=rows;
     band->width=band->stride=MYSMB_VIDEO_WIDTH;
@@ -88,20 +101,6 @@ static int read_rows(void *context,mygames_kvm_u16 first,mygames_kvm_u16 rows,
     return 1;
 }
 
-static int present_palette(void *context,const struct mygames_kvm_video_source *source)
-{
-    struct mysmb_dos16_root *root=(struct mysmb_dos16_root *)source->context;
-    struct mysmb_palette_video_source view;
-    (void)context;view.rows=*source;view.master_colors=root->video_palette;
-    return root->present_palette_rows(root->hooks.context,&view);
-}
-int mysmb_dos16_root_initialize_palette_rows(struct mysmb_dos16_root *root,
-    const struct mysmb_dos16_hooks *hooks,mygames_kvm_u16 storage_bytes,
-    int (*present)(void *,const struct mysmb_palette_video_source *))
-{
-    if(!present || !initialize(root,hooks,storage_bytes,present_palette))return 0;
-    root->present_palette_rows=present;return 1;
-}
 #ifndef MYSMB_DOS16_TARGET
 void mysmb_dos16_root_bind_video_gate(struct mysmb_dos16_root *root,
     int (*should_present)(void *))
@@ -127,14 +126,15 @@ void mysmb_dos16_root_bind_snapshot(struct mysmb_dos16_root *root,
 }
 static void present_current(struct mysmb_dos16_root *root)
 {
-    struct mygames_kvm_video_frame video;
-    struct mygames_kvm_video_source source;
     struct mysmb_io_input failure;
 #ifdef MYSMB_DOS16_TARGET
     mysmb_u8 __near *near_cache;
     mysmb_u8 __far *decoded;
     mysmb_u8 __far *background;
-    struct mysmb_io_palette_pairs __near *pairs;
+    struct mysmb_palette_video_source source;
+#else
+    struct mygames_kvm_video_frame video;
+    struct mygames_kvm_video_source source;
 #endif
     if(root->text_mode) {
         if(mysmb_text_scene_build_profile(&root->game,root->text_workspace,root->text_frame,25U)) {
@@ -168,31 +168,26 @@ static void present_current(struct mysmb_dos16_root *root)
                 root->ppu_workspace.bg,MYSMB_PPU_BACKGROUND_BYTES,
                 (mysmb_u8 __far *)_fmalloc(MYSMB_PPU_BACKGROUND_SECOND_BYTES),
                 MYSMB_PPU_BACKGROUND_SECOND_BYTES);
-        if(root->present_palette_rows){
-            mysmb_ppu_frame_nibble_bind(&root->ppu_workspace,mysmb_dos16_nibble_expand);
-            mysmb_ppu_frame_slot_rows_bind(&root->ppu_workspace,mysmb_dos16_slot_rows_copy);
-        }else if(root->ppu_workspace.bg) {
-            pairs=(struct mysmb_io_palette_pairs __near *)_nmalloc(sizeof(*pairs));
-            if(pairs) {
-                pairs->valid=0U;root->ppu_pairs=pairs;
-                mysmb_ppu_frame_expansion_bind(&root->ppu_workspace,
-                    mysmb_dos16_palette_expand,pairs);
-            }
-        }
+        mysmb_ppu_frame_nibble_bind(&root->ppu_workspace,mysmb_dos16_nibble_expand);
+        mysmb_ppu_frame_slot_rows_bind(&root->ppu_workspace,mysmb_dos16_slot_rows_copy);
     }
-#endif
-#ifdef MYSMB_DOS16_TARGET
     /* A+B are mandatory for graphical DOS presentation; C is optional. */
-    if(root->present_palette_rows && (!root->ppu_workspace.decoded ||
-        !root->ppu_workspace.bg)) {
+    if(!root->ppu_workspace.decoded || !root->ppu_workspace.bg) {
         failure.buttons=0U;failure.buttons2=0U;failure.requests=MYSMB_IO_REQUEST_EXIT;
         mysmb_io_control_input(&root->control,&failure);
         return;
     }
-#endif
+    mysmb_ppu_frame_palette(&root->game.ppu,root->video_palette);
+    mysmb_ppu_frame_begin(&root->game.ppu,&root->ppu_workspace,&root->ppu_view);
+    source.rows.context=root;source.rows.read_rows=read_rows;
+    source.master_colors=root->video_palette;
+    if(!root->present_palette_rows(root->hooks.context,&source)) {
+        failure.buttons=0U;failure.buttons2=0U;failure.requests=MYSMB_IO_REQUEST_EXIT;
+        mysmb_io_control_input(&root->control,&failure);
+    }
+    mysmb_ppu_frame_end(&root->ppu_view);
+#else
     if(root->present_rows) {
-        if(root->present_palette_rows)
-            mysmb_ppu_frame_palette(&root->game.ppu,root->video_palette);
         mysmb_ppu_frame_begin(&root->game.ppu,&root->ppu_workspace,&root->ppu_view);
         source.context=root;source.read_rows=read_rows;
         if(!root->present_rows(root->hooks.context,&source)) {
@@ -205,6 +200,7 @@ static void present_current(struct mysmb_dos16_root *root)
     mysmb_ppu_frame_build_cached(&root->game.ppu,&root->ppu_frame,&root->ppu_workspace);
     mysmb_game_io_video(&root->ppu_frame,&video);
     root->hooks.present_video(root->hooks.context,&video);
+#endif
 }
 static int capture_snapshot(struct mysmb_dos16_root *root)
 {
@@ -284,8 +280,6 @@ void mysmb_dos16_root_shutdown(struct mysmb_dos16_root *root)
     if (root->initialized==0U) return;
 #ifdef MYSMB_DOS16_TARGET
     mysmb_ppu_frame_end(&root->ppu_view);
-    if(root->ppu_pairs)_nfree((struct mysmb_io_palette_pairs __near *)root->ppu_pairs);
-    root->ppu_pairs=0;
     if(root->ppu_workspace.bg_second)_ffree(root->ppu_workspace.bg_second);
     if(root->ppu_workspace.bg)_ffree(root->ppu_workspace.bg);
     if(root->ppu_workspace.decoded) {

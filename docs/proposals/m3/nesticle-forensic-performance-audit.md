@@ -1612,3 +1612,34 @@ and passed local packaging, including zero candidates in both 8086 ISA
 scans. Mine32 and Mine64 refreshed. No new RDP or DOS/Win16 interactive
 run. Zero ROM nodes or control edges scoped or promoted. Q11 retains the
 PPU comparisons based on S19 evidence.
+
+## S21 admission - DOS palette-row composition
+
+Complete the DOS composition portion of Q04. Keep the palette-row pipeline
+as the sole DOS product graphics path. Full-frame and RGB row output remain
+native fixtures. Preserve the palette callback used by DOS diagnostics and
+frame/cache ordering. Zero ROM scope.
+
+### S21 P1 closure
+
+Both DOS profiles compile only the indexed palette-row root constructor.
+It calls the palette sink directly, preserving its synchronous borrowed
+view and the diagnostic substitution used by the DOS allocation probe.
+Full-frame and RGB row constructors remain in the native test build.
+The similar-issue sweep covered all three constructors, DOS graphics and
+text switching, snapshot presentation, and diagnostic access to the
+palette callback. Production allocation order for A, B and optional C,
+frame gate, clock and audio scheduling retain their existing control flow.
+
+DOS root CODE shrank from 4393 to 3569 bytes in both MZ maps. Object checks
+confirm that the production root no longer references RGB full-frame
+composition, RGB conversion, or the old palette expansion wrapper. The
+historical archive still carries independent expansion sources; final
+retention was not assumed from segment names shared between objects.
+The Accelerated MZ is 848 bytes smaller and the 8086 MZ is 832 bytes smaller.
+
+Both native suites passed 289/289. Both locally configured focused DOS
+root and snapshot pairs passed. Six profiles passed local packaging,
+the native product self-tests passed, and both 8086 inventories reported
+zero newer instruction candidates. No new DOSBox or Win16 interactive
+route and no frame timing measurement. Zero ROM scope or matches.

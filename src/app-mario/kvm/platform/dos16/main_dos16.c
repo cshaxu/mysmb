@@ -76,7 +76,6 @@ static int initialize(void)
     char path[260],directory[260];
     hooks.context=0;
     hooks.read_input=read_input;
-    hooks.present_video=0;
     hooks.submit_audio=submit_audio;
     /* Reserve the device-owned Sound Blaster DMA ring before the root asks
      * DOS for its optional PPU/text/snapshot workspaces.  ISA DMA must use a

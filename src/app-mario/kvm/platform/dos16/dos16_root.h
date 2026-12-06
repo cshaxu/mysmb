@@ -10,7 +10,9 @@
 struct mysmb_dos16_hooks {
     void *context;
     void (*read_input)(void *context, struct mysmb_io_input *input);
+#ifndef MYSMB_DOS16_TARGET
     void (*present_video)(void *context, const struct mygames_kvm_video_frame *frame);
+#endif
     mygames_kvm_u8 (*submit_audio)(void *context, const struct mysmb_io_audio_frame *frame);
 };
 struct mysmb_dos16_root {
@@ -20,7 +22,6 @@ struct mysmb_dos16_root {
     struct mysmb_ppu_frame ppu_frame;
     struct mysmb_ppu_frame_workspace ppu_workspace;
     struct mysmb_ppu_frame_view ppu_view;
-    struct mysmb_io_palette_pairs *ppu_pairs;
     mygames_kvm_u8 ppu_cache_attempted;
     mygames_kvm_u8 ppu_cache_near;
     struct mysmb_dos16_hooks hooks;
@@ -40,13 +41,15 @@ struct mysmb_dos16_root {
     void (*present_text)(void *,const struct mysmb_io_text_frame MYGAMES_KVM_FAR *);
     mygames_kvm_u8 text_mode;
     mygames_kvm_u16 video_storage_bytes;
-    int (*present_rows)(void *,const struct mygames_kvm_video_source *);
+#ifdef MYSMB_DOS16_TARGET
     int (*present_palette_rows)(void *,const struct mysmb_palette_video_source *);
-#ifndef MYSMB_DOS16_TARGET
+#else
+    int (*present_rows)(void *,const struct mygames_kvm_video_source *);
     int (*should_present)(void *);
 #endif
     mygames_kvm_u8 video_palette[MYSMB_VIDEO_PALETTE_COLORS];
 };
+#ifndef MYSMB_DOS16_TARGET
 int mysmb_dos16_root_initialize(struct mysmb_dos16_root *root,
                                 const struct mysmb_dos16_hooks *hooks);
 /* Explicit opt-in;legacy hook layout/full-frame initialization stay valid.
@@ -54,9 +57,11 @@ int mysmb_dos16_root_initialize(struct mysmb_dos16_root *root,
 int mysmb_dos16_root_initialize_rows(struct mysmb_dos16_root *root,
     const struct mysmb_dos16_hooks *hooks,mygames_kvm_u16 storage_bytes,
     int (*present_rows)(void *,const struct mygames_kvm_video_source *));
+#else
 int mysmb_dos16_root_initialize_palette_rows(struct mysmb_dos16_root *root,
     const struct mysmb_dos16_hooks *hooks,mygames_kvm_u16 storage_bytes,
     int (*present)(void *,const struct mysmb_palette_video_source *));
+#endif
 #ifndef MYSMB_DOS16_TARGET
 void mysmb_dos16_root_bind_video_gate(struct mysmb_dos16_root *root,
     int (*should_present)(void *));
