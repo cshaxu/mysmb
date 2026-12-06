@@ -1,25 +1,25 @@
 # Project Status
 
-## M3 T47 S16 Packet
+## M3 T47 S17 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T47 S16, implementation closed. |
+| Identifier Mode | Continuation M3 T47 S17, implementation closed. |
 | Admission And Approval | Owner delegates S5 remediation. |
-| Objective | Give six Mario product profiles one publication definition. |
-| Non-goals | Preserve executable names, validation, explicit input overrides and rollback. |
-| Reference Baseline | 5b2814eb. |
-| Candidate Proposal | [S16 admission](../proposals/m3/nesticle-forensic-performance-audit.md#s16-admission---mario-product-publication-definition). |
-| Files And ABI Surface | Mario build and packaging scripts and packaging contract test. |
+| Objective | Move focused Mario CMake test declarations to their test owners. |
+| Non-goals | Retain target names, compile options, dependencies and test behavior. |
+| Reference Baseline | 00204c78. |
+| Candidate Proposal | [S17 admission](../proposals/m3/nesticle-forensic-performance-audit.md#s17-admission---mario-cmake-test-ownership). |
+| Files And ABI Surface | Mario CMake and the packaging, core tooling and Win32 test declarations. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
-| Verification | Synthetic positive and failure joins, plus real local product publication. |
+| Verification | Compare native test manifests and product commands, build both widths and run native suites. |
 | Expected Markers | Zero ROM scope and additions. Retained 1991/1992 nodes and 4260/4261 edges. |
-| Asset Needs | Existing legacy toolchain, SDK and previously admitted local build inputs. |
-| Reporting Requirements | Record profile validation, rollback and image hash checks. |
-| Stop Conditions | Publication accepts a malformed profile, misbinds a receipt or loses rollback. |
-| Exit Criteria | Contract tests and real six-product publication pass. |
+| Asset Needs | Preconfigured resource-free and owner-local build trees. |
+| Reporting Requirements | Report declarations moved and test/target parity. |
+| Stop Conditions | A missing, changed or duplicate test or altered product build command. |
+| Exit Criteria | Native manifests and commands match, and native suites pass. |
 | Original Owner Request | Set an implementation goal and apply audit fixes. |
-| Similar-Issue Sweep | Product profile list, default input paths, receipt types, DOS stub pairing and packaging callers. |
+| Similar-Issue Sweep | Packaging, core tooling and Windows host test declarations in the Mario build root. |
 
 ## Current Technical Baseline
 
@@ -29,13 +29,6 @@ alternatives stay in DOS adapters. Win16 now publishes after a slow tick batch
 instead of waiting indefinitely for debt to vanish. Research stays unadmitted.
 Historical1992/1992;retained local1991/1992nodes and4260/4261feasible controls
 unchanged,not an end-to-end certificate.
-
-## S9 Closure
-
-Production DOS uses direct gate and save-clock calls. The native test
-substitutes remain. Both native suites and local-resource focused joins
-passed, and six-profile local packaging and 8086 inventory checks passed.
-Console ownership and remaining independent audit remedies are pending.
 
 ## S10 Closure
 
@@ -80,3 +73,9 @@ builder compiled successfully. No game sources changed.
 
 The Mario packager owns the six profile definitions. The packaging contract
 passed on x86 and x64, and six real staged outputs matched installed hashes.
+
+## S17 Closure
+
+Packaging, core tooling and Win32 platform tests have owner-local CMake
+files. Four native manifests and product command lists matched before and
+after. Both resource-free suites passed 289/289.

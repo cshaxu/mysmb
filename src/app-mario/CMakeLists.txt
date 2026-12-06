@@ -211,11 +211,8 @@ target_include_directories(mysmb_app_runtime_options PUBLIC . kvm)
 add_executable(mysmb_app_runtime_options_smoke ${CMAKE_SOURCE_DIR}/test/app-mario/kvm/app/runtime_options_smoke.c)
 target_link_libraries(mysmb_app_runtime_options_smoke PRIVATE mysmb_app_runtime_options)
 add_test(NAME mysmb.app-runtime-options COMMAND mysmb_app_runtime_options_smoke)
-if(WIN32)
-    add_test(NAME mysmb.product-packaging COMMAND ${Python3_EXECUTABLE}
-        ${CMAKE_SOURCE_DIR}/test/app-mario/test_product_packaging.py
-        --output ${CMAKE_CURRENT_BINARY_DIR}/product-packaging-test)
-endif()
+include(${CMAKE_SOURCE_DIR}/test/app-mario/PackagingTests.cmake)
+
 
 # IO contracts have no device or translated-game implementation dependency.
 add_executable(mysmb_io_contract_smoke ${CMAKE_SOURCE_DIR}/test/app-mario/kvm/io/io_contract_smoke.c)
@@ -1159,15 +1156,6 @@ if(MYSMB_OPENNT_CL16)
 endif()
 
 if(WIN32)
-    add_executable(mysmb_presentation_performance
-        ${CMAKE_SOURCE_DIR}/test/app-mario/kvm/platform/dos16/presentation_performance.c ${CMAKE_SOURCE_DIR}/test/app-mario/kvm/ppu/ppu_frame_reference.c)
-    target_link_libraries(mysmb_presentation_performance PRIVATE
-        mysmb_game_snapshot mysmb_game_io mysmb_text_elements mysmb_io_planar_frame)
-    add_test(NAME mysmb.presentation-performance COMMAND mysmb_presentation_performance)
-    add_executable(mysmb_win32_keyboard_smoke ${CMAKE_SOURCE_DIR}/test/app-mario/kvm/platform/win32/win32_keyboard_smoke.c)
-    target_link_libraries(mysmb_win32_keyboard_smoke PRIVATE
-        mygames_win32 mysmb_app_input_mapping)
-    add_test(NAME mysmb.win32-keyboard-smoke COMMAND mysmb_win32_keyboard_smoke)
     if(MYSMB_WIN32_ARCH STREQUAL "host")
         if(CMAKE_SIZEOF_VOID_P EQUAL 8)
             set(MYSMB_WIN32_ARCH "x64")
@@ -1188,50 +1176,6 @@ if(WIN32)
          kvm/platform/win32/audio_snapshot.c
         kvm/platform/win32/audio_snapshot_real.c)
     target_link_libraries(mysmb_win32 PRIVATE mysmb_game_snapshot mysmb_io_snapshot mysmb_text_elements)
-    add_executable(mysmb_win32_snapshot_binding_smoke
-        ${CMAKE_SOURCE_DIR}/test/app-mario/kvm/platform/win32/win32_snapshot_binding_smoke.c kvm/platform/win32/audio_output.c
-        kvm/platform/win32/audio_renderer.c kvm/platform/win32/focus_pause.c
-        kvm/io/file/snapshot_files.c
-        kvm/platform/win32/audio_snapshot.c kvm/platform/win32/audio_snapshot_real.c)
-    add_executable(mysmb_win32_text_switch_smoke WIN32
-        ${CMAKE_SOURCE_DIR}/test/app-mario/kvm/platform/win32/win32_text_switch_smoke.c kvm/platform/win32/audio_output.c
-        kvm/platform/win32/audio_renderer.c kvm/platform/win32/focus_pause.c
-        kvm/io/file/snapshot_files.c
-         kvm/platform/win32/audio_snapshot.c
-        kvm/platform/win32/audio_snapshot_real.c)
-    target_link_libraries(mysmb_win32_text_switch_smoke PRIVATE
-        mygames_win32 mysmb_app_input_mapping mysmb_game_snapshot mysmb_game_io mysmb_text_elements mysmb_io_snapshot user32 gdi32 winmm)
-    target_link_libraries(mysmb_win32_snapshot_binding_smoke PRIVATE
-        mygames_win32 mysmb_app_input_mapping mysmb_game_snapshot mysmb_game_io mysmb_io_support mysmb_text_elements user32 gdi32 winmm)
-    add_test(NAME mysmb.win32-audio-exit COMMAND ${Python3_EXECUTABLE}
-        ${CMAKE_SOURCE_DIR}/test/app-mario/kvm/platform/win32/test_audio_exit.py
-        $<TARGET_FILE:mysmb_win32_snapshot_binding_smoke>)
-    add_executable(mysmb_win32_focus_pause_smoke
-        ${CMAKE_SOURCE_DIR}/test/app-mario/kvm/platform/win32/win32_focus_pause_smoke.c
-        kvm/platform/win32/focus_pause.c)
-    target_include_directories(mysmb_win32_focus_pause_smoke PRIVATE . kvm)
-    target_link_libraries(mysmb_win32_focus_pause_smoke PRIVATE mysmb_core)
-    add_test(NAME mysmb.win32-focus-pause-smoke
-        COMMAND mysmb_win32_focus_pause_smoke)
-    add_executable(mysmb_win32_audio_renderer_smoke
-        ${CMAKE_SOURCE_DIR}/test/app-mario/kvm/platform/win32/win32_audio_renderer_smoke.c
-        kvm/platform/win32/audio_renderer.c)
-    target_include_directories(mysmb_win32_audio_renderer_smoke PRIVATE . kvm)
-    add_test(NAME mysmb.win32-audio-renderer-smoke
-        COMMAND mysmb_win32_audio_renderer_smoke)
-    add_executable(mysmb_win32_audio_output_smoke
-        ${CMAKE_SOURCE_DIR}/test/app-mario/kvm/platform/win32/win32_audio_output_smoke.c
-        kvm/platform/win32/audio_output.c
-        kvm/platform/win32/audio_renderer.c)
-    target_include_directories(mysmb_win32_audio_output_smoke PRIVATE . kvm)
-    target_link_libraries(mysmb_win32_audio_output_smoke PRIVATE mygames_win32 winmm)
-    add_test(NAME mysmb.win32-audio-output-smoke
-        COMMAND mysmb_win32_audio_output_smoke)
-    set_tests_properties(mysmb.win32-audio-output-smoke PROPERTIES
-        SKIP_RETURN_CODE 77)
-    add_custom_target(mysmb_win32_audio_host_integration
-        COMMAND $<TARGET_FILE:mysmb_win32_audio_output_smoke> --device
-        DEPENDS mysmb_win32_audio_output_smoke USES_TERMINAL VERBATIM)
     set_target_properties(mysmb_win32 PROPERTIES
         OUTPUT_NAME "mysmb-win32-${MYSMB_WIN32_ARCH}"
     )
@@ -1452,49 +1396,9 @@ add_test(NAME mysmb.dos16-root-smoke COMMAND mysmb_dos16_root_smoke)
 
 find_package(Python3 COMPONENTS Interpreter REQUIRED)
 
-if(WIN32)
-    # These fixtures exercise a real borrowed/owned Console and a private
-    # desktop. They are deliberately not ordinary CTest cases: a CTest worker
-    # may itself be a ConPTY without the classic Console contract under test.
-    # Keep the lifecycle route named and invocable so it cannot silently become
-    # a build-only executable.
-    add_custom_target(mysmb_win32_host_integration
-        COMMAND ${CMAKE_COMMAND} -E make_directory
-            "${CMAKE_BINARY_DIR}/win32-host-integration"
-        COMMAND ${Python3_EXECUTABLE}
-            "${CMAKE_SOURCE_DIR}/tools/Verify-Win32StartupConsole.py"
-            --product "$<TARGET_FILE:mysmb_win32>"
-            --policy "$<TARGET_FILE:mygames_win32_launch_policy_smoke>"
-            --switch "$<TARGET_FILE:mysmb_win32_text_switch_smoke>"
-            --parent "$<TARGET_FILE:mygames_win32_parent_console_smoke>"
-            --devices "$<TARGET_FILE:mygames_win32_devices_probe>"
-            --output "${CMAKE_BINARY_DIR}/win32-host-integration"
-        DEPENDS mysmb_win32 mygames_win32_launch_policy_smoke
-            mysmb_win32_text_switch_smoke mygames_win32_parent_console_smoke mygames_win32_devices_probe
-        USES_TERMINAL
-        VERBATIM)
-endif()
+include(${CMAKE_SOURCE_DIR}/test/app-mario/kvm/platform/win32/PlatformTests.cmake)
 
-add_test(NAME mysmb.rom-codegen
-         COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/test/app-mario/core/test_smb_rom_codegen.py)
-add_test(NAME mysmb.asm-index
-         COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/test/app-mario/core/test_smb_asm_index.py)
-add_test(NAME mysmb.enemy-data-bindings-synthetic
-         COMMAND ${Python3_EXECUTABLE} -B ${CMAKE_SOURCE_DIR}/test/app-mario/core/test_smb_enemy_data_audit.py)
-add_test(NAME mysmb.boot-codegen
-         COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/test/app-mario/core/test_smb_boot_codegen.py)
-add_test(NAME mysmb.title-codegen
-         COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/test/app-mario/core/test_smb_title_codegen.py)
-add_test(NAME mysmb.platform-purity
-         COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/test/app-mario/kvm/app/test_platform_purity.py)
-add_test(NAME mysmb.static-analysis
-         COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/test/app-mario/core/test_smb_static_analysis.py)
-add_test(NAME mysmb.listing-layout
-         COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/test/app-mario/core/test_smb_listing_layout.py)
-add_test(NAME mysmb.listing-reconcile
-         COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/test/app-mario/core/test_smb_listing_reconcile.py)
-add_test(NAME mysmb.complete-analysis
-         COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/test/app-mario/core/test_smb_complete_analysis.py)
+include(${CMAKE_SOURCE_DIR}/test/app-mario/core/ToolingTests.cmake)
 
 if(MYSMB_ROM_PATH)
     add_test(NAME mysmb.music-header-table

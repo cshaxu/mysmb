@@ -1467,3 +1467,28 @@ default-layout path to an isolated directory and matched installed SHA-256.
 This tooling change has no game source or installed executable delta.
 Zero ROM scope, with no new node or edge matches. Q13 CMake test ownership
 remains open.
+
+## S17 admission - Mario CMake test ownership
+
+Move the packaging tests, core tooling checks and Windows device fixtures
+to their corresponding test directories using same-scope CMake includes.
+Preserve source paths, output locations, conditional discovery and host
+integration entry points. Compare build commands and complete CTest
+registration before and after. Zero ROM scope.
+
+### S17 P1 closure
+
+Packaging, core tooling and Win32 device declarations now reside with
+their tests. Same-scope includes preserve relative production source paths,
+target names, executable paths and host integration entry points. Optional
+owner-local data binding stays at its existing join pending migration of
+the broader resource-dependent test block. Other unrelated test owners
+were left in place.
+
+The coordinator compared complete test records by name, command and
+properties, ignoring CMake backtrace locations. On both widths the
+resource-free trees matched all 289 entries and locally configured trees
+matched all 321. The effective Mario product build commands were
+byte-identical in all four trees. Ninja had no native rebuild work and
+the resource-free suites passed 289/289 each. Existing executable contents
+and ROM-match scope are unchanged.
