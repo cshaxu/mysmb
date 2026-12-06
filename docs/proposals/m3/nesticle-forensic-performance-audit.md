@@ -1531,3 +1531,49 @@ All six Mario EXEs rebuilt and passed local packaging. Both 8086 scans
 reported zero candidates. Mine32 and Mine64 refreshed. No DOS/Win16
 interactive or RDP run was performed. No ROM scope or new matches.
 Indexed encoding and PPU cache generation remain independent Q11 items.
+
+## S19 admission - Indexed and PPU cache evaluation
+
+Evaluate the remaining Q11 short circuits. Compare indexed encoding work for
+stable and changing frames with synthetic data. Audit where PPU generations
+would need to survive mutation, rebinding and restore. Preserve existing
+host writes. Zero ROM scope.
+
+### S19 P1 audit result
+
+A synthetic 80x25 probe on x86 and x64 compared complete indexed conversion,
+row reuse, cell reuse and an attribute lookup. It used the production CP437
+mapping and compared the complete CHAR_INFO output byte-for-byte across
+stable frames, two locally changed rows and global foreground changes. Both
+widths matched in all cases. Two runs of 12,000 iterations per case measured:
+
+| Scene | Full conversion | Row reuse | Cell reuse | Attribute lookup |
+| --- | ---: | ---: | ---: | ---: |
+| Stable | 9.7–11.9 us | 0.42–2.92 us | 2.72–3.52 us | 4.31–7.53 us |
+| Local change | 11.1–12.5 us | 1.01–4.24 us | 3.32–3.89 us | 5.19–6.60 us |
+| Whole frame change | 10.0–12.8 us | 10.55–12.45 us | 11.96–14.64 us | 5.47–6.49 us |
+
+These figures exclude the host write and include synthetic mutations. Row
+or cell reuse requires a logical snapshot of 6,000 bytes at 80x25 or 12,000
+bytes at 80x50. Row reuse is faster on stable scenes but can lose on broad
+changes. A 512-byte Win32 attribute table improves every class measured and
+needs invalidation only when its effective indexed mapping changes. Queue
+that implementation within T47. Retain every host write. Canonical palette
+regeneration cost under 0.21 us in the probe, with limited independent gain.
+
+PPU scope review found direct nametable writes in boot initialization and
+runtime address writes, whole-game reset in boot, and bulk replacement in
+snapshot restore. Win32, Win16 and DOS call the same snapshot
+restore. The public PPU state lets tests and direct callers update bytes
+without a mutation API. Cache bind separately invalidates prior storage.
+The cache also depends on CHR binding and backing size, the visible pattern
+bank and background visibility. Palette and scrolling are consumed when
+compositing the cached indices, so a version for the final scene would be
+too broad. Keep the 2 KiB byte comparison and row comparisons. Callers with a
+bounded immutable view already prepare once per view. A generation replacing
+the comparison would require a closed mutation API, explicit reset/load
+epochs and DOS measurements at each writer. This audit did not measure a DOS
+PPU timing benefit and authorizes no such shortcut.
+
+Zero ROM scope. This S changed audit and ledger records only. No products
+were rebuilt or republished.
