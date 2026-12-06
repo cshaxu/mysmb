@@ -81,6 +81,38 @@ size_t mygames_win32_console_vt_encode(const struct mygames_kvm_text_frame *fram
     return count;
 }
 
+size_t mygames_win32_console_vt_prepare(struct mygames_win32_text_console *console,
+    const struct mygames_kvm_text_frame *frame,unsigned short width,unsigned short height)
+{
+    struct mygames_win32_vt_input *input=&console->text.vt;
+    unsigned short y;
+    size_t span=(size_t)width*sizeof(input->cells[0]);
+    if(!console->terminal_output || !mygames_kvm_text_valid(frame) || !width ||
+        width>80U || width>frame->columns || !height || height>console->rows ||
+        height>50U || height>frame->rows) {
+        console->vt_count=0U;
+        return 0U;
+    }
+    if(console->vt_count && input->width==width && input->height==height &&
+        input->source_colors==frame->source_colors &&
+        (frame->source_colors!=1U || !memcmp(input->colors,frame->colors,sizeof(input->colors)))) {
+        for(y=0U;y<height;++y)
+            if(memcmp(input->cells+y*width,frame->cells+y*frame->stride,span))break;
+        if(y==height)return console->vt_count;
+    }
+
+    console->vt_count=mygames_win32_console_vt_encode(frame,width,height,
+        console->terminal_output,mygames_win32_console_vt_capacity(console->rows));
+    if(console->vt_count) {
+        input->width=width;input->height=height;
+        input->source_colors=frame->source_colors;
+        if(frame->source_colors==1U)CopyMemory(input->colors,frame->colors,sizeof(input->colors));
+        for(y=0U;y<height;++y)
+            CopyMemory(input->cells+y*width,frame->cells+y*frame->stride,span);
+    }
+    return console->vt_count;
+}
+
 static int mygames_win32_terminal_present(struct mygames_win32_text_console *console,
     const struct mygames_kvm_text_frame *frame)
 {
@@ -95,8 +127,7 @@ static int mygames_win32_terminal_present(struct mygames_win32_text_console *con
     if(width>frame->columns)width=frame->columns;
     if(height>MYGAMES_KVM_TEXT_FRAME_ROWS(frame))height=MYGAMES_KVM_TEXT_FRAME_ROWS(frame);
     if(!width || !height)return MYGAMES_WIN32_CONSOLE_DEFER;
-    count=mygames_win32_console_vt_encode(frame,width,height,out,
-        mygames_win32_console_vt_capacity(console->rows));
+    count=mygames_win32_console_vt_prepare(console,frame,(unsigned short)width,(unsigned short)height);
     if(!count)return MYGAMES_WIN32_CONSOLE_LOST;
     if(!WriteConsoleW(console->output,out,count,&written,NULL))
         return mygames_win32_console_write_failure(console);
@@ -114,6 +145,7 @@ int mygames_win32_console_present_frame(struct mygames_win32_text_console *conso
     if(!mygames_kvm_text_valid(frame) || frame->columns>80U ||
         frame->rows>console->rows)return MYGAMES_WIN32_CONSOLE_LOST;
     if(console->vt_output)return mygames_win32_terminal_present(console,frame);
+    console->vt_count=0U;
     if(frame->source_colors==1U && (!console->colors_valid ||
         memcmp(console->colors,frame->colors,sizeof(console->colors))!=0)) {
         mygames_win32_console_palette(console,frame->colors,1U);
@@ -125,15 +157,15 @@ int mygames_win32_console_present_frame(struct mygames_win32_text_console *conso
     }
     for(y=0U;y<frame->rows;++y)for(x=0U;x<frame->columns;++x) {
         i=(unsigned short)(y*80U+x);
-        console->cells[i].Char.UnicodeChar=(WCHAR)mygames_kvm_text_glyph_unicode(frame->cells[y*frame->stride+x].character);
-        if(console->cells[i].Char.UnicodeChar==0U)return MYGAMES_WIN32_CONSOLE_LOST;
-        console->cells[i].Attributes=(WORD)(console->fallback_colors[
+        console->text.indexed[i].Char.UnicodeChar=(WCHAR)mygames_kvm_text_glyph_unicode(frame->cells[y*frame->stride+x].character);
+        if(console->text.indexed[i].Char.UnicodeChar==0U)return MYGAMES_WIN32_CONSOLE_LOST;
+        console->text.indexed[i].Attributes=(WORD)(console->fallback_colors[
             frame->cells[y*frame->stride+x].foreground&15U]|(console->fallback_colors[
             frame->cells[y*frame->stride+x].background&15U]<<4U));
     }
     size.X=80;size.Y=(SHORT)console->rows;origin.X=origin.Y=0;
     view.Left=view.Top=0;view.Right=(SHORT)(frame->columns-1U);view.Bottom=(SHORT)(frame->rows-1U);
-    if(!WriteConsoleOutputW(console->output,console->cells,size,origin,&view))
+    if(!WriteConsoleOutputW(console->output,console->text.indexed,size,origin,&view))
         return mygames_win32_console_write_failure(console);
     console->output_failures=0U;
     if(view.Left==0 && view.Top==0 && view.Right==(SHORT)(frame->columns-1U) && view.Bottom==(SHORT)(frame->rows-1U))

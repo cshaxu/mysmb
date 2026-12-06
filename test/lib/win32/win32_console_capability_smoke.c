@@ -11,6 +11,39 @@
     } \
 } while (0)
 
+static int vt_cache(void)
+{
+    static struct mygames_win32_text_console console;
+    static WCHAR stream[160],expected[160];
+    static struct mygames_kvm_text_cell cells[6]={
+        {'A',1,2},{'B',1,2},{'x',1,2},{'C',1,2},{'D',1,2},{'y',1,2}};
+    static unsigned long colors[16]={0U,0x112233UL,0x445566UL};
+    struct mygames_kvm_text_frame frame={cells,2U,2U,3U,6U,1U,colors};
+    size_t count;
+
+    console.rows=25U;console.terminal_output=stream;
+    count=mygames_win32_console_vt_encode(&frame,2U,2U,expected,160U);
+    CHECK(count && mygames_win32_console_vt_prepare(&console,&frame,2U,2U)==count);
+    CHECK(!memcmp(stream,expected,count*sizeof(WCHAR)));
+    /* A marker in the output makes the hit visible independently of bytes. */
+    stream[0]=L'!';
+    cells[2].character='z'; /* Row padding has no presentation meaning. */
+    CHECK(mygames_win32_console_vt_prepare(&console,&frame,2U,2U)==count && stream[0]==L'!');
+    cells[3].character='X';
+    CHECK(mygames_win32_console_vt_prepare(&console,&frame,2U,2U)==count && stream[0]==27U);
+    CHECK(memcmp(stream,expected,count*sizeof(WCHAR)));
+    colors[1]=0xeeeeeeUL;
+    count=mygames_win32_console_vt_encode(&frame,2U,2U,expected,160U);
+    CHECK(count && mygames_win32_console_vt_prepare(&console,&frame,2U,2U)==count);
+    CHECK(!memcmp(stream,expected,count*sizeof(WCHAR)));
+    frame.source_colors=0U;
+    count=mygames_win32_console_vt_encode(&frame,1U,2U,expected,160U);
+    CHECK(count && mygames_win32_console_vt_prepare(&console,&frame,1U,2U)==count);
+    CHECK(!memcmp(stream,expected,count*sizeof(WCHAR)));
+    CHECK(!mygames_win32_console_vt_prepare(&console,&frame,0U,2U) && !console.vt_count);
+    return 0;
+}
+
 int main(void)
 {
     size_t compact;
@@ -60,6 +93,7 @@ int main(void)
     CHECK(!memcmp(output,canonical_expected,count*sizeof(WCHAR)));
     frame_cells[0].character=0x80U;
     CHECK(mygames_win32_console_vt_encode(&frame,1U,1U,output,256U)>0U);
+    CHECK(!vt_cache());
     puts("console policy and VT presentation branches passed");
     return 0;
 }

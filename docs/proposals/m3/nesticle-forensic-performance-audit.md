@@ -1492,3 +1492,42 @@ matched all 321. The effective Mario product build commands were
 byte-identical in all four trees. Ninja had no native rebuild work and
 the resource-free suites passed 289/289 each. Existing executable contents
 and ROM-match scope are unchanged.
+
+## S18 admission - Reuse Win32 VT encoding
+
+Implement the VT encoding part of Q11 using exact comparison of the
+visible cell rectangle and its RGB palette. Keep the native write on
+every presentation so host repaint or restore cannot expose stale cells.
+Compare full streams and quantify work and memory on cache hits. Indexed
+encoding and PPU generation tracking remain independent. Zero ROM scope.
+
+### S18 P1 closure
+
+The shared VT encoder compares the visible logical cells, clipping size,
+and active palette before reusing the last encoding. Its snapshot uses the
+existing storage for the mutually exclusive indexed path. The session
+retains one additional count field. Both routes preserve every host write.
+Indexed output invalidates the shared workspace and opening a new console
+invalidates the count. A failed encoding cannot be reused. The native
+write failure and resize path retain their existing behavior.
+
+The owner test checks unchanged input, padded stride, changed visible
+glyph, palette-only changes, clipped width, canonical colors and invalid
+geometry. The actual-console fixtures cover both presenters and device
+lifetimes. The sweep found one VT stream owner shared by Mario and Mine
+and checked backend selection, close/open, suspend/resume and host write
+paths. Both native suites passed 289/289 and the full private-desktop
+suites passed on both widths. The first x64 maximized classic probe failed
+to reattach the parent once. It passed the full rerun with no code changes.
+
+A 2000-iteration 80x25 encoding-only probe measured x64 stable frames
+at 0.34 to 0.44 us versus 52 to 57 us for full encoding, and x86 stable
+frames at 2.0 to 3.1 us versus 95 to 124 us. Changing the last visible
+cell every frame measured approximately 54 to 61 us on x64 and 120 to
+139 us on x86. A miss adds comparison and snapshot work. These timings
+exclude the Console API write and do not measure game frame rate.
+
+All six Mario EXEs rebuilt and passed local packaging. Both 8086 scans
+reported zero candidates. Mine32 and Mine64 refreshed. No DOS/Win16
+interactive or RDP run was performed. No ROM scope or new matches.
+Indexed encoding and PPU cache generation remain independent Q11 items.

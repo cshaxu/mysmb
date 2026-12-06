@@ -7,6 +7,9 @@
  * presentation formatting: it neither opens a device nor writes a handle. */
 size_t mygames_win32_console_vt_encode(const struct mygames_kvm_text_frame *frame,
     unsigned int width,unsigned int height,WCHAR *out,size_t capacity);
+/* Reuse the encoded stream only for an identical borrowed frame rectangle. */
+size_t mygames_win32_console_vt_prepare(struct mygames_win32_text_console *console,
+    const struct mygames_kvm_text_frame *frame,unsigned short width,unsigned short height);
 int mygames_win32_console_present_frame(struct mygames_win32_text_console *console,
     const struct mygames_kvm_text_frame *frame);
 void mygames_win32_console_initialize_indexed(struct mygames_win32_text_console *console);

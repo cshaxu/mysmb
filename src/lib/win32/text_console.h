@@ -5,6 +5,12 @@
 #include "kvm/pointer.h"
 #include "win32/input.h"
 #include "win32/text_console_policy.h"
+struct mygames_win32_vt_input {
+    struct mygames_kvm_text_cell cells[4000];
+    unsigned long colors[16];
+    unsigned short width,height;
+    unsigned char source_colors;
+};
 struct mygames_win32_text_console {
     struct mygames_kvm_pointer pointer;
     HANDLE input,output;
@@ -25,7 +31,11 @@ struct mygames_win32_text_console {
     unsigned char colors_valid;
     unsigned long colors[16];
     unsigned char fallback_colors[16];
-    CHAR_INFO cells[4000];
+    size_t vt_count;
+    union {
+        CHAR_INFO indexed[4000];
+        struct mygames_win32_vt_input vt;
+    } text;
 };
 int mygames_win32_text_console_open(struct mygames_win32_text_console *console,
     HWND owner);
