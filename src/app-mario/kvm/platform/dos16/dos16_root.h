@@ -31,7 +31,9 @@ struct mysmb_dos16_root {
     mygames_kvm_u8 snapshot_fingerprint[16];
     void (*reset_output)(void *context);
     void *reset_context;
+#ifndef MYSMB_DOS16_TARGET
     void (*resume_clock)(void *);
+#endif
     struct mysmb_text_scene_workspace MYGAMES_KVM_FAR *text_workspace;
     struct mysmb_io_text_frame MYGAMES_KVM_FAR *text_frame;
     int (*set_mode)(void *,mygames_kvm_u8);
@@ -40,7 +42,9 @@ struct mysmb_dos16_root {
     mygames_kvm_u16 video_storage_bytes;
     int (*present_rows)(void *,const struct mygames_kvm_video_source *);
     int (*present_palette_rows)(void *,const struct mysmb_palette_video_source *);
+#ifndef MYSMB_DOS16_TARGET
     int (*should_present)(void *);
+#endif
     mygames_kvm_u8 video_palette[MYSMB_VIDEO_PALETTE_COLORS];
 };
 int mysmb_dos16_root_initialize(struct mysmb_dos16_root *root,
@@ -53,10 +57,14 @@ int mysmb_dos16_root_initialize_rows(struct mysmb_dos16_root *root,
 int mysmb_dos16_root_initialize_palette_rows(struct mysmb_dos16_root *root,
     const struct mysmb_dos16_hooks *hooks,mygames_kvm_u16 storage_bytes,
     int (*present)(void *,const struct mysmb_palette_video_source *));
+#ifndef MYSMB_DOS16_TARGET
 void mysmb_dos16_root_bind_video_gate(struct mysmb_dos16_root *root,
     int (*should_present)(void *));
+#endif
 void mysmb_dos16_root_step(struct mysmb_dos16_root *root);
+#ifndef MYSMB_DOS16_TARGET
 void mysmb_dos16_root_bind_clock(struct mysmb_dos16_root *root,void (*resume)(void *));
+#endif
 void mysmb_dos16_root_shutdown(struct mysmb_dos16_root *root);
 void mysmb_dos16_root_bind_snapshot(struct mysmb_dos16_root *root,
     struct mysmb_snapshot_store *store,void (*reset_output)(void *),void *context);

@@ -1212,3 +1212,28 @@ The same environment also produced no receipt in the 45-second control run
 with the previously accepted 86w. Therefore fresh Win16 interactive evidence
 is unavailable. Build, MZ/NE binding and ISA evidence are recorded separately.
 The Q01 DOS removal is complete. Q04 direct calls remain a separate change.
+
+## S9 admission - DOS frame gate and save clock
+
+Implement Q04 for the two fixed DOS device operations. Keep native test
+substitutes and the synchronous band producer interface. Preserve the
+location of the publication decision relative to the tick and audio, and
+reset the clock after file I/O even when a load is rejected. The archived
+legacy tools, SDK and previously admitted owner ROM remain local build
+inputs. No new game resources, rule changes or ROM-node scope.
+
+### S9 P1 closure
+
+Production DOS root calls the device frame gate after the game tick and
+before audio submission. Save and both successful and failed load paths
+resume the device clock at the original point. Removed both production
+function pointers and main's forwarding wrappers. The native root fixtures
+retain their explicit substitutes, and the synchronous renderer callbacks
+retain their existing ownership. No ROM logic changed.
+
+Both native suites passed 288/288. Both local-resource focused root and
+snapshot pairs passed, including successful/failed load clock checks.
+All six product profiles were refreshed and packaged locally. Both Win32
+product self-tests passed. Both 8086 inventories reported zero candidates.
+The DOS executable byte counts fall from 347,783 to 347,479 for Accelerated.
+No runtime performance claim is made.

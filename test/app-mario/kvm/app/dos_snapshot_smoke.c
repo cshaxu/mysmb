@@ -110,14 +110,14 @@ int main(int argc,char **argv)
     if(root.game.frame_number!=i || host.clocks!=1U)return 22;
     for(i=0U;i<50U;++i)mysmb_dos16_root_step(&root);
     host.requests=MYSMB_IO_REQUEST_LOAD;mysmb_dos16_root_step(&root);
-    if(host.resets!=1U || mysmb_game_is_paused(&root.game) || root.text_mode!=1U)return 10;
+    if(host.resets!=1U || host.clocks!=2U || mysmb_game_is_paused(&root.game) || root.text_mode!=1U)return 10;
     mysmb_game_snapshot_capture(&root.game,&actual,root.snapshot_fingerprint);
     memset(actual.payload+MYSMB_SNAPSHOT_CORE_BYTES,0,MYSMB_SNAPSHOT_AUDIO_BYTES);
     if(memcmp(&expected,&actual,sizeof(actual)))return 11;
     sprintf(path,"%s/mysmb.sav",argv[1]);remove(path);
     i=(unsigned int)root.game.frame_number;host.requests=MYSMB_IO_REQUEST_LOAD;
     mysmb_dos16_root_step(&root);
-    if(root.game.frame_number!=i+1U || host.resets!=1U)return 12;
+    if(root.game.frame_number!=i+1U || host.resets!=1U || host.clocks!=3U)return 12;
     sprintf(path,"%s/mysmb.log",argv[1]);remove(path);
     /* Exercise the documented delete/rename interruption boundary: after
      * deletion,a missing candidate cannot be renamed and the old slot is gone.

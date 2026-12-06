@@ -36,8 +36,11 @@ static int initialize(struct mysmb_dos16_root *root,
     root->initialized=0U;
     root->present_rows=0;root->video_storage_bytes=storage_bytes;
     root->present_palette_rows=0;
+#ifndef MYSMB_DOS16_TARGET
     root->should_present=0;
-    root->snapshot_store=0;root->reset_output=0;root->reset_context=0;root->resume_clock=0;
+    root->resume_clock=0;
+#endif
+    root->snapshot_store=0;root->reset_output=0;root->reset_context=0;
     root->text_workspace=0;root->text_frame=0;root->set_mode=0;
     root->present_text=0;root->text_mode=0U;
     mysmb_io_control_initialize(&root->control);
@@ -99,9 +102,11 @@ int mysmb_dos16_root_initialize_palette_rows(struct mysmb_dos16_root *root,
     if(!present || !initialize(root,hooks,storage_bytes,present_palette))return 0;
     root->present_palette_rows=present;return 1;
 }
+#ifndef MYSMB_DOS16_TARGET
 void mysmb_dos16_root_bind_video_gate(struct mysmb_dos16_root *root,
     int (*should_present)(void *))
 {if(root)root->should_present=should_present;}
+#endif
 
 void mysmb_dos16_root_bind_text(struct mysmb_dos16_root *root,
     struct mysmb_text_scene_workspace MYGAMES_KVM_FAR *workspace,
@@ -210,15 +215,26 @@ static int capture_snapshot(struct mysmb_dos16_root *root)
     memset(staged->payload+MYSMB_SNAPSHOT_CORE_BYTES,0,MYSMB_SNAPSHOT_AUDIO_BYTES);
     return 1;
 }
+#ifndef MYSMB_DOS16_TARGET
 void mysmb_dos16_root_bind_clock(struct mysmb_dos16_root *root,void (*resume)(void *))
 {root->resume_clock=resume;}
+#endif
+static void resume_snapshot_clock(struct mysmb_dos16_root *root)
+{
+#ifdef MYSMB_DOS16_TARGET
+    (void)root;
+    mysmb_dos16_devices_resume_clock();
+#else
+    if(root->resume_clock)root->resume_clock(root->reset_context);
+#endif
+}
 static int snapshot_request(struct mysmb_dos16_root *root,mygames_kvm_u8 requests)
 {
     const struct mysmb_io_snapshot *candidate;
     if(!root->snapshot_store)return 0;
     if(requests&MYSMB_IO_REQUEST_LOAD){
         candidate=mysmb_snapshot_load(root->snapshot_store,root->snapshot_fingerprint);
-        if(root->resume_clock)root->resume_clock(root->reset_context);
+        resume_snapshot_clock(root);
         if(!candidate)return 0;
         if(!mysmb_game_snapshot_restore(&root->game,candidate)){
             root->snapshot_store->files.log(root->snapshot_store->files.context,
@@ -232,7 +248,7 @@ static int snapshot_request(struct mysmb_dos16_root *root,mygames_kvm_u8 request
         candidate=0;
         if(capture_snapshot(root))candidate=&root->snapshot_store->staging;
         (void)mysmb_snapshot_save(root->snapshot_store,candidate);
-        if(root->resume_clock)root->resume_clock(root->reset_context);
+        resume_snapshot_clock(root);
         return 1;
     }
     return 0;
@@ -253,8 +269,12 @@ void mysmb_dos16_root_step(struct mysmb_dos16_root *root)
     if (mysmb_game_startup_step(&root->game,1U)==0U) return;
     mysmb_game_io_input(&decoded,&input);
     mysmb_game_tick(&root->game,&input,&root->game_frame);
+#ifdef MYSMB_DOS16_TARGET
+    if(mysmb_dos16_devices_should_present())present_current(root);
+#else
     if(root->should_present==0 ||
         root->should_present(root->hooks.context))present_current(root);
+#endif
     mysmb_game_io_audio(&root->game,&root->audio_frame);
     if (root->hooks.submit_audio!=0)
         root->audio_available=root->hooks.submit_audio(root->hooks.context,&root->audio_frame);

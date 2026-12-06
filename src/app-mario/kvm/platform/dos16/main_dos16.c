@@ -41,8 +41,6 @@ static void read_input(void *context, struct mysmb_io_input *input)
     (void)context;
     mysmb_dos16_devices_input(input);
 }
-static int should_present(void *context)
-{(void)context;return mysmb_dos16_devices_should_present();}
 static int present_rows(void *context,const struct mysmb_palette_video_source *indexed)
 {
     mygames_kvm_u16 first;
@@ -65,8 +63,6 @@ static void reset_output(void *context)
 {
     (void)context;mysmb_dos16_devices_after_load();
 }
-static void resume_clock(void *context)
-{(void)context;mysmb_dos16_devices_resume_clock();}
 static int set_mode(void *context,mygames_kvm_u8 text)
 {(void)context;return mysmb_dos16_devices_mode(text);}
 static void present_text(void *context,const struct mysmb_io_text_frame MYGAMES_KVM_FAR *frame)
@@ -93,8 +89,6 @@ static int initialize(void)
         (mygames_kvm_u16)sizeof(struct runtime_storage),present_rows)) {
         mysmb_dos16_devices_close();return 0;
     }
-    mysmb_dos16_root_bind_clock(&root,resume_clock);
-    mysmb_dos16_root_bind_video_gate(&root,should_present);
     /* Graphics borrows4096 bytes and submits them directly.  Text and the
      * single on-demand snapshot transaction occupy disjoint suffixes of the
      * same required root allocation; no scaled or planar scratch is needed. */
