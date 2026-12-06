@@ -1,25 +1,25 @@
 # Project Status
 
-## M3 T47 S6 Packet
+## M3 T47 S7 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T47 S6, implementation closed. |
+| Identifier Mode | Continuation M3 T47 S7, implementation closed. |
 | Admission And Approval | Owner delegates S5 remediation. |
-| Objective | Fix Q03 publication rollback and acceptance checks. |
-| Non-goals | Tooling only. |
-| Reference Baseline | f75f6bdf. |
-| Candidate Proposal | [S6 admission](../proposals/m3/nesticle-forensic-performance-audit.md#s6-admission---publication-and-acceptance-checks). |
-| Files And ABI Surface | Packaging, ISA and Win16 validation tooling and focused tests. |
+| Objective | Implement Q10 Mine elapsed-time advance. |
+| Non-goals | Mine timer only. |
+| Reference Baseline | 00135294. |
+| Candidate Proposal | [S7 admission](../proposals/m3/nesticle-forensic-performance-audit.md#s7-admission---mine-elapsed-time-short-circuit). |
+| Files And ABI Surface | Mine core/session and their tests. |
 | Applicable Rules | Execution, architecture and documentation rules. |
-| Verification | Synthetic publication failure and optimized Python checks. |
+| Verification | Mine timer bounds, wraparound, dirty state and native/legacy builds. |
 | Expected Markers | Scope and expected additions zero. Historical 1992/1992, retained 1991/1992 nodes and 4260/4261 edges. |
-| Asset Needs | Neutral fixtures only. |
-| Reporting Requirements | Record rollback, error paths and test results. |
-| Stop Conditions | Any inconsistent publication or silently bypassed check prevents closure. |
-| Exit Criteria | Focused tests and governance gate pass. |
+| Asset Needs | Mine test fixtures and existing compiler/SDK. |
+| Reporting Requirements | Record preserved timer semantics and platform tests. |
+| Stop Conditions | Timer or redraw mismatch prevents closure. |
+| Exit Criteria | Mine build/test and governance checks pass. |
 | Original Owner Request | Set an implementation goal and apply audit fixes. |
-| Similar-Issue Sweep | Review all six destinations and release acceptance assertions. |
+| Similar-Issue Sweep | Check every session update and direct caller of the old timer API. |
 
 ## Current Technical Baseline
 
@@ -44,3 +44,7 @@ Previously planned research remains unadmitted.
 ## S6 Closure
 
 Publication rollback, locked-target integration and optimized Python checks passed.
+
+## S7 Closure
+
+Mine timer uses a bounded advance. Both native suites passed 29/29. The Mine hybrid compiled, linked and passed binding.

@@ -31,7 +31,7 @@ void mine_new(Mine *game,int width,int height,int bombs,unsigned long seed);
 void mine_mark(Mine *game,int x,int y);
 void mine_reveal(Mine *game,int x,int y);
 void mine_chord(Mine *game,int x,int y);
-void mine_second(Mine *game);
+void mine_advance_time(Mine *game, unsigned long seconds);
 int mine_count_bombs(const Mine *game,int x,int y);
 int mine_sprite(const Mine *game,int x,int y);
 #endif

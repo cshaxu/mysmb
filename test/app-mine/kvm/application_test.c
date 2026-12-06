@@ -69,7 +69,10 @@ int main(void)
     }}
     mine_session_init(&s,1,0);mine_session_update(&s,0xfffffff0UL);
     a->game.started=1;mine_session_update(&s,0x3d8UL);CHECK(a->game.seconds==1);
+    a->dirty=0;mine_session_update(&s,0x6c7UL);CHECK(a->game.seconds==1&&!a->dirty);
+    mine_session_update(&s,0x7c0UL);CHECK(a->game.seconds==2&&a->dirty);
     mine_session_update(&s,2000000UL);CHECK(a->game.seconds==999);
+    a->dirty=0;mine_session_update(&s,3000000UL);CHECK(a->game.seconds==999&&!a->dirty);
     key(MYGAMES_KVM_KEY_ESCAPE);CHECK(a->quit);
     key(MYGAMES_KVM_KEY_Q);CHECK(a->quit);
     printf("application checks=%d failures=%d\n",checks,failures);return failures?1:0;

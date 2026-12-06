@@ -48,8 +48,7 @@ void mine_session_update(MineSession *s,unsigned long now)
     elapsed=(now-s->last_second)&0xffffffffUL;
     if(elapsed>=1000UL){
         s->last_second=now-elapsed%1000UL;
-        elapsed/=1000UL;if(elapsed>999UL)elapsed=999UL;
-        while(elapsed--)mine_second(&s->app.game);
+        mine_advance_time(&s->app.game,elapsed/1000UL);
     }
     if(old!=s->app.game.seconds)s->app.dirty=1;
 }

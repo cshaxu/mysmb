@@ -1150,3 +1150,23 @@ ISA tests passed four cases including malformed NE input under Python -O.
 The Win16 probe rejected missing configured input under Python -O with an
 explicit exit. Its device, timeout and receipt checks now execute under -O.
 This tooling-only change used synthetic files and did not rebuild a game.
+
+## S7 admission - Mine elapsed-time short circuit
+
+Implement Q10 in Mine core/session only. Replace repeated one-second
+advances with an elapsed-count operation. Keep tick wrap and remainder in
+the session and saturation/game-state decisions in the rules owner. Verify
+native Mine and shared libraries with tests and build the existing 16-bit
+profile with the local Win16 SDK. Zero ROM scope.
+
+### S7 P1 closure
+
+Q10 complete. Mine session preserves its unsigned 32-bit clock delta and
+subsecond remainder. The core now advances elapsed seconds with one
+bounded addition and owns inactive, finished and capped states. The former
+one-second API had no other production caller. Tests cover zero, positive and
+large elapsed values, wraparound, saturation and suppression of redundant
+dirty flags. The native Mine/shared library suites each passed 29/29 on x86
+and x64. Existing small-model DOS/Win16 units compiled and linked with
+the local archived compiler and SDK, and the resulting hybrid passed the
+MZ binding verifier. No interactive 16-bit timing result is claimed.

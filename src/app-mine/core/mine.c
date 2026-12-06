@@ -129,9 +129,15 @@ void mine_chord(Mine *g,int x,int y)
     finish(g);
 }
 
-void mine_second(Mine *g)
+void mine_advance_time(Mine *g, unsigned long seconds)
 {
-    if(g->started&&g->state==MINE_PLAYING&&g->seconds<999)++g->seconds;
+    unsigned int remaining;
+    if (!g->started || g->state != MINE_PLAYING || g->seconds >= 999)
+        return;
+    remaining = (unsigned int)(999 - g->seconds);
+    if (seconds > remaining)
+        seconds = remaining;
+    g->seconds += (int)seconds;
 }
 
 int mine_sprite(const Mine *g,int x,int y)
