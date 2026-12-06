@@ -1,22 +1,23 @@
 param(
-    [Parameter(Mandatory = $true)][string]$Dos16Executable,
-    [Parameter(Mandatory = $true)][string]$Win16Executable,
-    [Parameter(Mandatory = $true)][string]$Dos86Executable,
-    [Parameter(Mandatory = $true)][string]$Win86Executable,
-    [Parameter(Mandatory = $true)][string]$Dos86IsaReceipt,
-    [Parameter(Mandatory = $true)][string]$Win86IsaReceipt,
-    [Parameter(Mandatory = $true)][string]$Win32Executable,
-    [Parameter(Mandatory = $true)][string]$Win64Executable,
-    [Parameter(Mandatory = $true)][string]$Win32BuildDirectory,
-    [Parameter(Mandatory = $true)][string]$Win64BuildDirectory,
-    [string]$OutputDirectory = ''
+    [string]$Dos16Executable,
+    [string]$Win16Executable,
+    [string]$Dos86Executable,
+    [string]$Win86Executable,
+    [string]$Dos86IsaReceipt,
+    [string]$Win86IsaReceipt,
+    [string]$Win32Executable,
+    [string]$Win64Executable,
+    [string]$Win32BuildDirectory,
+    [string]$Win64BuildDirectory,
+    [string]$OutputDirectory = '',
+    [string]$BuildRoot = ''
 )
 
 $ErrorActionPreference = 'Stop'
 
-if ($OutputDirectory -eq '') {
-    $OutputDirectory = Join-Path (Split-Path -Parent $PSCommandPath) '..\assets\mario'
-}
+$repository = Split-Path -Parent $PSScriptRoot
+if ($OutputDirectory -eq '') { $OutputDirectory = Join-Path $repository 'assets/mario' }
+if ($BuildRoot -eq '') { $BuildRoot = Join-Path $repository 'build' }
 
 function Require-File([string]$Path, [string]$Label) {
     if (!(Test-Path -LiteralPath $Path -PathType Leaf)) {
@@ -102,14 +103,23 @@ function Assert-8086Receipt([string]$Path, [string]$Receipt, [string]$Format) {
 }
 
 
+# This table owns publication order, default build inputs, and the checks
+# associated with each destination. Explicit paths also support staged builds.
 $products = [ordered]@{
-    'mysmb16c.exe' = $Dos16Executable
-    'mysmb16w.exe' = $Win16Executable
-    'mysmb32.exe' = $Win32Executable
-    'mysmb64.exe' = $Win64Executable
-    'mysmb86c.exe' = $Dos86Executable
-    'mysmb86w.exe' = $Win86Executable
+    'mysmb16c.exe' = @{ Kind='MZ'; Source=$Dos16Executable; Tree='16c'; Artifact='mysmb-dos16.exe' }
+    'mysmb16w.exe' = @{ Kind='NE'; Source=$Win16Executable; Tree='16w'; Artifact='mysmb16.exe'; Stub='mysmb16c.exe' }
+    'mysmb32.exe' = @{ Kind='PE'; Source=$Win32Executable; Tree='ninja-ccache-x86-release'; Artifact='src/app-mario/mysmb-win32-x86.exe'; Machine=0x014c; ResourceBuild=$Win32BuildDirectory }
+    'mysmb64.exe' = @{ Kind='PE'; Source=$Win64Executable; Tree='ninja-ccache-x64-release'; Artifact='src/app-mario/mysmb-win32-x64.exe'; Machine=0x8664; ResourceBuild=$Win64BuildDirectory }
+    'mysmb86c.exe' = @{ Kind='MZ'; Source=$Dos86Executable; Tree='86c'; Artifact='mysmb-dos16.exe'; Audit8086=$true; Receipt=$Dos86IsaReceipt }
+    'mysmb86w.exe' = @{ Kind='NE'; Source=$Win86Executable; Tree='86w'; Artifact='mysmb16.exe'; Stub='mysmb86c.exe'; Audit8086=$true; Receipt=$Win86IsaReceipt }
 }
+foreach ($profile in $products.Values) {
+    $tree = Join-Path $BuildRoot $profile.Tree
+    if (!$profile.Source) { $profile.Source = Join-Path $tree $profile.Artifact }
+    if ($profile.Audit8086 -and !$profile.Receipt) { $profile.Receipt = Join-Path $tree 'isa.json' }
+    if ($profile.Kind -eq 'PE' -and !$profile.ResourceBuild) { $profile.ResourceBuild = $tree }
+}
+
 $output = [IO.Path]::GetFullPath($OutputDirectory)
 $work = Join-Path (Split-Path -Parent $PSScriptRoot) 'build/mario-publication'
 if ([IO.Path]::GetPathRoot($output) -ne [IO.Path]::GetPathRoot($work)) {
@@ -127,25 +137,26 @@ try {
     $cleanup = $true
     $staged = @{}
     foreach ($name in $products.Keys) {
-        Require-File $products[$name] $name
+        $source = $products[$name].Source
+        Require-File $source $name
         $staged[$name] = Join-Path $transaction $name
-        [IO.File]::Copy([IO.Path]::GetFullPath($products[$name]), $staged[$name])
+        [IO.File]::Copy([IO.Path]::GetFullPath($source), $staged[$name])
     }
 
-    Assert-16BitKind $staged['mysmb86c.exe'] $false
-    Assert-16BitKind $staged['mysmb86w.exe'] $true
-    Assert-8086Receipt $staged['mysmb86c.exe'] $Dos86IsaReceipt 'MZ'
-    Assert-8086Receipt $staged['mysmb86w.exe'] $Win86IsaReceipt 'NE'
-    Assert-16BitKind $staged['mysmb16c.exe'] $false
-    Assert-16BitKind $staged['mysmb16w.exe'] $true
-    Assert-PeMachine $staged['mysmb32.exe'] 0x014c 'Win32 executable'
-    Assert-PeMachine $staged['mysmb64.exe'] 0x8664 'Win64 executable'
-    Assert-LocalResourceBuild $Win32BuildDirectory 'Win32 build'
-    Assert-LocalResourceBuild $Win64BuildDirectory 'Win64 build'
-
-    foreach ($profile in @('16', '86')) {
-        & python -B (Join-Path $PSScriptRoot 'bind_win16_mz.py') --stub $staged["mysmb${profile}c.exe"] --hybrid $staged["mysmb${profile}w.exe"]
-        if ($LASTEXITCODE -ne 0) { throw "Profile $profile hybrid does not preserve its DOS program" }
+    foreach ($name in $products.Keys) {
+        $profile = $products[$name]
+        $image = $staged[$name]
+        if ($profile.Kind -eq 'PE') {
+            Assert-PeMachine $image $profile.Machine $name
+            Assert-LocalResourceBuild $profile.ResourceBuild $name
+        } else {
+            Assert-16BitKind $image ($profile.Kind -eq 'NE')
+        }
+        if ($profile.Audit8086) { Assert-8086Receipt $image $profile.Receipt $profile.Kind }
+        if ($profile.Stub) {
+            & python -B (Join-Path $PSScriptRoot 'bind_win16_mz.py') --stub $staged[$profile.Stub] --hybrid $image
+            if ($LASTEXITCODE -ne 0) { throw "$name hybrid does not preserve its DOS program" }
+        }
     }
 
     [IO.Directory]::CreateDirectory($output) | Out-Null

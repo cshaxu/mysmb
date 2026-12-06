@@ -32,6 +32,6 @@ try {
     if($LASTEXITCODE){throw 'Win16 build failed'}
     & (Join-Path $PSScriptRoot 'Build-Mario8086.ps1') -SdkIncludeDirectory $SdkIncludeDirectory -WindowsLibrary $WindowsLibrary -RuntimeLibrary $RuntimeLibrary -RomPath $RomPath
     if($LASTEXITCODE){throw '8086 profile builds failed'}
-    & (Join-Path $PSScriptRoot 'Package-MySMB.ps1') -Dos16Executable build/16c/mysmb-dos16.exe -Win16Executable build/16w/mysmb16.exe -Dos86Executable build/86c/mysmb-dos16.exe -Win86Executable build/86w/mysmb16.exe -Dos86IsaReceipt build/86c/isa.json -Win86IsaReceipt build/86w/isa.json -Win32Executable build/ninja-ccache-x86-release/src/app-mario/mysmb-win32-x86.exe -Win64Executable build/ninja-ccache-x64-release/src/app-mario/mysmb-win32-x64.exe -Win32BuildDirectory build/ninja-ccache-x86-release -Win64BuildDirectory build/ninja-ccache-x64-release
+    & (Join-Path $PSScriptRoot 'Package-MySMB.ps1')
     if($LASTEXITCODE){throw 'Six-product publication failed'}
 } finally {Pop-Location}

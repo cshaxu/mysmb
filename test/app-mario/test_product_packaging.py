@@ -54,21 +54,47 @@ def main():
         (paths[name] / 'CMakeCache.txt').write_text('MYSMB_ROM_PATH:FILEPATH=private-input.nes\n')
         (paths[name] / 'build.ninja').write_text('MYSMB_LOCAL_TITLE=1\n')
 
-    def invoke(expected, **replacements):
+    def invoke(expected, *, defaults=None, **replacements):
         command = ['powershell.exe', '-NoProfile', '-ExecutionPolicy', 'Bypass',
                    '-File', str(repository / 'tools/Package-MySMB.ps1')]
-        for name, value in dict(paths, **replacements).items():
+        arguments = dict(paths, **replacements) if defaults is None else dict(BuildRoot=defaults, **replacements)
+        for name, value in arguments.items():
             command.extend(['-' + name, str(value)])
         command.extend(['-OutputDirectory', str(products)])
         result = subprocess.run(command, capture_output=True, text=True, timeout=20)
         assert (result.returncode == 0) == expected, result.stdout + result.stderr
         return result
 
+    # The standard build driver supplies no input overrides. Exercise its
+    # exact file layout independently of the publication table.
+    defaults = output / 'default-build'
+    default_paths = {
+        '16c/mysmb-dos16.exe': 'Dos16Executable',
+        '16w/mysmb16.exe': 'Win16Executable',
+        '86c/mysmb-dos16.exe': 'Dos86Executable',
+        '86w/mysmb16.exe': 'Win86Executable',
+        '86c/isa.json': 'Dos86IsaReceipt',
+        '86w/isa.json': 'Win86IsaReceipt',
+        'ninja-ccache-x86-release/src/app-mario/mysmb-win32-x86.exe': 'Win32Executable',
+        'ninja-ccache-x64-release/src/app-mario/mysmb-win32-x64.exe': 'Win64Executable',
+    }
+    for relative, source in default_paths.items():
+        target = defaults / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(paths[source].read_bytes())
+    for width, name in [('x86', 'Win32BuildDirectory'), ('x64', 'Win64BuildDirectory')]:
+        for entry in paths[name].iterdir():
+            (defaults / f'ninja-ccache-{width}-release' / entry.name).write_bytes(entry.read_bytes())
+
     (products / 'mysmb16.exe').write_bytes(b'retired alias')
-    invoke(True)
+    invoke(True, defaults=defaults)
     for name, source in zip(('mysmb16c.exe', 'mysmb16w.exe', 'mysmb32.exe', 'mysmb64.exe', 'mysmb86c.exe', 'mysmb86w.exe'), inputs):
         assert (products / name).read_bytes() == inputs[source]
     assert not (products / 'mysmb16.exe').exists()
+    default_receipt = defaults / '86w/isa.json'
+    default_receipt.unlink()
+    invoke(False, defaults=defaults)
+    invoke(True, defaults=defaults, Win86IsaReceipt=paths['Win86IsaReceipt'])
     invoke(True)
     # The last target is locked after the first five can be replaced.
     # Distinct old bytes distinguish actual rollback from a mixed release.
@@ -121,7 +147,7 @@ def main():
     (paths['Win32BuildDirectory'] / 'build.ninja').write_text('MYSMB_LOCAL_TITLE=1\n')
     (paths['Win32BuildDirectory'] / 'CMakeCache.txt').write_text('no resource binding\n')
     invoke(False)
-    print('Six-product packaging: three positive and fourteen negative joins passed')
+    print('Six-product packaging: four positive and fifteen negative joins passed')
 
 
 if __name__ == '__main__':

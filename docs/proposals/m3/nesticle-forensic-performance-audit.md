@@ -1437,3 +1437,33 @@ The sweep included both product drivers and the generator that rewrites the
 DOS driver. Mine's separate compiler contract, cache diagnostics and the
 Python Win16 runtime probe remain independent. Q13's product schema and
 CMake test ownership remain open.
+
+## S16 admission - Mario product publication definition
+
+Complete the publication-schema portion of Q13. The packager owns product
+names, default build inputs and required validation, including the DOS
+stub bound into each Win16 product. Retain explicit input overrides and
+transactional rollback. The build driver delegates publication without
+restating the input map. Zero ROM scope.
+
+### S16 P1 closure
+
+The packager owns the destination order, default executable and build
+locations, image format, PE machine, required ISA receipt and paired DOS
+stub. The standard build driver calls it without copying that input map.
+The existing explicit input arguments remain available for staged builds.
+Validation still completes before product replacement. Transaction staging,
+rollback order and removal of the retired alias retain their existing owner.
+
+The similar-issue sweep covered the formal build driver, package command,
+8086 build and ISA emitter, and packaging test. The 8086 builder still
+produces its receipts. The tests define expected names and default paths
+independently so they detect accidental contract changes. Their four
+positive and fifteen negative cases exercise default and explicit paths,
+missing and mismatched receipts, malformed images, stub pairing, build
+resources and rollback with a locked final target. The owning CTest passed
+on x86 and x64. All six actual profiles were also published through the
+default-layout path to an isolated directory and matched installed SHA-256.
+This tooling change has no game source or installed executable delta.
+Zero ROM scope, with no new node or edge matches. Q13 CMake test ownership
+remains open.

@@ -1,25 +1,25 @@
 # Project Status
 
-## M3 T47 S15 Packet
+## M3 T47 S16 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T47 S15, implementation closed. |
+| Identifier Mode | Continuation M3 T47 S16, implementation closed. |
 | Admission And Approval | Owner delegates S5 remediation. |
-| Objective | Share OpenNT 16-bit build environment and compiler argument handling. |
-| Non-goals | Preserve CPU profiles, compile/link inputs and six-product publication. |
-| Reference Baseline | b29d8489. |
-| Candidate Proposal | [S15 admission](../proposals/m3/nesticle-forensic-performance-audit.md#s15-admission---shared-legacy-build-driver). |
-| Files And ABI Surface | DOS and Win16 build drivers, shared tooling and the isolated 8086 benchmark generator. |
+| Objective | Give six Mario product profiles one publication definition. |
+| Non-goals | Preserve executable names, validation, explicit input overrides and rollback. |
+| Reference Baseline | 5b2814eb. |
+| Candidate Proposal | [S16 admission](../proposals/m3/nesticle-forensic-performance-audit.md#s16-admission---mario-product-publication-definition). |
+| Files And ABI Surface | Mario build and packaging scripts and packaging contract test. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
-| Verification | Argument, error and environment checks plus four legacy builds and product comparison. |
+| Verification | Synthetic positive and failure joins, plus real local product publication. |
 | Expected Markers | Zero ROM scope and additions. Retained 1991/1992 nodes and 4260/4261 edges. |
 | Asset Needs | Existing legacy toolchain, SDK and previously admitted local build inputs. |
-| Reporting Requirements | Record profiles, compile/link receipts and binary comparison. |
-| Stop Conditions | Environment leakage, broken benchmark preparation or product differences. |
-| Exit Criteria | Both drivers pass both CPU profiles and preserve loaded image semantics. |
+| Reporting Requirements | Record profile validation, rollback and image hash checks. |
+| Stop Conditions | Publication accepts a malformed profile, misbinds a receipt or loses rollback. |
+| Exit Criteria | Contract tests and real six-product publication pass. |
 | Original Owner Request | Set an implementation goal and apply audit fixes. |
-| Similar-Issue Sweep | Legacy build wrappers, generated benchmark builder and existing toolchain probes. |
+| Similar-Issue Sweep | Product profile list, default input paths, receipt types, DOS stub pairing and packaging callers. |
 
 ## Current Technical Baseline
 
@@ -29,14 +29,6 @@ alternatives stay in DOS adapters. Win16 now publishes after a slow tick batch
 instead of waiting indefinitely for debt to vanish. Research stays unadmitted.
 Historical1992/1992;retained local1991/1992nodes and4260/4261feasible controls
 unchanged,not an end-to-end certificate.
-
-## S8 Closure
-
-Both DOS profiles require 38,016 fewer resident bytes in the matched link
-comparison and pass the synthetic video mode and pixel probe. Six local
-products built and passed packaging. Both native suites passed 288/288.
-Win16 binding and ISA passed, while the actual Win3.1 probe had no guest
-receipt on either candidate or control. Q04 and console remediation remain.
 
 ## S9 Closure
 
@@ -83,3 +75,8 @@ both widths. All six Mario profiles and Mine32/64 were refreshed locally.
 DOS and Win16 Mario builders share the OpenNT environment and path handling.
 All four legacy products rebuilt byte-for-byte. The generated 8086 benchmark
 builder compiled successfully. No game sources changed.
+
+## S16 Closure
+
+The Mario packager owns the six profile definitions. The packaging contract
+passed on x86 and x64, and six real staged outputs matched installed hashes.
