@@ -28,18 +28,30 @@ static struct mysmb_win32_audio_output saved_audio;
 static DWORD saved_pixels[MYSMB_SCREEN_WIDTH*MYSMB_SCREEN_HEIGHT];
 static struct mysmb_io_snapshot expected_snapshot,restored_snapshot;
 static struct mysmb_io_text_frame expected_text;
+static void capture_key(void *context,const struct mygames_kvm_input_event *event)
+{
+    struct mygames_kvm_input_event *key=context;
+    if(event->kind==MYGAMES_KVM_INPUT_KEY)*key=*event;
+}
+
+static int read_key(struct mygames_win32_input *keys,struct mygames_kvm_input_event *key)
+{
+    unsigned int remaining=64U;
+    key->kind=0U;
+    while(remaining-- &&
+        mygames_win32_text_console_dispatch(&g_console,keys,capture_key,key))
+        if(key->kind)return 1;
+    return 0;
+}
+
 static int injected_key(WORD expected,unsigned char down,WORD *key,unsigned char *pressed)
 {
     struct mygames_win32_input keys;
     struct mygames_kvm_input_event event;
-    unsigned int remaining=64U;
     mygames_win32_input_initialize(&keys);
-    while(remaining-- && mygames_win32_text_console_event(&g_console,&keys,&event)) {
-        if(event.kind!=MYGAMES_KVM_INPUT_KEY)continue;
-        *key=expected;*pressed=event.down;
-        return event.physical_code==mygames_kvm_windows_key(expected,0U) && event.down==down;
-    }
-    return 0;
+    if(!read_key(&keys,&event))return 0;
+    *key=expected;*pressed=event.down;
+    return event.physical_code==mygames_kvm_windows_key(expected,0U) && event.down==down;
 }
 
 static int console_shortcut(HWND window,WORD key,unsigned char down);
@@ -363,16 +375,13 @@ static int console_shortcut(HWND window,WORD key,unsigned char down)
     INPUT_RECORD record;
     struct mygames_kvm_input_event event;
     DWORD written;
-    unsigned int remaining=64U;
     ZeroMemory(&record,sizeof(record));record.EventType=KEY_EVENT;
     record.Event.KeyEvent.wVirtualKeyCode=key;record.Event.KeyEvent.bKeyDown=down?TRUE:FALSE;
     if(!WriteConsoleInputA(g_console.input,&record,1U,&written) || written!=1U)return 0;
-    while(remaining-- && mygames_win32_text_console_event(&g_console,&g_keyboard,&event)) {
-        if(event.kind!=MYGAMES_KVM_INPUT_KEY)continue;
-        if(event.physical_code!=mygames_kvm_windows_key(key,0U) || event.down!=down)return 0;
-        mysmb_win32_physical_event(0,window,&event);return 1;
-    }
-    return 0;
+    if(!read_key(&g_keyboard,&event) ||
+        event.physical_code!=mygames_kvm_windows_key(key,0U) || event.down!=down)return 0;
+    mysmb_win32_physical_event(0,window,&event);
+    return 1;
 }
 
 static int text_snapshot_route(HWND window,const char *directory)

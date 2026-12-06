@@ -28,7 +28,6 @@ int mygames_win32_text_console_open_profile(struct mygames_win32_text_console *c
     DWORD mode,output_mode;
     enum mygames_win32_console_attachment attachment;
     if(console->opened)return 1;
-    console->pending_at=console->pending_count=0U;
     ZeroMemory(&console->pointer,sizeof(console->pointer));
     console->rows=mygames_win32_console_rows(rows);console->colors_valid=0U;
     if(!owner)return 0;
@@ -142,8 +141,7 @@ int mygames_win32_text_console_suspend(struct mygames_win32_text_console *consol
     }
     if(console->window_usable)(void)ShowWindow(console->window,SW_HIDE);
     console->focused=0U;console->suspended=1U;
-    console->pending_at=0U;console->pending_count=1U;
-    mygames_kvm_pointer_cancel(&console->pointer,console->pending);
+    console->pointer.buttons=0U;
     return 1;
 }
 int mygames_win32_text_console_resume(struct mygames_win32_text_console *console)
@@ -200,8 +198,7 @@ void mygames_win32_text_console_close(struct mygames_win32_text_console *console
         (void)SetConsoleCtrlHandler(mygames_win32_console_control,FALSE);
         FreeConsole();
     }
-    console->pending_at=0U;console->pending_count=1U;
-    mygames_kvm_pointer_cancel(&console->pointer,console->pending);
+    console->pointer.buttons=0U;
     console->opened=0U;console->window=NULL;
     console->input=console->output=NULL;
     console->shell_output=NULL;console->shell_title=NULL;

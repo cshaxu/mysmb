@@ -101,10 +101,15 @@ static void graphics_view(void)
     session.text_mode=0;ShowWindow(window,SW_SHOW);SetForegroundWindow(window);
     session.app.dirty=1;
 }
+static void console_input(void *context,const struct mygames_kvm_input_event *event)
+{
+    mine_session_event(context,event);
+}
+
 int main(int argc,char **argv)
 {
     MSG message;
-    struct mygames_kvm_input_event event;
+    unsigned int records;
     int text=mygames_win32_console_acquire(0)==MYGAMES_WIN32_CONSOLE_BORROWED;
     int i,presented;
     unsigned short old_width,old_height;
@@ -134,8 +139,8 @@ int main(int argc,char **argv)
             if(message.message==WM_QUIT){session.app.quit=1;break;}
             TranslateMessage(&message);DispatchMessage(&message);
         }
-        if(session.text_mode)while(mygames_win32_text_console_event(&console,&keys,&event))
-            mine_session_event(&session,&event);
+        for(records=0U;records<64U && session.text_mode &&
+            mygames_win32_text_console_dispatch(&console,&keys,console_input,&session);++records) {}
         mine_session_update(&session,GetTickCount());
         if(session.app.switch_view){
             session.app.switch_view=0;app_cancel(&session.app);

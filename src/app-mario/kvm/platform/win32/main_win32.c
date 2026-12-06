@@ -474,6 +474,11 @@ static void mysmb_win32_paint(HWND window)
     (void)mygames_win32_window_paint(window,g_pixels,
         MYSMB_SCREEN_WIDTH,MYSMB_SCREEN_HEIGHT,MYSMB_SCREEN_WIDTH*MYSMB_SCREEN_HEIGHT);
 }
+static void mysmb_win32_console_input(void *context,const struct mygames_kvm_input_event *event)
+{
+    mysmb_win32_physical_event(&g_console,(HWND)context,event);
+}
+
 static void mysmb_win32_step(HWND window)
 {
     LARGE_INTEGER now;
@@ -484,14 +489,13 @@ static void mysmb_win32_step(HWND window)
     mysmb_u8 physical_buttons;
     unsigned int steps;
     unsigned int events;
-    struct mygames_kvm_input_event event;
 
     mysmb_win32_console_complete(window);
     if(g_text_mode && g_text_failed && !g_console_thread)
         mysmb_win32_switch_presenter(window,1);
     for(events=0U;events<64U && g_text_mode &&
-        mygames_win32_text_console_event(&g_console,&g_keyboard,&event);++events)
-        mysmb_win32_physical_event(&g_console,window,&event);
+        mygames_win32_text_console_dispatch(&g_console,&g_keyboard,
+            mysmb_win32_console_input,window);++events) {}
     if(g_toggle_request && !g_console_thread) {
         g_toggle_request=0U;
         if(g_text_mode || g_console.opened)

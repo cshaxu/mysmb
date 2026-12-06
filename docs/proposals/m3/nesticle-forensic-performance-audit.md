@@ -1324,3 +1324,43 @@ rebuilt with the final implementation. Six Mario profiles passed local
 packaging and both Win32 product self-tests passed. The 8086 scan found
 zero candidates. Mine16 was refreshed locally. No fresh native Win16
 interactive run was performed. No ROM credit.
+
+## S13 admission - Win32 console input dispatch
+
+Implement Q06. Deliver each native console record through a bounded
+synchronous event sink. Preserve native ordering, active-session focus
+and pointer events, and both app roots' presenter transitions. Verify
+with Win32 host routes, native suites and local packaging. Zero ROM scope.
+
+### S13 P1 closure
+
+Q06 is complete. The Win32 console adapter emits all events for each
+native record in the same dispatch call. A button record keeps its transition
+order. Focus loss clears the device state before emitting focus and cancel.
+The callback borrows the event for the call and cannot change the console
+lifecycle. Both app roots process at most 64 native records before returning
+to their event loop. The OS input queue retains ownership of unread records.
+Presenter transfers use the existing app resets and device pointer reset.
+
+The shared Win32 probe checks simultaneous button transitions, viewport
+coordinates, focus/cancel ordering, Unicode key fallback and suspension.
+The probe tolerates incidental host focus records while checking that each
+expected batch is delivered in one call. Both native suites passed 288/288.
+The shared, Mario and Mine private-desktop suites passed on x86 and x64.
+All six Mario profiles built and were packaged locally. The two 8086 profiles
+passed instruction inventory. Both Mine Windows products were refreshed.
+No fresh Win16/DOS interactive run was performed.
+
+Coordinator review checked both production consumers, the callback lifetime,
+and lifecycle reset ownership. Zero scoped or newly matched ROM nodes or
+edges. Historical coverage is 1992/1992 nodes. The retained current-build
+baseline is 1991/1992 nodes and 4260/4261 feasible control edges. Q07
+asynchronous console acquisition and the remaining S5 items stay open.
+
+The similar-issue sweep found two Win32 application consumers, the shared
+host-device fixture and Mario's switch fixture. All now use the same
+dispatch entry point. Win32 graphics messages already dispatch synchronously.
+DOS sampled pointer input stays with its existing owner. The console adapter's
+native record conversions and no-record/suspended returns are checked in the
+shared Win32 host fixture because they use real Console handles. The app
+fixtures own the application-facing Tab, focus and borrowed-console joins.

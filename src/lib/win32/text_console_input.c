@@ -6,31 +6,33 @@ static unsigned short modifiers(DWORD flags)
         (flags&(LEFT_CTRL_PRESSED|RIGHT_CTRL_PRESSED)?MYGAMES_KVM_MOD_CONTROL:0U)|
         (flags&(LEFT_ALT_PRESSED|RIGHT_ALT_PRESSED)?MYGAMES_KVM_MOD_ALT:0U));
 }
-int mygames_win32_text_console_event(struct mygames_win32_text_console *console,
-    struct mygames_win32_input *keys,struct mygames_kvm_input_event *out)
+int mygames_win32_text_console_dispatch(struct mygames_win32_text_console *console,
+    struct mygames_win32_input *keys,mygames_win32_console_sink sink,void *context)
 {
+    struct mygames_kvm_input_event events[MYGAMES_KVM_POINTER_EVENTS];
+    struct mygames_kvm_input_event *out=events;
+    unsigned short produced,i;
     DWORD count,read,buttons;
     INPUT_RECORD event;
     CONSOLE_SCREEN_BUFFER_INFO info;
     WORD key,scan,character;
     unsigned short mask;
     short x,y;
-    memset(out,0,sizeof(*out));
-    if(console->pending_at<console->pending_count) {
-        *out=console->pending[console->pending_at++];return 1;
-    }
-    console->pending_at=console->pending_count=0U;
     if(!console->opened || console->suspended ||
         !GetNumberOfConsoleInputEvents(console->input,&count) || !count ||
         !ReadConsoleInputW(console->input,&event,1U,&read) || read!=1U)return 0;
+    memset(out,0,sizeof(*out));
     if(event.EventType==FOCUS_EVENT) {
+        produced=1U;
         console->focused=event.Event.FocusEvent.bSetFocus?1U:0U;
         if(!console->focused) {
             mygames_win32_input_clear(keys);
-            mygames_kvm_pointer_cancel(&console->pointer,console->pending);
-            console->pending_count=1U;
+            mygames_kvm_pointer_cancel(&console->pointer,events+1);
+            produced=2U;
         }
-        out->kind=MYGAMES_KVM_INPUT_FOCUS;out->down=console->focused;return 1;
+        out->kind=MYGAMES_KVM_INPUT_FOCUS;out->down=console->focused;
+        for(i=0U;i<produced;++i)sink(context,events+i);
+        return 1;
     }
     if(event.EventType==KEY_EVENT) {
         key=event.Event.KeyEvent.wVirtualKeyCode;
@@ -44,7 +46,9 @@ int mygames_win32_text_console_event(struct mygames_win32_text_console *console,
         if(event.Event.KeyEvent.bKeyDown && key)console->focused=1U;
         (void)mygames_win32_input_key(keys,key,scan,
             (unsigned char)(event.Event.KeyEvent.bKeyDown!=0),out);
-        out->modifiers=modifiers(event.Event.KeyEvent.dwControlKeyState);return 1;
+        out->modifiers=modifiers(event.Event.KeyEvent.dwControlKeyState);
+        if(out->kind)sink(context,out);
+        return 1;
     }
     if(event.EventType==MOUSE_EVENT) {
         /* Wheel records are not button presses. Coordinates are viewport cells,
@@ -59,10 +63,10 @@ int mygames_win32_text_console_event(struct mygames_win32_text_console *console,
             (buttons&FROM_LEFT_2ND_BUTTON_PRESSED?4U:0U)|
             (buttons&FROM_LEFT_3RD_BUTTON_PRESSED?8U:0U)|
             (buttons&FROM_LEFT_4TH_BUTTON_PRESSED?16U:0U));
-        console->pending_count=mygames_kvm_pointer_update(&console->pointer,x,y,mask,
+        produced=mygames_kvm_pointer_update(&console->pointer,x,y,mask,
             modifiers(event.Event.MouseEvent.dwControlKeyState),
-            MYGAMES_KVM_COORD_TEXT_CELLS,console->pending);
-        if(console->pending_count)*out=console->pending[console->pending_at++];
+            MYGAMES_KVM_COORD_TEXT_CELLS,events);
+        for(i=0U;i<produced;++i)sink(context,events+i);
         return 1;
     }
     if(event.EventType==WINDOW_BUFFER_SIZE_EVENT) {
@@ -72,6 +76,7 @@ int mygames_win32_text_console_event(struct mygames_win32_text_console *console,
             out->y=(short)(info.srWindow.Bottom-info.srWindow.Top+1);
         }
         out->coordinate_space=MYGAMES_KVM_COORD_TEXT_CELLS;
+        sink(context,out);
     }
     return 1;
 }

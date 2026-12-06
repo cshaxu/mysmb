@@ -1,25 +1,25 @@
 # Project Status
 
-## M3 T47 S12 Packet
+## M3 T47 S13 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T47 S12, implementation closed. |
+| Identifier Mode | Continuation M3 T47 S13, implementation closed. |
 | Admission And Approval | Owner delegates S5 remediation. |
-| Objective | Avoid repeated Win16 menu state changes and redraws. |
-| Non-goals | Preserve app menu policy and layout. |
-| Reference Baseline | 759e69be. |
-| Candidate Proposal | [S12 admission](../proposals/m3/nesticle-forensic-performance-audit.md#s12-admission---win16-menu-synchronization). |
-| Files And ABI Surface | Shared Win16 host and lifecycle tests. |
+| Objective | Deliver ordered events from one Win32 console input record synchronously. |
+| Non-goals | Preserve native input queue, app controls and console ownership. |
+| Reference Baseline | 8161702c. |
+| Candidate Proposal | [S13 admission](../proposals/m3/nesticle-forensic-performance-audit.md#s12-admission---win32-console-input-dispatch). |
+| Files And ABI Surface | Shared Win32 input and both app composition roots and their probes. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
-| Verification | Host lifecycle call counts, native suites and local packaging. |
+| Verification | Input record ordering, Tab lifecycle, native suites and local packaging. |
 | Expected Markers | Zero ROM scope and additions. Retained 1991/1992 nodes and 4260/4261 edges. |
 | Asset Needs | Existing archived legacy compiler, SDK and previously admitted owner-local ROM for product builds. |
-| Reporting Requirements | Record call counts, retry behavior and build evidence. |
-| Stop Conditions | Menu state, attachment or build regression. |
-| Exit Criteria | Both host-state and relevant product checks pass. |
+| Reporting Requirements | Record ordering, lifecycle and build evidence. |
+| Stop Conditions | Input loss, reentry or presentation regression. |
+| Exit Criteria | Both app host routes and native tests pass. |
 | Original Owner Request | Set an implementation goal and apply audit fixes. |
-| Similar-Issue Sweep | All Win16 menu writers, hide/show and destroy paths. |
+| Similar-Issue Sweep | Both Win32 roots, three lifecycle paths and native input probes. |
 
 ## Current Technical Baseline
 
@@ -29,13 +29,6 @@ alternatives stay in DOS adapters. Win16 now publishes after a slow tick batch
 instead of waiting indefinitely for debt to vanish. Research stays unadmitted.
 Historical1992/1992;retained local1991/1992nodes and4260/4261feasible controls
 unchanged,not an end-to-end certificate.
-
-## S5 Closure
-
-The [quality audit](../proposals/m3/nesticle-forensic-performance-audit.md#s5-p1-findings---code-quality-across-both-apps-and-the-shared-libraries)
-records thirteen findings across both apps, all shared libraries and tooling.
-S5 closes as static audit. Production changes need their own admission.
-Previously planned research remains unadmitted.
 
 ## S6 Closure
 
@@ -79,3 +72,10 @@ Stable Win16 menu state now makes no USER state calls or redraws. The
 lifecycle test covers changed flags, retry, hide/show and destruction.
 Both Win16 Mario hybrids and Mine16 rebuilt. Six Mario profiles were
 packaged locally. No fresh Win16 interactive evidence was collected.
+
+## S13 Closure
+
+Both Win32 roots consume each console record through an ordered event sink.
+Native suites passed 288/288 per width. Mario, Mine and shared-library
+private-desktop routes passed on x86 and x64. All six Mario profiles were
+built and packaged locally. Mine32 and Mine64 were refreshed.

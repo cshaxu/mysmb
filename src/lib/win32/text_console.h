@@ -7,8 +7,6 @@
 #include "win32/text_console_policy.h"
 struct mygames_win32_text_console {
     struct mygames_kvm_pointer pointer;
-    struct mygames_kvm_input_event pending[MYGAMES_KVM_POINTER_EVENTS];
-    unsigned short pending_at,pending_count;
     HANDLE input,output;
     HANDLE shell_output;
     DWORD shell_input_mode;
@@ -39,8 +37,11 @@ int mygames_win32_text_console_suspend(struct mygames_win32_text_console *consol
 int mygames_win32_text_console_resume(struct mygames_win32_text_console *console);
 int mygames_win32_text_console_present(struct mygames_win32_text_console *console,
     const struct mygames_kvm_text_frame *frame);
-/* Returns0 without a record,1 after consuming a record. Unknown records have
- * kind0; multiple physical button changes are delivered on successive polls. */
-int mygames_win32_text_console_event(struct mygames_win32_text_console *console,
-    struct mygames_win32_input *keys,struct mygames_kvm_input_event *event);
+typedef void (*mygames_win32_console_sink)(void *context,
+    const struct mygames_kvm_input_event *event);
+/* Consume one native record and deliver its ordered events synchronously.
+ * The event is borrowed for the call. The sink must not re-enter dispatch or
+ * change the console lifecycle. An ignored record still counts as consumed. */
+int mygames_win32_text_console_dispatch(struct mygames_win32_text_console *console,
+    struct mygames_win32_input *keys,mygames_win32_console_sink sink,void *context);
 #endif

@@ -19,15 +19,30 @@ static LRESULT CALLBACK procedure(HWND window,UINT message,WPARAM word,LPARAM de
     if(message==WM_PAINT){mygames_win32_window_paint(window,pixels,4,4,16);return 0;}
     return DefWindowProc(window,message,word,detail);
 }
-static int poll(unsigned char kind,struct mygames_kvm_input_event *out)
+static void receive_console(void *context,const struct mygames_kvm_input_event *event)
 {
-    unsigned int budget=64;
-    while(budget-- && mygames_win32_text_console_event(&console,&keys,out))
-        if(out->kind==kind)return 1;
-    return 0;
+    receive(context,NULL,event);
 }
 static int inject(INPUT_RECORD *record)
-{DWORD written;return WriteConsoleInputW(console.input,record,1,&written) && written==1;}
+{
+    DWORD written;
+    return FlushConsoleInputBuffer(console.input) &&
+        WriteConsoleInputW(console.input,record,1,&written) && written==1;
+}
+/* A classic host may enqueue a focus gain while the test injects records.
+ * Keep each dispatch isolated so assertions still inspect a single batch. */
+static int dispatch_expected(unsigned char kind)
+{
+    unsigned int budget=64U;
+    while(budget--) {
+        seen_count=0;
+        if(!mygames_win32_text_console_dispatch(&console,&keys,receive_console,NULL))
+            return 0;
+        if(seen_count && seen[0].kind==kind)return 1;
+    }
+    return 0;
+}
+
 int main(int argc,char **argv)
 {
     HWND window;
@@ -36,7 +51,6 @@ int main(int argc,char **argv)
     UINT dpi;
     int units;
     INPUT_RECORD record;
-    struct mygames_kvm_input_event event;
     CONSOLE_SCREEN_BUFFER_INFO info;
     DWORD mode;
     HDC dc;
@@ -119,28 +133,37 @@ int main(int argc,char **argv)
         if(!SetConsoleWindowInfo(console.output,TRUE,&view))return 112;
         if(!GetConsoleScreenBufferInfo(console.output,&info))return 113;
     } else if(argc>1)return 114; /* Classic route must actually be classic. */
-    FlushConsoleInputBuffer(console.input);
     memset(&record,0,sizeof(record));record.EventType=MOUSE_EVENT;
     record.Event.MouseEvent.dwMousePosition.X=(short)(info.srWindow.Left-1);
     record.Event.MouseEvent.dwMousePosition.Y=(short)(info.srWindow.Top+2);
     record.Event.MouseEvent.dwButtonState=FROM_LEFT_1ST_BUTTON_PRESSED|RIGHTMOST_BUTTON_PRESSED;
     record.Event.MouseEvent.dwControlKeyState=SHIFT_PRESSED;
-    if(!inject(&record) || !poll(MYGAMES_KVM_INPUT_MOUSE_BUTTON,&event) ||
-        event.x!=-1 || event.y!=2 || event.buttons!=1 || event.modifiers!=MYGAMES_KVM_MOD_SHIFT)return 12;
-    if(!poll(MYGAMES_KVM_INPUT_MOUSE_BUTTON,&event) || event.buttons!=3 ||
-        event.physical_code!=MYGAMES_KVM_MOUSE_RIGHT)return 13;
+    if(!inject(&record) ||
+        !dispatch_expected(MYGAMES_KVM_INPUT_MOUSE_BUTTON) ||
+        seen_count!=2 || seen[0].kind!=MYGAMES_KVM_INPUT_MOUSE_BUTTON ||
+        seen[0].x!=-1 || seen[0].y!=2 || seen[0].buttons!=1 ||
+        seen[0].modifiers!=MYGAMES_KVM_MOD_SHIFT)return 12;
+    if(seen[1].kind!=MYGAMES_KVM_INPUT_MOUSE_BUTTON || seen[1].buttons!=3 ||
+        seen[1].physical_code!=MYGAMES_KVM_MOUSE_RIGHT)return 13;
     record.Event.MouseEvent.dwEventFlags=MOUSE_MOVED;
     record.Event.MouseEvent.dwMousePosition.X=(short)(info.srWindow.Left+15);
-    if(!inject(&record) || !poll(MYGAMES_KVM_INPUT_MOUSE_MOVE,&event) || event.x!=15)return 14;
+    if(!inject(&record) ||
+        !dispatch_expected(MYGAMES_KVM_INPUT_MOUSE_MOVE) ||
+        seen_count!=1 || seen[0].kind!=MYGAMES_KVM_INPUT_MOUSE_MOVE || seen[0].x!=15)return 14;
     memset(&record,0,sizeof(record));record.EventType=FOCUS_EVENT;
-    if(!inject(&record) || !poll(MYGAMES_KVM_INPUT_FOCUS,&event) || event.down ||
-        !poll(MYGAMES_KVM_INPUT_CANCEL,&event) || event.buttons || console.pointer.buttons)return 15;
+    if(!inject(&record) ||
+        !dispatch_expected(MYGAMES_KVM_INPUT_FOCUS) ||
+        seen_count!=2 || seen[0].kind!=MYGAMES_KVM_INPUT_FOCUS || seen[0].down ||
+        seen[1].kind!=MYGAMES_KVM_INPUT_CANCEL || seen[1].buttons || console.pointer.buttons)return 15;
     memset(&record,0,sizeof(record));record.EventType=KEY_EVENT;
     record.Event.KeyEvent.bKeyDown=TRUE;record.Event.KeyEvent.uChar.UnicodeChar=L'2';
-    if(!inject(&record) || !poll(MYGAMES_KVM_INPUT_KEY,&event) ||
-        event.physical_code!=MYGAMES_KVM_KEY_2 || !console.focused)return 16;
-    if(!mygames_win32_text_console_suspend(&console) ||
-        !poll(MYGAMES_KVM_INPUT_CANCEL,&event) || !mygames_win32_text_console_resume(&console))return 17;
+    if(!inject(&record) ||
+        !dispatch_expected(MYGAMES_KVM_INPUT_KEY) ||
+        seen_count!=1 || seen[0].kind!=MYGAMES_KVM_INPUT_KEY ||
+        seen[0].physical_code!=MYGAMES_KVM_KEY_2 || !console.focused)return 16;
+    if(!mygames_win32_text_console_suspend(&console) || console.pointer.buttons ||
+        mygames_win32_text_console_dispatch(&console,&keys,receive_console,NULL) ||
+        !mygames_win32_text_console_resume(&console))return 17;
     mygames_win32_text_console_close(&console);DestroyWindow(window);
     if(argc>1){FILE *receipt=fopen("neutral-classic.ok","w");if(!receipt)return 19;fputs("pass",receipt);fclose(receipt);}
     return 0;
