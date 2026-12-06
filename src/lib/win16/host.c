@@ -23,6 +23,23 @@ static unsigned long text_colors[16];
 static unsigned char view;
 static struct mygames_kvm_pointer pointer;
 static HMENU menu;
+static HGLOBAL menu_storage;
+static unsigned char FAR *menu_flags;
+
+enum { MENU_CHECKED=1, MENU_DISABLED=2 };
+
+static unsigned char requested_menu_flags(const struct mygames_win16_menu_item *item)
+{
+    return (unsigned char)((item->checked?MENU_CHECKED:0) |
+        (item->disabled?MENU_DISABLED:0));
+}
+
+static void free_menu_state(void)
+{
+    if(menu_flags)GlobalUnlock(menu_storage);
+    if(menu_storage)GlobalFree(menu_storage);
+    menu_storage=0;menu_flags=0;
+}
 
 static unsigned char keys[MYGAMES_KVM_PHYSICAL_KEY_COUNT];
 static int ready,closing,servicing,initializing,close_pending,close_reason;
@@ -166,24 +183,40 @@ static int compose(void)
 
 static int create_menu(void)
 {
-    unsigned short g,i;
+    unsigned short g,i,index=0;
+    unsigned long count=0;
     HMENU popup;
     const struct mygames_win16_menu_item *item;
     if(!app->menu_count)return 1;
     if(!app->menus || app->menu_count>32U)return 0;
-    menu=CreateMenu();if(!menu)return 0;
     for(g=0;g<app->menu_count;++g) {
-        if(!app->menus[g].label || (app->menus[g].count && !app->menus[g].items))goto fail;
+        if(!app->menus[g].label || (app->menus[g].count && !app->menus[g].items))return 0;
+        count+=app->menus[g].count;
+    }
+    if(count>65520UL)return 0;
+    if(count) {
+        menu_storage=GlobalAlloc(GMEM_MOVEABLE,count);
+        if(!menu_storage)return 0;
+        menu_flags=(unsigned char FAR *)GlobalLock(menu_storage);
+        if(!menu_flags)goto fail;
+    }
+    menu=CreateMenu();if(!menu)goto fail;
+    for(g=0;g<app->menu_count;++g) {
         popup=CreatePopupMenu();if(!popup)goto fail;
         if(!AppendMenu(menu,MF_POPUP,(UINT)popup,app->menus[g].label)){DestroyMenu(popup);goto fail;}
         for(i=0;i<app->menus[g].count;++i) {
             item=&app->menus[g].items[i];
-            if(!AppendMenu(popup,item->label?MF_STRING:MF_SEPARATOR,item->command,item->label))goto fail;
+            menu_flags[index++]=requested_menu_flags(item);
+            if(!AppendMenu(popup,item->label?(MF_STRING |
+                (item->checked?MF_CHECKED:MF_UNCHECKED) |
+                (item->disabled?MF_GRAYED:MF_ENABLED)):MF_SEPARATOR,
+                item->command,item->label))goto fail;
         }
     }
     return 1;
 fail:
-    DestroyMenu(menu);menu=0;return 0;
+    if(menu)DestroyMenu(menu);
+    menu=0;free_menu_state();return 0;
 }
 int mygames_win16_menu_visible(HWND window,int visible)
 {
@@ -196,17 +229,38 @@ int mygames_win16_menu_visible(HWND window,int visible)
     DrawMenuBar(window);
     return 1;
 }
+/* Detaching leaves the HMENU and its flags intact. SetMenu redraws the
+ * attachment separately, so only applied item changes need a redraw here. */
 static void sync_menu(HWND window)
 {
-    unsigned short g,i;
+    unsigned short g,i,index=0;
+    unsigned char desired,applied,actual;
+    UINT state;
+    int changed=0;
     const struct mygames_win16_menu_item *item;
     if(!menu)return;
-    for(g=0;g<app->menu_count;++g)for(i=0;i<app->menus[g].count;++i) {
-        item=&app->menus[g].items[i];if(!item->label)continue;
-        CheckMenuItem(menu,item->command,MF_BYCOMMAND|(item->checked?MF_CHECKED:MF_UNCHECKED));
-        EnableMenuItem(menu,item->command,MF_BYCOMMAND|(item->disabled?MF_GRAYED:MF_ENABLED));
+    for(g=0;g<app->menu_count;++g)for(i=0;i<app->menus[g].count;++i,++index) {
+        item=&app->menus[g].items[i];
+        if(!item->label)continue;
+        desired=requested_menu_flags(item);
+        applied=menu_flags[index];
+        if(desired==applied)continue;
+        if((desired^applied)&MENU_CHECKED)
+            CheckMenuItem(menu,item->command,MF_BYCOMMAND|
+                (item->checked?MF_CHECKED:MF_UNCHECKED));
+        if((desired^applied)&MENU_DISABLED)
+            EnableMenuItem(menu,item->command,MF_BYCOMMAND|
+                (item->disabled?MF_GRAYED:MF_ENABLED));
+        /* Some Win16 hosts normalize the mutation return to BOOL. Verify
+         * the actual flags only on a change, and retry unconfirmed state. */
+        state=GetMenuState(menu,item->command,MF_BYCOMMAND);
+        if(state==(UINT)-1)continue;
+        actual=(unsigned char)((state&MF_CHECKED?MENU_CHECKED:0) |
+            (state&(MF_DISABLED|MF_GRAYED)?MENU_DISABLED:0));
+        menu_flags[index]=actual;
+        if(actual!=applied)changed=1;
     }
-    if(GetMenu(window)==menu)DrawMenuBar(window);
+    if(changed && GetMenu(window)==menu)DrawMenuBar(window);
 }
 
 static int try_close(HWND window)
@@ -342,7 +396,7 @@ LRESULT FAR PASCAL __export MygamesWin16WndProc(HWND window,UINT message,
         /* USER destroys an attached menu with its window. A detached menu
          * remains ours, including a close initiated from a text view. */
         if(menu && GetMenu(window)!=menu)DestroyMenu(menu);
-        menu=0;
+        menu=0;free_menu_state();
         if(pointer.buttons)cancel_pointer(window);
         KillTimer(window,1);PostQuitMessage(0);return 0;
     }
@@ -401,7 +455,7 @@ int mygames_win16_run_lifecycle(HINSTANCE instance,HINSTANCE previous,int show,
     window=CreateWindow("MygamesWin16",app->title,WS_OVERLAPPEDWINDOW,
         CW_USEDEFAULT,CW_USEDEFAULT,rect.right-rect.left,rect.bottom-rect.top,
         0,menu,instance,0);
-    if(!window){if(menu)DestroyMenu(menu);DeleteObject(palette);free_surfaces();return 4;}
+    if(!window){if(menu)DestroyMenu(menu);free_menu_state();DeleteObject(palette);free_surfaces();return 4;}
     ShowWindow(window,show);initializing=0;service(window);UpdateWindow(window);
     if(!closing && lifecycle && lifecycle->started){lifecycle->started(app->context);service(window);}
     while(GetMessage(&message,0,0,0)) {

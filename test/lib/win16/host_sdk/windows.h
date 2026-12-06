@@ -123,6 +123,7 @@ int AdjustWindowRect(RECT *,long,int);
 #define MF_CHECKED 8
 #define MF_UNCHECKED 0
 #define MF_GRAYED 1
+#define MF_DISABLED 2
 #define MF_ENABLED 0
 #define OEM_CHARSET 255
 #define FIXED_PITCH 1
@@ -142,6 +143,7 @@ int AppendMenu(HMENU,unsigned short,UINT,const char *);
 int DestroyMenu(HMENU);
 int CheckMenuItem(HMENU,UINT,UINT);
 int EnableMenuItem(HMENU,UINT,UINT);
+UINT GetMenuState(HMENU,UINT,UINT);
 void DrawMenuBar(HWND);
 HFONT CreateFont(int,int,int,int,int,unsigned char,unsigned char,unsigned char,unsigned char,unsigned char,unsigned char,unsigned char,unsigned char,const char *);
 void *SelectObject(HDC,void *);

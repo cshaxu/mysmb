@@ -1294,3 +1294,33 @@ the detached, owned and borrowed routes on x86 and x64. The DOS/Win16
 hybrid built and passed binding checks. All three Mine binaries were
 updated locally. There was no fresh interactive DOS/Win16 mouse run.
 Q05 is complete within this scope. No Mario product or ROM ledger delta.
+
+## S12 admission - Win16 menu synchronization
+
+Implement Q09 by recording the state applied to the host-owned menu.
+Only changed check or enable flags should trigger USER calls. Preserve
+detached menu ownership, reattachment redraw and failed-update retry.
+Verify with host call counts and build the Win16 products using existing
+local toolchain, SDK and previously admitted owner-local build inputs.
+Zero ROM scope.
+
+### S12 P1 closure
+
+The shared Win16 host initializes flags when appending each menu item and
+keeps a byte of confirmed state per item in host-owned movable storage.
+An unchanged menu causes no USER mutation, state query or redraw. Changed
+fields are applied and read back. This confirms each field even if a host
+normalizes the return value of the mutation call. A failed write remains
+eligible for retry. Detaching preserves the same HMENU and flags, and
+reattaching issues one redraw. Menu creation, window creation failure and
+teardown release the state storage with the corresponding host ownership.
+
+The lifecycle fixture verifies zero calls on stable updates, retry of an
+unapplied check, an enable change while hidden, and hide/show redraw counts.
+The final shared-library and Mine suites passed 29/29 on x86 and x64.
+Both full native suites had also passed 288/288 before the final adjustment
+to verify changes with GetMenuState. Both Mario Win16 hybrids and Mine16
+rebuilt with the final implementation. Six Mario profiles passed local
+packaging and both Win32 product self-tests passed. The 8086 scan found
+zero candidates. Mine16 was refreshed locally. No fresh native Win16
+interactive run was performed. No ROM credit.

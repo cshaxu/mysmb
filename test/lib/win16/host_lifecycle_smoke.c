@@ -14,6 +14,9 @@ static int device_bits=8,color_case;
 static int hooks_started,hooks_closed,reentrant_updates;
 static int scenario,view_kind,mouse_events,cancels,commands,text_draws,allocs;
 static HMENU attached_menu;
+static struct mygames_win16_menu_item item={"Action",42,1,0};
+static int checks,enables,redraws,fail_check,menu_queries;
+static UINT applied_flags;
 static int menu_sets,menu_destroys,menu_fail,menu_result,menu_visible=1;
 static unsigned long last_foreground,last_background;
 static struct mygames_kvm_input_event last_event;
@@ -87,22 +90,34 @@ int GetMessage(MSG *m,HWND w,int first,int last)
         m->message=WM_TIMER;
         switch(step++) {
         case 0:
-            if(!menu_result || attached_menu!=1 || menu_sets)failure=70;
-            menu_visible=0;view_kind=1;dirty=1;return 1;
+            if(!menu_result || attached_menu!=1 || menu_sets || checks || enables || redraws || menu_queries)failure=70;
+            return 1;
         case 1:
-            if(!menu_result || attached_menu || menu_sets!=1 || menu_destroys)failure=71;
-            return 1; /* Repeated hidden request must not call USER again. */
+            if(checks || enables || redraws || menu_queries)failure=71;
+            item.checked=0;fail_check=1;return 1;
         case 2:
-            if(menu_sets!=1)failure=72;
-            menu_visible=1;menu_fail=1;return 1;
+            if(checks!=1 || enables || redraws)failure=72;
+            return 1;
         case 3:
-            if(menu_result || attached_menu || menu_sets!=2 || menu_destroys)failure=73;
-            menu_fail=0;view_kind=0;dirty=1;return 1;
+            if(checks!=2 || enables || redraws!=1)failure=73;
+            menu_visible=0;view_kind=1;dirty=1;item.disabled=1;return 1;
         case 4:
-            if(!menu_result || attached_menu!=1 || menu_sets!=3)failure=74;
+            if(!menu_result || attached_menu || menu_sets!=1 || menu_destroys ||
+                checks!=2 || enables!=1 || redraws!=2)failure=74;
+            return 1;
+        case 5:
+            if(checks!=2 || enables!=1 || redraws!=2 || menu_queries!=3)failure=80;
+            menu_visible=1;menu_fail=1;return 1;
+        case 6:
+            if(menu_result || attached_menu || menu_sets!=2 || menu_destroys ||
+                checks!=2 || enables!=1 || redraws!=2)failure=81;
+            menu_fail=0;view_kind=0;dirty=1;return 1;
+        case 7:
+            if(!menu_result || attached_menu!=1 || menu_sets!=3 ||
+                checks!=2 || enables!=1 || redraws!=3)failure=82;
             if(scenario==3){menu_visible=0;view_kind=1;dirty=1;return 1;}
             /* The other run exits with the menu attached. */
-        case 5:
+        case 8:
             m->message=WM_CLOSE;return 1;
         default:failure=75;quit=1;return 0;
         }
@@ -168,13 +183,17 @@ HWND SetCapture(HWND w){HWND old=captured;captured=w;return old;}
 void ReleaseCapture(void){captured=0;}
 HMENU CreateMenu(void){return 1;}
 HMENU CreatePopupMenu(void){return 2;}
-int AppendMenu(HMENU m,unsigned short f,UINT id,const char *label){(void)m;(void)f;(void)id;(void)label;return 1;}
+int AppendMenu(HMENU m,unsigned short f,UINT id,const char *label){(void)m;(void)label;if(id==42){applied_flags=f&(MF_CHECKED|MF_GRAYED);if(applied_flags!=MF_CHECKED)failure=77;}return 1;}
 HMENU GetMenu(HWND w){(void)w;return attached_menu;}
 int SetMenu(HWND w,HMENU m){(void)w;++menu_sets;if(menu_fail)return 0;attached_menu=m;return 1;}
 int DestroyMenu(HMENU m){(void)m;++menu_destroys;return 1;}
-int CheckMenuItem(HMENU m,UINT id,UINT f){(void)m;(void)id;(void)f;return 1;}
-int EnableMenuItem(HMENU m,UINT id,UINT f){(void)m;(void)id;(void)f;return 1;}
-void DrawMenuBar(HWND w){(void)w;}
+int CheckMenuItem(HMENU m,UINT id,UINT f)
+{(void)m;(void)id;++checks;if(f&MF_CHECKED)failure=78;if(fail_check){--fail_check;return 1;}applied_flags&=~MF_CHECKED;return 1;}
+int EnableMenuItem(HMENU m,UINT id,UINT f)
+{(void)m;(void)id;++enables;if(!(f&MF_GRAYED))failure=79;applied_flags|=MF_GRAYED;return 0;}
+UINT GetMenuState(HMENU m,UINT id,UINT f)
+{(void)m;(void)id;(void)f;++menu_queries;return applied_flags;}
+void DrawMenuBar(HWND w){(void)w;++redraws;}
 HFONT CreateFont(int a,int b,int c,int d,int e,unsigned char f,unsigned char g,unsigned char h,unsigned char i,unsigned char j,unsigned char k,unsigned char l,unsigned char m,const char *n)
 {(void)a;(void)b;(void)c;(void)d;(void)e;(void)f;(void)g;(void)h;(void)i;(void)j;(void)k;(void)l;(void)m;(void)n;return fail_font?0:(HFONT)1;}
 void *SelectObject(HDC dc,void *o){(void)dc;return o;}
@@ -192,7 +211,6 @@ int main(void)
     struct mygames_win16_application app;
     struct mygames_win16_lifecycle hooks;
     int result,i;
-    static const struct mygames_win16_menu_item item={"Action",42,0,0};
     static const struct mygames_win16_menu group={"Menu",&item,1};
     RECT rect;
     unsigned long source_colors[16];
@@ -247,6 +265,7 @@ int main(void)
     for(scenario=3;scenario<=4;++scenario) {
         quit=exit_flag=step=failed_timer=0;dirty=1;wake=0;view_kind=0;
         menu_visible=1;menu_sets=menu_destroys=menu_fail=0;
+        checks=enables=redraws=fail_check=menu_queries=0;item.checked=1;item.disabled=0;
         if(mygames_win16_run(1,0,1,&app) || failure || allocs ||
             menu_destroys!=1 || attached_menu)return failure?failure:76;
     }
