@@ -4,7 +4,7 @@
 #include <string.h>
 
 /* Host-side exact model of the bounded DOS retained surface.  It deliberately
- * uses the same public PPU descriptors as devices.c and never reads PPU state
+ * uses the public PPU descriptors and never reads PPU state
  * while restoring an old presentation. */
 struct viewport { mygames_kvm_u8 page,x,y; };
 struct sprite_backup { mygames_kvm_u8 x,y,pixels[64]; };

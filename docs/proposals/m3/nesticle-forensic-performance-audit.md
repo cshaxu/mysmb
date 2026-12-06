@@ -1170,3 +1170,45 @@ dirty flags. The native Mine/shared library suites each passed 29/29 on x86
 and x64. Existing small-model DOS/Win16 units compiled and linked with
 the local archived compiler and SDK, and the resulting hybrid passed the
 MZ binding verifier. No interactive 16-bit timing result is claimed.
+
+## S8 admission - DOS presenter reachability and ownership
+
+Start Q01 and Q04. Establish the current link map for both DOS profiles
+before deleting old presentation code. Use the local archived compiler and
+previously admitted owner ROM solely as local build inputs. Their materials
+and derived outputs stay local under ignored build. Compare maps and native
+presenter behavior after pruning. Preserve diagnostics and input/audio order.
+Zero ROM equivalence credit. A full Mario delivery still needs all six profiles.
+
+### S8 P1 implementation and verification
+
+The baseline linker maps contain DEVICES_TEXT, RETAINED_BACKGROUND_TEXT,
+COMPACT_VGA_LAYOUT_TEXT and retained FAR_DATA. The product composition root
+calls only the native palette-band path. The old retained/compact entries
+and their private state were removed from the product device owner. Portable
+diagnostic owners and their focused tests remain. The two diagnostic probe
+recipes share the updated dependency list, which also explicitly names the
+command-line object now required by the DOS host.
+
+Same-input resource-free link comparison for Accelerated and 8086 shows a
+38,016 byte reduction in minimum resident size for each. DGROUP including
+stack falls from 45,136 to 24,176 bytes. Both new link maps omit the obsolete
+segments. Under fixed3000 DOSBox each ISA profile passes a 61,440 pixel
+synthetic check on both buffered and direct output, two graphics/text/graphics
+round trips, original video-state restoration and keyboard vector restoration.
+This is a device comparison, not a measured gameplay speed gain.
+
+All six formal profiles built locally and passed packaging checks. The 8086
+DOS and NE scanners reported zero newer-ISA candidates. Native x86 and x64
+resource-free suites each passed 288/288 and the two local-resource product
+self-tests passed. No game rules or PPU source changed. The published game
+files and local resources are excluded from Git. Q04 remains prospective:
+direct gate and clock calls should be introduced with a testable fixed binding
+without losing the portable root fixtures or adding a platform dependency to
+the PPU.
+
+The private Win3.1 operational probe had no guest receipt after 150 seconds.
+The same environment also produced no receipt in the 45-second control run
+with the previously accepted 86w. Therefore fresh Win16 interactive evidence
+is unavailable. Build, MZ/NE binding and ISA evidence are recorded separately.
+The Q01 DOS removal is complete. Q04 direct calls remain a separate change.
