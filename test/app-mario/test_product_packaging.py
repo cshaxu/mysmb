@@ -62,12 +62,38 @@ def main():
         command.extend(['-OutputDirectory', str(products)])
         result = subprocess.run(command, capture_output=True, text=True, timeout=20)
         assert (result.returncode == 0) == expected, result.stdout + result.stderr
+        return result
 
     (products / 'mysmb16.exe').write_bytes(b'retired alias')
     invoke(True)
     for name, source in zip(('mysmb16c.exe', 'mysmb16w.exe', 'mysmb32.exe', 'mysmb64.exe', 'mysmb86c.exe', 'mysmb86w.exe'), inputs):
         assert (products / name).read_bytes() == inputs[source]
     assert not (products / 'mysmb16.exe').exists()
+    invoke(True)
+    # The last target is locked after the first five can be replaced.
+    # Distinct old bytes distinguish actual rollback from a mixed release.
+    import ctypes
+    from ctypes import wintypes
+    create_file = ctypes.windll.kernel32.CreateFileW
+    create_file.argtypes = [wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD,
+                            ctypes.c_void_p, wintypes.DWORD, wintypes.DWORD, wintypes.HANDLE]
+    create_file.restype = wintypes.HANDLE
+    close_handle = ctypes.windll.kernel32.CloseHandle
+    close_handle.argtypes = [wintypes.HANDLE]
+    previous = {p: b'old ' + p.name.encode() for p in products.glob('mysmb*.exe')}
+    for path, data in previous.items():
+        path.write_bytes(data)
+    first = products / 'mysmb16c.exe'
+    first.unlink()
+    del previous[first]
+    handle = create_file(str(products / 'mysmb86w.exe'), 0x80000000, 1, None, 3, 0, None)
+    assert handle not in (None, ctypes.c_void_p(-1).value)
+    try:
+        result = invoke(False)
+        assert 'Replace' in result.stderr, result.stdout + result.stderr
+    finally:
+        close_handle(handle)
+    assert {p: p.read_bytes() for p in products.glob('mysmb*.exe')} == previous
     invoke(True)
     invoke(False, Dos86IsaReceipt=paths['Win86IsaReceipt'])
     invoke(False, Win86Executable=paths['Win32Executable'])
@@ -95,7 +121,7 @@ def main():
     (paths['Win32BuildDirectory'] / 'build.ninja').write_text('MYSMB_LOCAL_TITLE=1\n')
     (paths['Win32BuildDirectory'] / 'CMakeCache.txt').write_text('no resource binding\n')
     invoke(False)
-    print('Six-product packaging: two positive and thirteen negative joins passed')
+    print('Six-product packaging: three positive and fourteen negative joins passed')
 
 
 if __name__ == '__main__':

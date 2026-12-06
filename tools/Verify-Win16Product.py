@@ -22,7 +22,9 @@ def main():
     for name in ('compiler', 'sdk', 'windows_library', 'runtime_library',
                  'windows_directory', 'dosbox', 'config', 'product'):
         value = getattr(args, name).resolve()
-        assert (value.is_dir() if name in ('sdk', 'windows_directory') else value.is_file()), 'Missing configured input: ' + name
+        exists = value.is_dir() if name in ('sdk', 'windows_directory') else value.is_file()
+        if not exists:
+            raise SystemExit('Missing configured input: ' + name)
         setattr(args, name, value)
     temporary = repository / 'build/tmp16'
     temporary.mkdir(exist_ok=True)
@@ -61,17 +63,22 @@ def main():
             '-noconsole'], cwd=root, startupinfo=startup, stdout=log, stderr=subprocess.STDOUT,
             env=dict(os.environ, SDL_VIDEODRIVER='dummy', SDL_AUDIODRIVER='dummy'))
         try:
-            assert process.wait(timeout=150) == 0, 'DOSBox failed'
+            if process.wait(timeout=150) != 0:
+                raise SystemExit('DOSBox failed')
         finally:
             if process.poll() is None:
                 process.terminate()
                 process.wait(timeout=5)
-    assert hashlib.sha256(args.config.read_bytes()).hexdigest() == before, 'Persistent config changed'
+    if hashlib.sha256(args.config.read_bytes()).hexdigest() != before:
+        raise SystemExit('Persistent config changed')
     values = dict(line.split() for line in receipt.read_text().splitlines() if line.strip())
-    assert int(values['WinExec']) >= 32 and values.get('window') == '1' and values.get('exit') == '1', values
-    assert 'timeout' not in values, values
+    if not (int(values['WinExec']) >= 32 and values.get('window') == '1' and values.get('exit') == '1'):
+        raise SystemExit(values)
+    if 'timeout' in values:
+        raise SystemExit(values)
     for phase in ('graphics_colors', 'text_colors', 'graphics_return_colors'):
-        assert int(values[phase]) > 1, ('Blank presentation', phase, values)
+        if int(values[phase]) <= 1:
+            raise SystemExit(('Blank presentation', phase, values))
     result = dict(productSha256=hashlib.sha256(args.product.read_bytes()).hexdigest(),
         configUnchanged=True, cycles=3000, stages=values,
         scope='Win3.1 enhanced-mode startup, graphics/text/graphics and exit; not8088 hardware qualification')

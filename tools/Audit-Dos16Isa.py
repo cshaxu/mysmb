@@ -27,7 +27,8 @@ def main():
     segments = []
     if args.ne:
         ne = struct.unpack_from('<I', data, 60)[0]
-        assert data[ne:ne+2] == b'NE', 'Missing NE header'
+        if not (data[ne:ne+2] == b'NE'):
+            raise SystemExit('Missing NE header')
         count = struct.unpack_from('<H', data, ne+0x1c)[0]
         table = ne + struct.unpack_from('<H', data, ne+0x22)[0]
         shift = struct.unpack_from('<H', data, ne+0x32)[0]
@@ -36,7 +37,8 @@ def main():
             if sector and not flags & 1:
                 begin = sector << shift
                 length = length or 65536
-                assert begin+length <= len(data), 'Truncated NE code segment'
+                if not (begin+length <= len(data)):
+                    raise SystemExit('Truncated NE code segment')
                 segments.append((begin, length, 'NE'+str(i+1)))
         header = 0
     else:
@@ -45,7 +47,8 @@ def main():
                                 (args.directory / 'mysmb-dos16.map').read_text(), re.M):
             if int(match[3], 16):
                 segments.append((int(match[1], 16), int(match[3], 16), match[4]))
-    assert segments, 'No executable CODE segments'
+    if not (segments):
+        raise SystemExit('No executable CODE segments')
     candidates = []
     runtime_data = []
     instructions = 0

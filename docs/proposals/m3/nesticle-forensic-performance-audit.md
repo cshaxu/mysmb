@@ -1122,3 +1122,31 @@ Q02/Q06/Q07 (console lifecycle and input across both apps), Q03/Q13
 Q12 moves. Q08 records an architectural constraint. These are proposals
 for subsequent admission. S5 closes with no production or executable change.
 Historical 1992/1992, retained 1991/1992 nodes and 4260/4261 feasible edges.
+
+## S6 admission - publication and acceptance checks
+
+Owner delegates implementation of the S5 findings. First fix Q03, the
+six-product publication transaction and optimized-Python verification
+failures. Next planned groups are DOS presenter ownership, bounded console
+changes, and measured short circuits. Unadmitted research follows those groups.
+S6 is tooling only. Validate with independent file/header fixtures, including
+a blocked later destination and optimized Python. Zero ROM scope.
+
+### S6 P1 closure
+
+Q03 complete for ordinary publication failures. The packager locks its
+workspace, validates staged copies, replaces files with per-file backups,
+and rolls back replacements and new files if a destination fails. The legacy
+alias is part of the same operation. If rollback itself fails, keep the
+transaction directory and recovery metadata and refuse another publish.
+This is rollback, with no claim of simultaneous visibility to unrelated
+readers or automatic recovery after process termination. Staging and output
+must share a volume. Both hybrid pairs go through the same verification loop.
+
+The packaging fixture passed three positive and fourteen negative joins,
+including an actual Windows file lock on the last destination. It verified
+that four old files were restored and a newly installed file was removed.
+ISA tests passed four cases including malformed NE input under Python -O.
+The Win16 probe rejected missing configured input under Python -O with an
+explicit exit. Its device, timeout and receipt checks now execute under -O.
+This tooling-only change used synthetic files and did not rebuild a game.

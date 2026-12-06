@@ -28,6 +28,19 @@ class IsaAuditTest(unittest.TestCase):
         self.assertEqual(len(hits), 5)
         self.assertEqual(hits[0]['fileOffset'], 5)
 
+    def test_optimized_python_rejects_invalid_inputs(self):
+        parent = REPOSITORY / 'build/isa-audit-unit'
+        parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=parent) as temporary:
+            root = Path(temporary)
+            binary = root / 'invalid.exe'
+            binary.write_bytes(bytes(128))
+            result = subprocess.run([sys.executable, '-O', str(SPEC.origin),
+                '--ne', str(binary), '--output', str(root / 'isa.json')], capture_output=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn(b'Missing NE header', result.stderr)
+            self.assertFalse((root / 'isa.json').exists())
+
     def test_switch_data_and_code_boundaries(self):
         parent = REPOSITORY / 'build/isa-audit-unit'
         parent.mkdir(parents=True, exist_ok=True)

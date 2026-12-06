@@ -12,6 +12,8 @@ param(
     [string]$OutputDirectory = ''
 )
 
+$ErrorActionPreference = 'Stop'
+
 if ($OutputDirectory -eq '') {
     $OutputDirectory = Join-Path (Split-Path -Parent $PSCommandPath) '..\assets\mario'
 }
@@ -99,36 +101,115 @@ function Assert-8086Receipt([string]$Path, [string]$Receipt, [string]$Format) {
     }
 }
 
-Require-File $Dos16Executable 'DOS executable'
-Require-File $Win16Executable 'Win16 executable'
-Require-File $Win32Executable 'Win32 executable'
-Require-File $Win64Executable 'Win64 executable'
-Assert-16BitKind $Dos86Executable $false
-Assert-16BitKind $Win86Executable $true
-Assert-8086Receipt $Dos86Executable $Dos86IsaReceipt 'MZ'
-Assert-8086Receipt $Win86Executable $Win86IsaReceipt 'NE'
-Assert-16BitKind $Dos16Executable $false
-Assert-16BitKind $Win16Executable $true
-Assert-PeMachine $Win32Executable 0x014c 'Win32 executable'
-Assert-PeMachine $Win64Executable 0x8664 'Win64 executable'
-Assert-LocalResourceBuild $Win32BuildDirectory 'Win32 build'
-Assert-LocalResourceBuild $Win64BuildDirectory 'Win64 build'
 
-# A hybrid must contain this exact DOS program, including resident bounds.
-& python (Join-Path $PSScriptRoot 'bind_win16_mz.py') --stub $Dos16Executable --hybrid $Win16Executable
-if ($LASTEXITCODE -ne 0) { throw 'Win16 hybrid does not preserve the DOS program' }
+$products = [ordered]@{
+    'mysmb16c.exe' = $Dos16Executable
+    'mysmb16w.exe' = $Win16Executable
+    'mysmb32.exe' = $Win32Executable
+    'mysmb64.exe' = $Win64Executable
+    'mysmb86c.exe' = $Dos86Executable
+    'mysmb86w.exe' = $Win86Executable
+}
+$output = [IO.Path]::GetFullPath($OutputDirectory)
+$work = Join-Path (Split-Path -Parent $PSScriptRoot) 'build/mario-publication'
+if ([IO.Path]::GetPathRoot($output) -ne [IO.Path]::GetPathRoot($work)) {
+    throw 'Publication requires an output directory on the build volume.'
+}
+[IO.Directory]::CreateDirectory($work) | Out-Null
+$lock = [IO.File]::Open((Join-Path $work 'lock'), 'OpenOrCreate', 'ReadWrite', 'None')
+$transaction = Join-Path $work 'pending'
+$cleanup = $false
+try {
+    if ([IO.Directory]::Exists($transaction)) {
+        throw "Prior publication requires inspection before retry: $transaction"
+    }
+    [IO.Directory]::CreateDirectory($transaction) | Out-Null
+    $cleanup = $true
+    $staged = @{}
+    foreach ($name in $products.Keys) {
+        Require-File $products[$name] $name
+        $staged[$name] = Join-Path $transaction $name
+        [IO.File]::Copy([IO.Path]::GetFullPath($products[$name]), $staged[$name])
+    }
 
-& python (Join-Path $PSScriptRoot 'bind_win16_mz.py') --stub $Dos86Executable --hybrid $Win86Executable
-if ($LASTEXITCODE -ne 0) { throw '8086 hybrid does not preserve the8086 DOS program' }
+    Assert-16BitKind $staged['mysmb86c.exe'] $false
+    Assert-16BitKind $staged['mysmb86w.exe'] $true
+    Assert-8086Receipt $staged['mysmb86c.exe'] $Dos86IsaReceipt 'MZ'
+    Assert-8086Receipt $staged['mysmb86w.exe'] $Win86IsaReceipt 'NE'
+    Assert-16BitKind $staged['mysmb16c.exe'] $false
+    Assert-16BitKind $staged['mysmb16w.exe'] $true
+    Assert-PeMachine $staged['mysmb32.exe'] 0x014c 'Win32 executable'
+    Assert-PeMachine $staged['mysmb64.exe'] 0x8664 'Win64 executable'
+    Assert-LocalResourceBuild $Win32BuildDirectory 'Win32 build'
+    Assert-LocalResourceBuild $Win64BuildDirectory 'Win64 build'
 
-New-Item -ItemType Directory -Force -Path $OutputDirectory | Out-Null
-Copy-Item -LiteralPath $Dos16Executable -Destination (Join-Path $OutputDirectory 'mysmb16c.exe') -Force
-Copy-Item -LiteralPath $Win16Executable -Destination (Join-Path $OutputDirectory 'mysmb16w.exe') -Force
-Copy-Item -LiteralPath $Win32Executable -Destination (Join-Path $OutputDirectory 'mysmb32.exe') -Force
-Copy-Item -LiteralPath $Win64Executable -Destination (Join-Path $OutputDirectory 'mysmb64.exe') -Force
-Copy-Item -LiteralPath $Dos86Executable -Destination (Join-Path $OutputDirectory 'mysmb86c.exe') -Force
-Copy-Item -LiteralPath $Win86Executable -Destination (Join-Path $OutputDirectory 'mysmb86w.exe') -Force
-$legacy = Join-Path $OutputDirectory 'mysmb16.exe'
-if (Test-Path -LiteralPath $legacy -PathType Leaf) {
-    Remove-Item -LiteralPath $legacy -Force
+    foreach ($profile in @('16', '86')) {
+        & python -B (Join-Path $PSScriptRoot 'bind_win16_mz.py') --stub $staged["mysmb${profile}c.exe"] --hybrid $staged["mysmb${profile}w.exe"]
+        if ($LASTEXITCODE -ne 0) { throw "Profile $profile hybrid does not preserve its DOS program" }
+    }
+
+    [IO.Directory]::CreateDirectory($output) | Out-Null
+    $legacy = 'mysmb16.exe'
+    $names = @($products.Keys) + @($legacy)
+    $existing = @{}
+    foreach ($name in $names) {
+        $destination = Join-Path $output $name
+        if ([IO.Directory]::Exists($destination)) { throw "Product destination is a directory: $destination" }
+        $existing[$name] = [IO.File]::Exists($destination)
+    }
+    ConvertTo-Json -InputObject @{ output = $output; existing = $existing } |
+        Set-Content -LiteralPath (Join-Path $transaction 'recovery.json')
+    $attempted = [Collections.Generic.List[string]]::new()
+    try {
+        foreach ($name in $names) {
+            $destination = Join-Path $output $name
+            $backup = Join-Path $transaction "$name.old"
+            if ($name -eq $legacy -and !$existing[$name]) { continue }
+            $attempted.Add($name)
+            if ($name -eq $legacy) {
+                [IO.File]::Move($destination, $backup)
+            } elseif ($existing[$name]) {
+                [IO.File]::Replace($staged[$name], $destination, $backup)
+            } else {
+                [IO.File]::Move($staged[$name], $destination)
+            }
+        }
+    } catch {
+        $failure = $_
+        $rollbackFailures = @()
+        for ($i = $attempted.Count - 1; $i -ge 0; --$i) {
+            $name = $attempted[$i]
+            $destination = Join-Path $output $name
+            $backup = Join-Path $transaction "$name.old"
+            try {
+                if ([IO.File]::Exists($backup)) {
+                    if ([IO.File]::Exists($destination)) {
+                        [IO.File]::Replace($backup, $destination, (Join-Path $transaction "$name.failed"))
+                    } else {
+                        [IO.File]::Move($backup, $destination)
+                    }
+                } elseif (!$existing[$name] -and ![IO.File]::Exists($staged[$name])) {
+                    [IO.File]::Delete($destination)
+                } elseif ($existing[$name] -and ![IO.File]::Exists($destination)) {
+                    throw 'The previous file and its backup are both missing.'
+                }
+            } catch {
+                $rollbackFailures += "$name ($_)"
+            }
+        }
+        if ($rollbackFailures.Count) {
+            $cleanup = $false
+            throw "Publication failed ($failure). Recovery retained at $transaction. Restore failed: $rollbackFailures"
+        }
+        throw $failure
+    }
+} finally {
+    try {
+        if ($cleanup) {
+            Get-ChildItem -LiteralPath $transaction -File | Remove-Item -Force
+            [IO.Directory]::Delete($transaction)
+        }
+    } finally {
+        $lock.Dispose()
+    }
 }
