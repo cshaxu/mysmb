@@ -7,9 +7,11 @@
 #include "win32/window.h"
 #include "win32/launch.h"
 #include "win32/text_console.h"
+#include "win32/console_acquisition.h"
 
 static MineSession session;
 static struct mygames_win32_text_console console;
+static struct mygames_win32_console_acquisition acquisition;
 static struct mygames_win32_input keys;
 static struct mygames_win32_window_input pointer;
 static struct mygames_win32_window_geometry geometry;
@@ -80,15 +82,24 @@ static void compose(void)
         for(i=0;i<width*rows;++i)pixels[offset+i]=mygames_kvm_color_text_rgb(band_pixels[i]);
     }
 }
-static int text_view(void)
+static void show_text_view(void)
 {
-    int ok;
-    if(console.opened)ok=mygames_win32_text_console_resume(&console);
-    else ok=mygames_win32_text_console_open_profile(&console,window,25,"Mine");
-    if(!ok)return 0;
     session.text_mode=1;ShowWindow(window,SW_HIDE);
     if(console.window_usable){ShowWindow(console.window,SW_SHOW);SetForegroundWindow(console.window);}
-    session.app.dirty=1;return 1;
+    session.app.dirty=1;
+}
+
+static int text_view(void)
+{
+    if(acquisition.thread)return 1;
+    if(console.opened) {
+        if(mygames_win32_text_console_resume(&console)) {
+            show_text_view();
+            return 1;
+        }
+        mygames_win32_text_console_close(&console);
+    }
+    return mygames_win32_console_acquisition_begin(&acquisition,window,25U,"Mine");
 }
 static void graphics_view(void)
 {
@@ -110,7 +121,8 @@ int main(int argc,char **argv)
 {
     MSG message;
     unsigned int records;
-    int text=mygames_win32_console_acquire(0)==MYGAMES_WIN32_CONSOLE_BORROWED;
+    int borrowed=mygames_win32_console_acquire(0)==MYGAMES_WIN32_CONSOLE_BORROWED;
+    int text=borrowed;
     int i,presented;
     unsigned short old_width,old_height;
     for(i=1;i<argc;++i){
@@ -124,25 +136,35 @@ int main(int argc,char **argv)
     window=mygames_win32_window_create(GetModuleHandle(NULL),"MyGamesMine","Mine",procedure,&geometry);
     if(!window)return 1;
     create_menu();
-    if(text){if(!text_view())graphics_view();}
+    if(text && borrowed &&
+        mygames_win32_text_console_open_profile(&console,window,25U,"Mine"))show_text_view();
     else {
-        DWORD console_pid;
         /* Preserve an inherited parent even when --window overrides display. */
-        if(GetConsoleProcessList(&console_pid,1U)){
+        if(!text && borrowed){
             if(mygames_win32_text_console_open_profile(&console,window,25,"Mine"))
                 mygames_win32_text_console_suspend(&console);
         }
         graphics_view();
+        if(text)text_view();
     }
-    while(!session.app.quit){
+    for(;;){
         while(PeekMessage(&message,NULL,0,0,PM_REMOVE)){
             if(message.message==WM_QUIT){session.app.quit=1;break;}
             TranslateMessage(&message);DispatchMessage(&message);
         }
+        if(session.app.quit) {
+            (void)mygames_win32_console_acquisition_finish(&acquisition,NULL);
+            if(!acquisition.thread)break;
+            MsgWaitForMultipleObjects(1,&acquisition.thread,FALSE,20,QS_ALLINPUT);
+            continue;
+        }
+        if(acquisition.thread)session.app.switch_view=0;
+        if(mygames_win32_console_acquisition_finish(&acquisition,&console)>0)
+            show_text_view();
         for(records=0U;records<64U && session.text_mode &&
             mygames_win32_text_console_dispatch(&console,&keys,console_input,&session);++records) {}
         mine_session_update(&session,GetTickCount());
-        if(session.app.switch_view){
+        if(!session.app.quit && session.app.switch_view){
             session.app.switch_view=0;app_cancel(&session.app);
             if(session.text_mode)graphics_view();else text_view();
             mygames_win32_input_clear(&keys);
@@ -164,7 +186,8 @@ int main(int argc,char **argv)
                 else if(presented==MYGAMES_WIN32_CONSOLE_DEFER)session.app.dirty=1;
             }else InvalidateRect(window,NULL,FALSE);
         }
-        MsgWaitForMultipleObjects(0,NULL,FALSE,20,QS_ALLINPUT);
+        MsgWaitForMultipleObjects(acquisition.thread?1U:0U,&acquisition.thread,
+            FALSE,20,QS_ALLINPUT);
     }
     mygames_win32_text_console_close(&console);DestroyWindow(window);return 0;
 }

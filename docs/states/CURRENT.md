@@ -1,25 +1,25 @@
 # Project Status
 
-## M3 T47 S13 Packet
+## M3 T47 S14 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T47 S13, implementation closed. |
+| Identifier Mode | Continuation M3 T47 S14, implementation closed. |
 | Admission And Approval | Owner delegates S5 remediation. |
-| Objective | Deliver ordered events from one Win32 console input record synchronously. |
-| Non-goals | Preserve native input queue, app controls and console ownership. |
-| Reference Baseline | 8161702c. |
-| Candidate Proposal | [S13 admission](../proposals/m3/nesticle-forensic-performance-audit.md#s12-admission---win32-console-input-dispatch). |
-| Files And ABI Surface | Shared Win32 input and both app composition roots and their probes. |
+| Objective | Share asynchronous Win32 console acquisition across both apps. |
+| Non-goals | Preserve parent console launch policy, rendering and app input semantics. |
+| Reference Baseline | 32d65020. |
+| Candidate Proposal | [S14 admission](../proposals/m3/nesticle-forensic-performance-audit.md#s14-admission---shared-win32-console-acquisition). |
+| Files And ABI Surface | Shared Win32 console lifecycle, both app roots and host fixtures. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
-| Verification | Input record ordering, Tab lifecycle, native suites and local packaging. |
+| Verification | Controlled delayed acquisition and result ownership, both Win32 host routes, native suites and local packaging. |
 | Expected Markers | Zero ROM scope and additions. Retained 1991/1992 nodes and 4260/4261 edges. |
-| Asset Needs | Existing archived legacy compiler, SDK and previously admitted owner-local ROM for product builds. |
-| Reporting Requirements | Record ordering, lifecycle and build evidence. |
-| Stop Conditions | Input loss, reentry or presentation regression. |
-| Exit Criteria | Both app host routes and native tests pass. |
+| Asset Needs | Existing legacy toolchain, SDK and previously admitted local build inputs. |
+| Reporting Requirements | Report duplicate requests, late completion, close and console ownership. |
+| Stop Conditions | Concurrent console ownership, stale completion, or host lifecycle regression. |
+| Exit Criteria | Controlled lifecycle and both app host routes pass, with six local Mario profiles. |
 | Original Owner Request | Set an implementation goal and apply audit fixes. |
-| Similar-Issue Sweep | Both Win32 roots, three lifecycle paths and native input probes. |
+| Similar-Issue Sweep | Both Win32 roots, startup/Tab/close routes and shared thread ownership. |
 
 ## Current Technical Baseline
 
@@ -29,10 +29,6 @@ alternatives stay in DOS adapters. Win16 now publishes after a slow tick batch
 instead of waiting indefinitely for debt to vanish. Research stays unadmitted.
 Historical1992/1992;retained local1991/1992nodes and4260/4261feasible controls
 unchanged,not an end-to-end certificate.
-
-## S6 Closure
-
-Publication rollback, locked-target integration and optimized Python checks passed.
 
 ## S7 Closure
 
@@ -79,3 +75,9 @@ Both Win32 roots consume each console record through an ordered event sink.
 Native suites passed 288/288 per width. Mario, Mine and shared-library
 private-desktop routes passed on x86 and x64. All six Mario profiles were
 built and packaged locally. Mine32 and Mine64 were refreshed.
+
+## S14 Closure
+
+Mario and Mine share asynchronous Win32 console acquisition. Both native
+suites passed 289/289. Both app and shared device host suites passed on
+both widths. All six Mario profiles and Mine32/64 were refreshed locally.

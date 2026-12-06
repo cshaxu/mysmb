@@ -142,8 +142,19 @@ def main():
             handle=start('cmd.exe /d /c ""%s" "%s""' % (args.parent.resolve(),output / 'parent-diagnostic.txt'),name,output)
             handles.append(handle);completed(handle)
             rows.append(dict(route="borrowed-buffer/settings/Tab/error-restore",exitCode=0))
-            handle=start('cmd.exe /d /c ""%s" "%s" maximized"' % (args.parent.resolve(),output / 'parent-max-diagnostic.txt'),name,output)
+            # Maximizing and restoring a classic window is a conhost contract.
+            # Start that host explicitly so delegation to Terminal cannot change
+            # the presenter. Keep the probe status separate from the wrapper.
+            max_status=output/"parent-max-exit.txt"
+            max_status.unlink(missing_ok=True)
+            max_command=output/"parent-max.cmd"
+            max_command.write_text('@echo off\n"%s" "%s" maximized\necho %%errorlevel%% >"%s"\n' %
+                                   (args.parent.resolve(),output/"parent-max-diagnostic.txt",max_status))
+            handle=start('conhost.exe cmd.exe /d /c ""%s""' % max_command,name,output)
             handles.append(handle);completed(handle)
+            require(max_status.exists() and max_status.read_text().strip()=="0",
+                    "Maximized classic parent probe result: "+
+                    (max_status.read_text().strip() if max_status.exists() else "missing"))
             rows.append(dict(route="maximized-parent/settings/error-restore",exitCode=0))
             for variant in ("borrowed-null","borrowed-foreign"):
                 fixture_output=output/variant;fixture_output.mkdir(exist_ok=True)

@@ -255,7 +255,7 @@ static void input_only_step(HWND window)
     {
         DWORD deadline=GetTickCount()+8000U;
         MSG message;
-        while(g_console_thread && (LONG)(GetTickCount()-deadline)<0L) {
+        while(g_console_acquisition.thread && (LONG)(GetTickCount()-deadline)<0L) {
             while(PeekMessage(&message,NULL,0U,0U,PM_REMOVE)) {
                 TranslateMessage(&message);DispatchMessage(&message);
             }
@@ -537,7 +537,7 @@ static int mysmb_fixture_run(HINSTANCE instance,HINSTANCE previous,LPSTR command
                     if(file) {
                         fprintf(file,"cycle=%u text=%u borrowed=%u opened=%u thread=%d error=%lu processes=%lu\n",
                             i,g_text_mode,g_console.borrowed,g_console.opened,
-                            g_console_thread!=NULL,(unsigned long)error,(unsigned long)count);
+                            g_console_acquisition.thread!=NULL,(unsigned long)error,(unsigned long)count);
                         fclose(file);
                     }
                 }

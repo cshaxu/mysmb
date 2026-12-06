@@ -1364,3 +1364,43 @@ DOS sampled pointer input stays with its existing owner. The console adapter's
 native record conversions and no-record/suspended returns are checked in the
 shared Win32 host fixture because they use real Console handles. The app
 fixtures own the application-facing Tab, focus and borrowed-console joins.
+
+## S14 admission - Shared Win32 console acquisition
+
+Implement Q07 for both Win32 apps. A shared acquisition owner exposes one
+pending operation and consumes its result exactly once. App roots retain
+presenter policy. A close before completion drains and disposes of the
+result while the message pump is still available. Preserve existing host
+attachment and settings restoration. Zero ROM scope.
+
+### S14 P1 closure
+
+Q07 now has one shared Win32 thread owner for first-time graphical to
+console transitions. It transfers the completed console once, or closes a
+late result when the root is quitting. Both roots keep dispatching Windows
+messages before accepting or disposing of the result. Repeated requests
+during one acquisition are coalesced; failed borrowed-console resume falls
+back to asynchronous acquisition. Existing inherited startup and successful
+borrowed resume use their existing direct paths. Neither app starts another
+process or adds a request queue.
+
+The sweep covered both Win32 composition roots and all of their startup,
+Tab, recovery and close call sites. The shared library retains synchronous
+console APIs for already-attached startup and device fixtures. The
+owner-local delayed-backend test verifies invalid/duplicate requests, pending
+polls, late-result disposal, one-time acceptance and failed acquisition.
+Actual borrowed and owned results, repeated Tab, focus, geometry and exit
+are covered by the hosted app/device suites. Explicitly start classic conhost
+for the maximize/restore test and read the child receipt. Earlier implicit
+launches reported mismatched geometry or a timeout. The final explicit-host
+route passed with both architectures and retains the same cell and geometry
+assertions.
+
+Native suites passed 289/289 on x86 and x64. Shared, Mario and Mine
+private-desktop routes passed on both widths. All six Mario EXEs built and
+passed local packaging; both 8086 instruction inventories reported zero
+candidates. Mine32 and Mine64 refreshed. No new interactive DOS/Win16 run
+or RDP run was performed. Compared with S13, Mario32 size is unchanged,
+Mario64 grew 512 bytes, Mine32 grew 4138 bytes, and Mine64 grew 2599 bytes.
+Zero scoped or new ROM matches. Historical nodes 1992/1992. Retained
+current verification 1991/1992 nodes and 4260/4261 feasible control edges.

@@ -3,6 +3,7 @@ if(NOT WIN32)
 endif()
 
 add_library(mygames_win32 STATIC
+    console_acquisition.c
     pcm.c
     pcm_session.c
     file.c
@@ -68,3 +69,9 @@ add_custom_target(mygames_win32_host_integration
         --output "${CMAKE_BINARY_DIR}/library-host-integration"
     DEPENDS mygames_win32_devices_probe
     USES_TERMINAL VERBATIM)
+
+add_executable(mygames_win32_console_acquisition_smoke
+    ${CMAKE_SOURCE_DIR}/test/lib/win32/console_acquisition_smoke.c)
+target_link_libraries(mygames_win32_console_acquisition_smoke PRIVATE mygames_win32)
+add_test(NAME mygames.win32-console-acquisition COMMAND mygames_win32_console_acquisition_smoke)
+set_tests_properties(mygames.win32-console-acquisition PROPERTIES TIMEOUT 15)
