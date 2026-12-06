@@ -1039,3 +1039,86 @@ The additional build/test/governance surface establishes six-profile delivery.
 Accepted S1-S3 generated trees and the isolated pre-release i86 tree are removed;
 neutral conclusions remain here. Only current S4 build/qualification outputs
 are retained pending owner acceptance,with formal EXEs in ignored assets/mario.
+
+## S5 admission - repository code quality audit
+
+Owner accepted S4 at d41d9148. S5 audits both app trees, all four shared
+libraries, and their build, publication and test boundaries. Previously
+unadmitted research moves from S5-S7 to S6-S8. Audit findings must identify
+caller, callee, current and proposed mechanism, ownership, timing, failure
+behavior and a verification route as applicable. Production fixes require a
+subsequent admission. No game node or relation changes category in this S.
+
+## S5 P1 findings - code quality across both apps and the shared libraries
+
+Baseline d41d9148. Static inventory covered all production source owners
+(226 C files), the platform composition roots, declared build inputs and
+affected test owners. The findings below come from specific call sites and
+state transitions. This is component-level review, not a line-by-line branch
+audit. Timing benefits and link-map savings remain to be measured during
+implementation.
+
+| ID | Priority and scope | Evidence and recommended change | Acceptance check |
+| --- | --- | --- | --- |
+| Q01 | P0, Mario DOS presenter | `devices.c` defines retained-background and compact-page public entry points with no production callers. `main_dos16.c` calls the native palette-band output, yet the DOS builder includes retained and compact owners. The compact fallback comment promises native rows but actually calls the legacy retained renderer. Check both DOS link maps, then move experiments into diagnostics or remove them from the product. Keep native VGA, pacing, text and lifecycle as separate responsibilities. | Confirm source and map reachability, AB/ABC output, memory, Tab, DOS turbo and both ISA inventories. |
+| Q02 | P0, Win32 console capability | `text_console_geometry.c:mygames_win32_console_indexed_carrier` treats a hidden 2x4 font as an indexed-only capability. This is a host fingerprint. `launch.c:mygames_win32_parent_console_available` also frees or attaches a console as part of a boolean check, then callers acquire it again. Give console acquisition one owner and a result carrying actual attachment and capabilities. Keep the existing compatibility behavior until a host contract or capability probe distinguishes indexed carriers from real VT output. | Borrowed and owned console joins, hidden carrier, Terminal, classic console, failed attachment, restore and repeated Tab. Test a parent beyond the fixed first 64 console PIDs. |
+| Q03 | P0, six-product publication | `Package-MySMB.ps1` validates before six sequential copies. A locked target or copy failure can still expose a mixed set. Stage under the destination volume and define rollback and a commit receipt, with terminating copy errors and addressable recovery. ISA and Win16 runtime verdicts in `Audit-Dos16Isa.py` and `Verify-Win16Product.py` use Python asserts, which optimized Python suppresses. Use explicit runtime failures for acceptance checks. | Inject a failure midway through publication, verify all old hashes or an explicit recoverable state, and run malformed fixture checks with Python optimization enabled. |
+| Q04 | P1, Mario DOS direct calls | `main_dos16.c:should_present` ignores context and forwards to the only real device gate. Clock reset has a similar adapter seam. Production can call those fixed synchronous DOS owners directly from the platform composition path. Keep the headless root seam where a test or alternate backend actually substitutes behavior. Consolidate the three mutually selected output constructor/bind paths after confirming production uses only palette rows. | Inspect production and test callers, preserve far-pointer lifetimes, same frame acceptance, reset and input order, and measure the removed hot dispatch separately. |
+| Q05 | P1, Mine direct calls and file ownership | `graphics/scene.c:mine_graphics_mouse` mixes drawing and pointer-to-command routing. `text/scene.c:text_mouse` does likewise. Move hit testing and gesture policy into one app-owned pointer module with per-view geometry and direct calls from `session.c`; retain independent renderers. Keep the small `core/mine.c` and app/session modules separate. | Existing Mine core/application/presentation tests plus text vs graphics coordinates, capture loss, off-board and simultaneous buttons. |
+| Q06 | P1, Win32 callback instead of local staging | `text_console_input.c` fills pending slots to expand a single INPUT_RECORD into ordered neutral events. Win16 already delivers an equivalent bounded pointer batch inline. Offer a synchronous event sink for each consumed console record to remove cursor-state staging if both Win32 roots can consume it inline. Keep the OS queue and DOS sampled mouse batch. Focus then cancel order, reentry, and borrowed payload lifetime are the design constraints. | Multi-button and focus/cancel ordering, bounded record budget, no event loss across Tab or borrowed console detach. |
+| Q07 | P1, Win32 asynchronous console acquisition | Mario's `main_win32.c:mygames_win32_console_job` isolates potentially blocking host acquisition. Mine's Win32 main still opens synchronously. Extract a Win32 console transition owner with one outstanding request and a completion event/result. Both apps own when to change view. Do not add a general FIFO for repeated toggles; cancellation or coalescing needs explicit semantics. | Slow host attach, double Tab, close during attach, stale completion and borrowed vs owned cleanup in both apps. |
+| Q08 | P1, audio queues and platform boundary | `win32/pcm_session.c` and the Win16/DOS PCM owners hold buffers until device completion. Preserve bounded buffering, order, generation/reset and shutdown fences. A callback may wake the owning thread, while PCM transport remains queued. Mario core to synchronous APU-frame synthesis is a direct edge. Preserve the ordered APU write batch, including repeated identical values. Keep physical waveOut/DMA mechanics in the respective libraries. | Burst, saturation, buffer reuse, stale completion, repeated trigger and rollback of failed load/reset. |
+| Q09 | P1, Win16 menu short circuit | `lib/win16/host.c:sync_menu` sends check/enable operations and redraw on each service cycle for menus. Store applied check/enable state or use a menu revision. Skip when requested and applied menu state plus visibility agree. Invalidate at creation, replacement and reattachment. Keep platform capability ownership in lib and menu meaning in the app. | Same menu state after text/graphics switch, changed menu items appear, no redraw when unchanged. Count calls. |
+| Q10 | P1, Mine elapsed time short circuit | `session.c:mine_session_update` may call `mine_second` up to 999 times; the core transition is a saturating increment while started and playing. Add a bulk time advance in the core, keep timestamp/remainder accounting in session. At the 999 cap or after game finish, no clock display work is necessary. | Compare iterative and bulk results for zero, large gaps, wraparound, end-of-game and saturation. |
+| Q11 | P2, PPU and console short circuits | `ppu/frame.c:mysmb_ppu_slot_prepare` already skips unchanged 2 KiB nametables, then unchanged rows. Keep that baseline. Evaluate a cheap mutation generation only with all writers, restores and rebinds accounted for; no assumption from level or scene identity. `text_console_presentation.c` already skips equal palette uploads but reencodes cells every call. Reuse completed encoding only when logical cells, palette/map, viewport and backend contract agree; skip host write only with a valid last successful surface and explicit invalidation. | Full pixel/cell equivalence and counters with scrolling, partial writes, palette-only changes, switch, resize and restoration. Measure on each eligible backend. |
+| Q12 | P2, Mario large source files | Split `core/area.c` along initialization/parser, command/status output and object handler ownership. Split `core/audio.c` only at score-stream versus SFX and register publication boundaries, preserving shared counters and exact ordering. Split `ppu/frame.c` into cache preparation and composition, keeping the prepared-view lifetime private. Split Win32 main after Q07 into lifecycle/presenter and app frame/input integration. | Compare old/new symbol ownership, shared library direction, address-to-owner ledger, applicable route tests and build lists. No source changes based only on line count. |
+| Q13 | P2, merge repeated infrastructure | Share legacy compiler path/TEMP handling between the DOS/Win16 builders. Collect six product schema, receipt and destination mapping under one publication owner. Move app-mario CMake check declarations into focused test ownership as they change. Keep Timer, platform PCM, text/graphics and compile-profile implementations separate where device contracts differ. | Exercise long paths, both CPU profiles, missing toolchain/receipt and test discovery on both native widths. |
+
+### Connection decisions and coverage
+
+- **Direct:** Mario ROM-shaped node calls and synchronous state/output transfer,
+  Mine session to rules, and fixed DOS production adapters Q04. Keep core to
+  platform dependencies pointing through their existing app-owned assembly.
+- **Callback instead of queue:** bounded input-record expansion Q06, or a
+  borrowed scanline/band consumed during the producer call. Retain direct
+  results where already adequate, such as the neutral KVM pointer batch.
+- **Callback instead of direct:** Win16 drives either app through the existing
+  lifecycle/update/input/paint contract. DOS region/palette/slot acceleration
+  is a legitimate replaceable implementation callback when the PPU owner
+  stays platform-neutral. Keep snapshot I/O into the app-owned transaction
+  with injectable file services, including platform-specific replacement
+  semantics. Keep existing callbacks with multiple real implementations.
+- **Queue instead of direct or callback:** device PCM buffers and cross-thread
+  ordered work where the receiver can lag. The Win32 completion for a single
+  outstanding acquisition only needs an event/result slot. OS input queues
+  own external input ordering. A synchronous one-record batch and the APU
+  per-tick command list do not require new asynchronous queues.
+
+| Owner group | Disposition |
+| --- | --- |
+| Mario core boot, frame, players, enemies, collision, OAM, blocks and fireballs | Preserve direct deterministic edges and original state/phase branches. Source regrouping candidates are area/audio Q12. |
+| Mario app, I/O, files and snapshots | Keep synchronous command/application flow and transactional file-service callbacks. PCM yield and restore barriers Q08. |
+| Mario PPU and text | Prepared-view/encoding Q11, cache/composition split Q12. Keep element catalog/scene state separation and original text styles. |
+| Mario DOS16 | Delete unreachable presenter surfaces only after link evidence Q01, simplify fixed root calls Q04. |
+| Mario Win16 and Win32 | Keep cooperative Win16 host contract. Review Win32 presenter acquisition and lifecycle Q07/Q12. |
+| Mine core, app, graphics, text and I/O | Direct rules, shared hit testing ownership Q05 and bulk clock Q10. |
+| Mine DOS16, Win16 and Win32 | DOS sampled mouse and text-only capability remain explicit. Win16 menu sync Q09. Win32 responsive acquisition Q07. |
+| Shared DOS16 | Keep IRQ and device boundaries and sampled mouse batches. Test physical requirements separately from ISA. |
+| Shared Win16 | Keep lifecycle callbacks and physical audio ownership Q08; avoid repeated menu updates Q09. |
+| Shared Win32 | Console capability/acquisition Q02, record expansion Q06, PCM Q08 and encoding Q11. |
+| Shared neutral KVM | Keep computation direct, status and bounded typed results. Retain distinct palette, key, pointer, glyph and video owners. |
+| Build, packaging and tests | Publication safety Q03, common driver protocol Q13, retain distinct unit and real-host integration evidence. |
+
+Q02 is a demonstrated special case. Replacing it requires a capability
+contract. VT versus indexed, 8086 versus accelerated, DOS versus USER/GDI,
+and application-defined controls are valid distinctions with separate
+contracts. Unchanged input/dependency checks Q09-Q11 are short circuits.
+Original game branching remains owned by the corresponding game routines.
+No savings are claimed from the static audit.
+
+Recommended implementation order is Q01/Q04 (DOS scope and link proof),
+Q02/Q06/Q07 (console lifecycle and input across both apps), Q03/Q13
+(publication and tools), then Q05/Q09/Q10 and benchmark Q11 before wider
+Q12 moves. Q08 records an architectural constraint. These are proposals
+for subsequent admission. S5 closes with no production or executable change.
+Historical 1992/1992, retained 1991/1992 nodes and 4260/4261 feasible edges.
