@@ -1,25 +1,25 @@
 # Project Status
 
-## M3 T47 S19 Packet
+## M3 T47 S20 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T47 S19, audit closed. |
+| Identifier Mode | Continuation M3 T47 S20, implementation closed. |
 | Admission And Approval | Owner delegates S5 remediation. |
-| Objective | Evaluate indexed encoding reuse and PPU mutation-based short circuits. |
-| Non-goals | Preserve native host writes and exact PPU cache invalidation. |
-| Reference Baseline | 954980e4. |
-| Candidate Proposal | [S19 admission](../proposals/m3/nesticle-forensic-performance-audit.md#s19-admission---indexed-and-ppu-cache-evaluation). |
-| Files And ABI Surface | Win32 indexed encoding, PPU cache inputs and their mutation/restore callers. |
+| Objective | Use a palette-dependent lookup for Win32 indexed attributes. |
+| Non-goals | Preserve VT, clipping, device writes and non-Win32 behavior. |
+| Reference Baseline | d892d7e5. |
+| Candidate Proposal | [S20 admission](../proposals/m3/nesticle-forensic-performance-audit.md#s20-admission---win32-indexed-attribute-lookup). |
+| Files And ABI Surface | Shared Win32 console state, presentation and tests. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
-| Verification | Synthetic equivalence and timings plus static writer and restore sweep. |
+| Verification | All attributes and palette transitions, native suites, real Win32 host routes and local packaging. |
 | Expected Markers | Zero ROM scope and additions. Retained 1991/1992 nodes and 4260/4261 edges. |
-| Asset Needs | No external assets. |
-| Reporting Requirements | Report hit and miss cost, fixed footprint, and PPU ownership limits. |
-| Stop Conditions | A candidate reuses output after an observable dependency changes. |
-| Exit Criteria | Measured indexed variants and an evidence-backed PPU recommendation. |
+| Asset Needs | Previously admitted local build inputs and archive tools. |
+| Reporting Requirements | Report output parity, build coverage, and footprint. |
+| Stop Conditions | Changed color mapping, stale palette, or host write regression. |
+| Exit Criteria | Owner and host tests pass, and six Mario profiles are available locally. |
 | Original Owner Request | Set an implementation goal and apply audit fixes. |
-| Similar-Issue Sweep | Shared indexed presenter, PPU slot prepare, state writes, load and direct views. |
+| Similar-Issue Sweep | Indexed table initialization, rebuild, close/reopen, and both applications. |
 
 ## Current Technical Baseline
 
@@ -29,13 +29,6 @@ alternatives stay in DOS adapters. Win16 now publishes after a slow tick batch
 instead of waiting indefinitely for debt to vanish. Research stays unadmitted.
 Historical1992/1992;retained local1991/1992nodes and4260/4261feasible controls
 unchanged,not an end-to-end certificate.
-
-## S12 Closure
-
-Stable Win16 menu state now makes no USER state calls or redraws. The
-lifecycle test covers changed flags, retry, hide/show and destruction.
-Both Win16 Mario hybrids and Mine16 rebuilt. Six Mario profiles were
-packaged locally. No fresh Win16 interactive evidence was collected.
 
 ## S13 Closure
 
@@ -78,3 +71,9 @@ widths. Six Mario profiles and Mine32/64 were refreshed locally.
 Indexed encoding candidates matched synthetic output on both native widths.
 A 512-byte attribute lookup earned implementation follow-up. PPU background
 comparison remains necessary under the current mutable state contract.
+
+## S20 Closure
+
+Win32 uses one indexed attribute lookup per palette. Both native suites
+and private-desktop joins passed. Six Mario profiles and Mine32/64 were
+refreshed locally.

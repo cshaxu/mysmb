@@ -3,26 +3,19 @@
 #include "kvm/glyph.h"
 #include <string.h>
 
-static void mygames_win32_console_palette(struct mygames_win32_text_console *console,
-    const unsigned long *colors,unsigned char source_colors)
+static void mygames_win32_console_indexed_palette(struct mygames_win32_text_console *console,
+    const struct mygames_kvm_text_frame *frame)
 {
-    console->colors_valid=1U;
-    CopyMemory(console->colors,colors,sizeof(console->colors));
-    mygames_kvm_color_text_attributes(colors,source_colors,console->fallback_colors);
-}
-
-static void mygames_win32_console_canonical_palette(unsigned long *colors)
-{
-    unsigned short i;
-    for(i=0U;i<16U;++i)
-        colors[i]=mygames_kvm_color_text_rgb((mygames_kvm_u8)i);
-}
-
-void mygames_win32_console_initialize_indexed(struct mygames_win32_text_console *console)
-{
-    unsigned long colors[16];
-    mygames_win32_console_canonical_palette(colors);
-    mygames_win32_console_palette(console,colors,0U);
+    unsigned char mapping[16];
+    unsigned char palette=(unsigned char)(frame->source_colors+1U);
+    unsigned short fg,bg;
+    if(console->indexed_palette==palette &&
+        (!frame->source_colors || !memcmp(console->colors,frame->colors,sizeof(console->colors))))return;
+    if(frame->source_colors)CopyMemory(console->colors,frame->colors,sizeof(console->colors));
+    mygames_kvm_color_text_attributes(frame->colors,frame->source_colors,mapping);
+    for(bg=0U;bg<16U;++bg)for(fg=0U;fg<16U;++fg)
+        console->indexed_attributes[(bg<<4U)|fg]=(WORD)(mapping[fg]|(mapping[bg]<<4U));
+    console->indexed_palette=palette;
 }
 
 static int mygames_win32_console_write_failure(struct mygames_win32_text_console *console)
@@ -135,34 +128,36 @@ static int mygames_win32_terminal_present(struct mygames_win32_text_console *con
     return written==count?MYGAMES_WIN32_CONSOLE_READY:MYGAMES_WIN32_CONSOLE_DEFER;
 }
 
+int mygames_win32_console_indexed_prepare(struct mygames_win32_text_console *console,
+    const struct mygames_kvm_text_frame *frame)
+{
+    const struct mygames_kvm_text_cell *source;
+    CHAR_INFO *target;
+    unsigned short x,y;
+    console->vt_count=0U;
+    mygames_win32_console_indexed_palette(console,frame);
+    for(y=0U;y<frame->rows;++y) {
+        source=frame->cells+y*frame->stride;
+        target=console->text.indexed+y*80U;
+        for(x=0U;x<frame->columns;++x) {
+            target[x].Char.UnicodeChar=(WCHAR)mygames_kvm_text_glyph_unicode(source[x].character);
+            if(!target[x].Char.UnicodeChar)return 0;
+            target[x].Attributes=console->indexed_attributes[
+                (source[x].foreground&15U)|((source[x].background&15U)<<4U)];
+        }
+    }
+    return 1;
+}
+
 int mygames_win32_console_present_frame(struct mygames_win32_text_console *console,
     const struct mygames_kvm_text_frame *frame)
 {
-    unsigned short i,x,y;
-    unsigned long canonical_colors[16];
     COORD size,origin;
     SMALL_RECT view;
     if(!mygames_kvm_text_valid(frame) || frame->columns>80U ||
         frame->rows>console->rows)return MYGAMES_WIN32_CONSOLE_LOST;
     if(console->vt_output)return mygames_win32_terminal_present(console,frame);
-    console->vt_count=0U;
-    if(frame->source_colors==1U && (!console->colors_valid ||
-        memcmp(console->colors,frame->colors,sizeof(console->colors))!=0)) {
-        mygames_win32_console_palette(console,frame->colors,1U);
-    } else if(frame->source_colors!=1U) {
-        mygames_win32_console_canonical_palette(canonical_colors);
-        if(!console->colors_valid ||
-            memcmp(console->colors,canonical_colors,sizeof(canonical_colors))!=0)
-            mygames_win32_console_palette(console,canonical_colors,0U);
-    }
-    for(y=0U;y<frame->rows;++y)for(x=0U;x<frame->columns;++x) {
-        i=(unsigned short)(y*80U+x);
-        console->text.indexed[i].Char.UnicodeChar=(WCHAR)mygames_kvm_text_glyph_unicode(frame->cells[y*frame->stride+x].character);
-        if(console->text.indexed[i].Char.UnicodeChar==0U)return MYGAMES_WIN32_CONSOLE_LOST;
-        console->text.indexed[i].Attributes=(WORD)(console->fallback_colors[
-            frame->cells[y*frame->stride+x].foreground&15U]|(console->fallback_colors[
-            frame->cells[y*frame->stride+x].background&15U]<<4U));
-    }
+    if(!mygames_win32_console_indexed_prepare(console,frame))return MYGAMES_WIN32_CONSOLE_LOST;
     size.X=80;size.Y=(SHORT)console->rows;origin.X=origin.Y=0;
     view.Left=view.Top=0;view.Right=(SHORT)(frame->columns-1U);view.Bottom=(SHORT)(frame->rows-1U);
     if(!WriteConsoleOutputW(console->output,console->text.indexed,size,origin,&view))

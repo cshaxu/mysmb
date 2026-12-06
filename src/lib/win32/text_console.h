@@ -28,9 +28,9 @@ struct mygames_win32_text_console {
     WCHAR *terminal_output;
     unsigned short geometry_pending;
     unsigned short rows;
-    unsigned char colors_valid;
+    unsigned char indexed_palette;
     unsigned long colors[16];
-    unsigned char fallback_colors[16];
+    WORD indexed_attributes[256];
     size_t vt_count;
     union {
         CHAR_INFO indexed[4000];

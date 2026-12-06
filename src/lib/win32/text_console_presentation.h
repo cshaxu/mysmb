@@ -12,6 +12,8 @@ size_t mygames_win32_console_vt_prepare(struct mygames_win32_text_console *conso
     const struct mygames_kvm_text_frame *frame,unsigned short width,unsigned short height);
 int mygames_win32_console_present_frame(struct mygames_win32_text_console *console,
     const struct mygames_kvm_text_frame *frame);
-void mygames_win32_console_initialize_indexed(struct mygames_win32_text_console *console);
+/* Encode the validated rectangle into the session's indexed workspace. */
+int mygames_win32_console_indexed_prepare(struct mygames_win32_text_console *console,
+    const struct mygames_kvm_text_frame *frame);
 
 #endif

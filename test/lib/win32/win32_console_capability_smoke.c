@@ -2,6 +2,7 @@
 #include <string.h>
 #include <wchar.h>
 #include "win32/text_console_policy.h"
+#include "kvm/color.h"
 #include "win32/text_console_presentation.h"
 
 #define CHECK(value) do { \
@@ -41,6 +42,35 @@ static int vt_cache(void)
     CHECK(count && mygames_win32_console_vt_prepare(&console,&frame,1U,2U)==count);
     CHECK(!memcmp(stream,expected,count*sizeof(WCHAR)));
     CHECK(!mygames_win32_console_vt_prepare(&console,&frame,0U,2U) && !console.vt_count);
+    return 0;
+}
+
+static int indexed_attributes(void)
+{
+    static struct mygames_win32_text_console console;
+    static struct mygames_kvm_text_cell cells[16U*17U];
+    unsigned long colors[16];
+    struct mygames_kvm_text_frame frame={cells,16U,16U,17U,16U*17U,0U,colors};
+    unsigned int mode,fg,bg;
+    for(mode=0U;mode<5U;++mode) {
+        frame.source_colors=(unsigned char)(mode!=0U && mode!=4U);
+        for(fg=0U;fg<16U;++fg)
+            colors[fg]=mygames_kvm_color_text_rgb((mygames_kvm_u8)(fg+(mode==3U?3U:5U)));
+        for(bg=0U;bg<16U;++bg)for(fg=0U;fg<16U;++fg) {
+            cells[bg*17U+fg].character=(unsigned char)('A'+fg);
+            cells[bg*17U+fg].foreground=(unsigned char)(fg|0x80U);
+            cells[bg*17U+fg].background=(unsigned char)(bg|0x40U);
+        }
+        console.vt_count=1U;
+        CHECK(mygames_win32_console_indexed_prepare(&console,&frame));
+        CHECK(!console.vt_count);
+        for(bg=0U;bg<16U;++bg)for(fg=0U;fg<16U;++fg) {
+            unsigned int ink=frame.source_colors?mygames_kvm_color_text_nearest(colors[fg]):fg;
+            unsigned int paper=frame.source_colors?mygames_kvm_color_text_nearest(colors[bg]):bg;
+            CHECK(console.text.indexed[bg*80U+fg].Char.UnicodeChar==L'A'+fg);
+            CHECK(console.text.indexed[bg*80U+fg].Attributes==(ink|(paper<<4U)));
+        }
+    }
     return 0;
 }
 
@@ -94,6 +124,7 @@ int main(void)
     frame_cells[0].character=0x80U;
     CHECK(mygames_win32_console_vt_encode(&frame,1U,1U,output,256U)>0U);
     CHECK(!vt_cache());
+    CHECK(!indexed_attributes());
     puts("console policy and VT presentation branches passed");
     return 0;
 }

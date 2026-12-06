@@ -123,7 +123,7 @@ int main(int argc,char **argv)
     frame.cells=cells;frame.rows=25;frame.columns=frame.stride=80;frame.capacity=2000;
     frame.source_colors=0;frame.colors=0;
     if(mygames_win32_text_console_present(&console,&frame)!=MYGAMES_WIN32_CONSOLE_READY)return 9;
-    console.vt_output=0;console.colors_valid=0;
+    console.vt_output=0;console.indexed_palette=0;
     if(mygames_win32_text_console_present(&console,&frame)!=MYGAMES_WIN32_CONSOLE_READY)return 10;
     if(!GetConsoleScreenBufferInfo(console.output,&info))return 18;
     size.X=info.dwSize.X>100?info.dwSize.X:100;

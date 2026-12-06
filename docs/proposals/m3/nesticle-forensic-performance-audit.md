@@ -1577,3 +1577,38 @@ PPU timing benefit and authorizes no such shortcut.
 
 Zero ROM scope. This S changed audit and ledger records only. No products
 were rebuilt or republished.
+
+## S20 admission - Win32 indexed attribute lookup
+
+Implement the Q11 lookup measured by S19. Reuse foreground/background
+attribute pairs while the palette is identical. Keep cell Unicode
+conversion and the native write on every presentation. Verify mapping
+and lifecycle across both Win32 widths. Zero ROM scope.
+
+### S20 P1 closure
+
+The shared indexed presenter generates its 256 attribute pairs when the
+color source or custom RGB values change, then performs one lookup per
+cell. The table replaces the 16-byte color mapping and increases the
+Win32 console state by 496 bytes on both widths. Stable canonical colors
+require no palette reconstruction. Glyph conversion, clipping, native
+writes, and suspend/restore semantics retain their existing paths.
+Opening a new console clears the palette tag. The indexed path still
+invalidates the mutually exclusive VT stream snapshot.
+
+The owner test verifies all 256 combinations with masked upper bits,
+noncompact input stride, unchanged custom colors, a custom palette
+mutation, and return to canonical colors. The sweep covered initialization,
+frame encoding, backend switching and both Win32 roots. Actual device and
+app routes cover native writes, host geometry changes and console joins.
+
+A 20,000-iteration 80x25 encoding-only probe compared the previous
+per-cell mapping with the production lookup using equal output. Three runs
+measured 7.5–10.8 to 6.2–8.1 us on x64 and 10.9–13.2 to 7.3–8.5 us on
+x86. This excludes device I/O and does not represent FPS. The production
+diff removes four lines net. Both native suites passed 289/289, and all
+three real-host routes passed on both widths. Six Mario profiles rebuilt
+and passed local packaging, including zero candidates in both 8086 ISA
+scans. Mine32 and Mine64 refreshed. No new RDP or DOS/Win16 interactive
+run. Zero ROM nodes or control edges scoped or promoted. Q11 retains the
+PPU comparisons based on S19 evidence.

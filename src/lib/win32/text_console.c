@@ -29,7 +29,7 @@ int mygames_win32_text_console_open_profile(struct mygames_win32_text_console *c
     enum mygames_win32_console_attachment attachment;
     if(console->opened)return 1;
     ZeroMemory(&console->pointer,sizeof(console->pointer));
-    console->rows=mygames_win32_console_rows(rows);console->colors_valid=0U;console->vt_count=0U;
+    console->rows=mygames_win32_console_rows(rows);console->indexed_palette=0U;console->vt_count=0U;
     if(!owner)return 0;
     attachment=mygames_win32_console_acquire(1);
     if(attachment==MYGAMES_WIN32_CONSOLE_UNATTACHED)return 0;
@@ -100,8 +100,6 @@ int mygames_win32_text_console_open_profile(struct mygames_win32_text_console *c
         console->vt_output=(unsigned char)(console->terminal_output!=NULL);
         }
     }
-    if(!console->vt_output)
-        mygames_win32_console_initialize_indexed(console);
     /* Font request is attempted on every output buffer. API success may be
      * virtualized;effective physical glyph geometry still needs visual proof. */
     mygames_win32_console_fit(console,1U);
