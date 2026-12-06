@@ -1,25 +1,25 @@
 # Project Status
 
-## M3 T47 S14 Packet
+## M3 T47 S15 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T47 S14, implementation closed. |
+| Identifier Mode | Continuation M3 T47 S15, implementation closed. |
 | Admission And Approval | Owner delegates S5 remediation. |
-| Objective | Share asynchronous Win32 console acquisition across both apps. |
-| Non-goals | Preserve parent console launch policy, rendering and app input semantics. |
-| Reference Baseline | 32d65020. |
-| Candidate Proposal | [S14 admission](../proposals/m3/nesticle-forensic-performance-audit.md#s14-admission---shared-win32-console-acquisition). |
-| Files And ABI Surface | Shared Win32 console lifecycle, both app roots and host fixtures. |
+| Objective | Share OpenNT 16-bit build environment and compiler argument handling. |
+| Non-goals | Preserve CPU profiles, compile/link inputs and six-product publication. |
+| Reference Baseline | b29d8489. |
+| Candidate Proposal | [S15 admission](../proposals/m3/nesticle-forensic-performance-audit.md#s15-admission---shared-legacy-build-driver). |
+| Files And ABI Surface | DOS and Win16 build drivers, shared tooling and the isolated 8086 benchmark generator. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
-| Verification | Controlled delayed acquisition and result ownership, both Win32 host routes, native suites and local packaging. |
+| Verification | Argument, error and environment checks plus four legacy builds and product comparison. |
 | Expected Markers | Zero ROM scope and additions. Retained 1991/1992 nodes and 4260/4261 edges. |
 | Asset Needs | Existing legacy toolchain, SDK and previously admitted local build inputs. |
-| Reporting Requirements | Report duplicate requests, late completion, close and console ownership. |
-| Stop Conditions | Concurrent console ownership, stale completion, or host lifecycle regression. |
-| Exit Criteria | Controlled lifecycle and both app host routes pass, with six local Mario profiles. |
+| Reporting Requirements | Record profiles, compile/link receipts and binary comparison. |
+| Stop Conditions | Environment leakage, broken benchmark preparation or product differences. |
+| Exit Criteria | Both drivers pass both CPU profiles and preserve loaded image semantics. |
 | Original Owner Request | Set an implementation goal and apply audit fixes. |
-| Similar-Issue Sweep | Both Win32 roots, startup/Tab/close routes and shared thread ownership. |
+| Similar-Issue Sweep | Legacy build wrappers, generated benchmark builder and existing toolchain probes. |
 
 ## Current Technical Baseline
 
@@ -29,10 +29,6 @@ alternatives stay in DOS adapters. Win16 now publishes after a slow tick batch
 instead of waiting indefinitely for debt to vanish. Research stays unadmitted.
 Historical1992/1992;retained local1991/1992nodes and4260/4261feasible controls
 unchanged,not an end-to-end certificate.
-
-## S7 Closure
-
-Mine timer uses a bounded advance. Both native suites passed 29/29. The Mine hybrid compiled, linked and passed binding.
 
 ## S8 Closure
 
@@ -81,3 +77,9 @@ built and packaged locally. Mine32 and Mine64 were refreshed.
 Mario and Mine share asynchronous Win32 console acquisition. Both native
 suites passed 289/289. Both app and shared device host suites passed on
 both widths. All six Mario profiles and Mine32/64 were refreshed locally.
+
+## S15 Closure
+
+DOS and Win16 Mario builders share the OpenNT environment and path handling.
+All four legacy products rebuilt byte-for-byte. The generated 8086 benchmark
+builder compiled successfully. No game sources changed.

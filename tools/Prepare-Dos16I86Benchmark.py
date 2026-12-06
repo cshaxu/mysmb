@@ -19,8 +19,10 @@ def main():
         shutil.copyfile(script, tree / 'tools' / script.name)
     builder = (repository / 'tools/Build-OpenNt16Dos.ps1').read_text()
     builder = builder.replace("$InstructionSet = 'Accelerated'", "$InstructionSet = '8086'")
-    builder = builder.replace("$env:TEMP = Join-Path (Split-Path -Parent $PSScriptRoot) 'build/tmp16'",
-        "$env:TEMP = '" + str(repository / 'build/tmp16') + "'")
+    shutil.copyfile(repository / 'tools/Legacy16Build.ps1', tree / 'tools/Legacy16Build.ps1')
+    escaped_repository = str(repository).replace("'", "''")
+    builder = builder.replace('Enter-Legacy16Environment $Compiler (Split-Path -Parent $PSScriptRoot)',
+        f"Enter-Legacy16Environment $Compiler '{escaped_repository}'")
     builder = builder.replace("$memoryTool = Join-Path $PSScriptRoot 'VerifyDos16Memory.py'",
         "$memoryTool = '" + str(repository / 'tools/VerifyDos16Memory.py') + "'")
     (tree / 'tools/Build-OpenNt16Dos.ps1').write_text(builder)

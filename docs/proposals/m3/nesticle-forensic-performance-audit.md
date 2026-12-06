@@ -1404,3 +1404,36 @@ or RDP run was performed. Compared with S13, Mario32 size is unchanged,
 Mario64 grew 512 bytes, Mine32 grew 4138 bytes, and Mine64 grew 2599 bytes.
 Zero scoped or new ROM matches. Historical nodes 1992/1992. Retained
 current verification 1991/1992 nodes and 4260/4261 feasible control edges.
+
+## S15 admission - Shared legacy build driver
+
+Implement the DOS and Win16 compiler environment portion of Q13. Share
+the Windows host tool search, compiler argument shortening and temporary
+directory lifetime. Keep build profiles and compile/link semantics with
+their respective product builders. Preserve the isolated benchmark DOS
+driver. Product publication and test ownership remain separately scoped.
+Zero ROM scope.
+
+### S15 P1 closure
+
+The Mario DOS and Win16 builders use the same host environment lifetime
+and command path shortening. The shared script restricts PATH, verifies
+the short scratch directory before setting TEMP/TMP, restores inherited
+values and propagates the compiler exit code. Neither product's compiler
+flags, object ownership nor link profile changed.
+
+The build-only fixture verified arguments containing spaces and a hash,
+a nonzero compiler exit, successful restoration and failed scratch setup.
+The isolation generator copies the helper and points it at repository
+scratch. The isolated 8086 builder compiled 182 objects and emitted its
+link response file. No benchmark runtime was measured.
+
+All four Mario DOS/Win16 profiles rebuilt and matched the S14 local
+products by full SHA-256. Both 8086 inventories found zero candidates. The
+scripts do not enter the native 32/64 build, so those product binaries were
+retained. No ROM nodes or edges were scoped or promoted.
+
+The sweep included both product drivers and the generator that rewrites the
+DOS driver. Mine's separate compiler contract, cache diagnostics and the
+Python Win16 runtime probe remain independent. Q13's product schema and
+CMake test ownership remain open.

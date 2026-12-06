@@ -12,16 +12,7 @@ param(
     [ValidateRange(0,65536)][int]$NearHeapReserveBytes = 4096
 )
 
-function Invoke-ShortCompiler {
-    $base=[Uri]((Get-Location).Path+'\')
-    $short=@($args | ForEach-Object {
-        if ($_ -match '^[A-Za-z]:[\\/]') {
-            [Uri]::UnescapeDataString($base.MakeRelativeUri([Uri]$_).ToString()).Replace('/','\')
-        } else { $_ }
-    })
-    & $Compiler @short
-    $script:LASTEXITCODE=$LASTEXITCODE
-}
+. (Join-Path $PSScriptRoot 'Legacy16Build.ps1')
 $isaFlags=@('/G0')
 if($InstructionSet -eq '8086') {$isaFlags+=@('/D','MYGAMES_DOS16_8086')}
 $toolDirectory = Split-Path -Parent $Compiler
@@ -33,9 +24,6 @@ $kvmIncludeDirectory = Join-Path (Split-Path -Parent (Split-Path -Parent $Source
 $dos16Root = Join-Path (Split-Path -Parent (Split-Path -Parent $SourceRoot)) 'src/lib/dos16'
 $dos16IncludeDirectory = $kvmIncludeDirectory
 $pythonExecutable = (Get-Command python -ErrorAction Stop).Source
-$originalBuildPath = $env:PATH
-$originalTemporaryPath = $env:TEMP
-$originalTemporaryDirectory = $env:TMP
 $safeRenderSources = @('kvm/ppu/frame.c','kvm/io/planar_frame.c','kvm/io/palette_pairs.c','kvm/io/palette_expand.c',
     'kvm/platform/dos16/palette_expand.c','kvm/platform/dos16/nibble_expand.c','kvm/platform/dos16/slot_copy.c','kvm/platform/dos16/planar_row.c')
 $sources = @(
@@ -125,42 +113,35 @@ $generatorRoot = Split-Path -Parent (Split-Path -Parent $SourceRoot)
     $resourceDefines = @('/D', 'MYSMB_LOCAL_TITLE')
     $resourceSources = @('smb1_local_rom.c', 'smb1_local_title.c')
 }
+$environment=$null
 Push-Location $OutputDirectory
 try {
-    # The historical optimizer driver overflows its command buffer with a long
-    # inherited PATH, even for a tiny C function. This is process-local only.
-    $env:PATH = $toolDirectory + ';' + (Join-Path $env:SystemRoot 'System32')
-    # Its intermediate-file path has the same fixed-size limitation.  Modern
-    # per-user TEMP values routinely exceed it, which otherwise makes cl16
-    # return 4 without a diagnostic even for a one-line source file.
-    $env:TEMP = Join-Path (Split-Path -Parent $PSScriptRoot) 'build/tmp16'
-    New-Item -ItemType Directory -Force -Path $env:TEMP | Out-Null
-    $env:TMP = $env:TEMP
+    $environment=Enter-Legacy16Environment $Compiler (Split-Path -Parent $PSScriptRoot)
     # Compile the neutral contract probe with the real far-pointer ABI too.
     # It is not linked into the product and supplies no ROM or device data.
     $ioContractProbe = Join-Path (Split-Path -Parent $PSScriptRoot) 'test/app-mario/kvm/io/io_contract_smoke.c'
-    Invoke-ShortCompiler /nologo /AL @isaFlags /Gs /D MYSMB_DOS16_TARGET /D MYGAMES_DOS16_TARGET /c /Foio_contract_smoke.obj /I $IncludeDirectory /I (Join-Path $IncludeDirectory 'kvm') /I $kvmIncludeDirectory /I $dos16IncludeDirectory /I $runtimeIncludeDirectory $ioContractProbe
+    Invoke-ShortCompiler $Compiler /nologo /AL @isaFlags /Gs /D MYSMB_DOS16_TARGET /D MYGAMES_DOS16_TARGET /c /Foio_contract_smoke.obj /I $IncludeDirectory /I (Join-Path $IncludeDirectory 'kvm') /I $kvmIncludeDirectory /I $dos16IncludeDirectory /I $runtimeIncludeDirectory $ioContractProbe
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     $ioBridge = Join-Path $SourceRoot 'kvm/app/game_io.c'
-    Invoke-ShortCompiler /nologo /AL @isaFlags /Gs /D MYSMB_DOS16_TARGET /D MYGAMES_DOS16_TARGET /c /Foapp_game_io.obj /I $IncludeDirectory /I (Join-Path $IncludeDirectory 'kvm') /I $kvmIncludeDirectory /I $dos16IncludeDirectory /I $runtimeIncludeDirectory $ioBridge
+    Invoke-ShortCompiler $Compiler /nologo /AL @isaFlags /Gs /D MYSMB_DOS16_TARGET /D MYGAMES_DOS16_TARGET /c /Foapp_game_io.obj /I $IncludeDirectory /I (Join-Path $IncludeDirectory 'kvm') /I $kvmIncludeDirectory /I $dos16IncludeDirectory /I $runtimeIncludeDirectory $ioBridge
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     # Isolated text foundation: check the real far-pointer ABI without linking
     # a dormant presentation path into the current graphical product.
     $textElements = Join-Path $SourceRoot 'kvm/text/elements.c'
-    Invoke-ShortCompiler /nologo /AL @isaFlags /Gs /D MYSMB_DOS16_TARGET /D MYGAMES_DOS16_TARGET /c /Fotext_elements.obj /I $IncludeDirectory /I (Join-Path $IncludeDirectory 'kvm') /I $kvmIncludeDirectory /I $dos16IncludeDirectory /I $runtimeIncludeDirectory $textElements
+    Invoke-ShortCompiler $Compiler /nologo /AL @isaFlags /Gs /D MYSMB_DOS16_TARGET /D MYGAMES_DOS16_TARGET /c /Fotext_elements.obj /I $IncludeDirectory /I (Join-Path $IncludeDirectory 'kvm') /I $kvmIncludeDirectory /I $dos16IncludeDirectory /I $runtimeIncludeDirectory $textElements
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     $textScene = Join-Path $SourceRoot 'kvm/text/actor_scene.c'
-    Invoke-ShortCompiler /nologo /AL @isaFlags /Gs /D MYSMB_DOS16_TARGET /D MYGAMES_DOS16_TARGET /c /Fotext_actor_scene.obj /I $IncludeDirectory /I (Join-Path $IncludeDirectory 'kvm') /I $kvmIncludeDirectory /I $dos16IncludeDirectory /I $runtimeIncludeDirectory $textScene
+    Invoke-ShortCompiler $Compiler /nologo /AL @isaFlags /Gs /D MYSMB_DOS16_TARGET /D MYGAMES_DOS16_TARGET /c /Fotext_actor_scene.obj /I $IncludeDirectory /I (Join-Path $IncludeDirectory 'kvm') /I $kvmIncludeDirectory /I $dos16IncludeDirectory /I $runtimeIncludeDirectory $textScene
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     $textBackground = Join-Path $SourceRoot 'kvm/text/background_scene.c'
-    Invoke-ShortCompiler /nologo /AL @isaFlags /Gs /D MYSMB_DOS16_TARGET /D MYGAMES_DOS16_TARGET /c /Fotext_background_scene.obj /I $IncludeDirectory /I (Join-Path $IncludeDirectory 'kvm') /I $kvmIncludeDirectory /I $dos16IncludeDirectory /I $runtimeIncludeDirectory $textBackground
+    Invoke-ShortCompiler $Compiler /nologo /AL @isaFlags /Gs /D MYSMB_DOS16_TARGET /D MYGAMES_DOS16_TARGET /c /Fotext_background_scene.obj /I $IncludeDirectory /I (Join-Path $IncludeDirectory 'kvm') /I $kvmIncludeDirectory /I $dos16IncludeDirectory /I $runtimeIncludeDirectory $textBackground
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     $objects = @()
     $textCaption = Join-Path $SourceRoot 'kvm/text/caption_scene.c'
-    Invoke-ShortCompiler /nologo /AL @isaFlags /Gs /D MYSMB_DOS16_TARGET /D MYGAMES_DOS16_TARGET /c /Fotext_caption_scene.obj /I $IncludeDirectory /I (Join-Path $IncludeDirectory 'kvm') /I $kvmIncludeDirectory /I $dos16IncludeDirectory /I $runtimeIncludeDirectory $textCaption
+    Invoke-ShortCompiler $Compiler /nologo /AL @isaFlags /Gs /D MYSMB_DOS16_TARGET /D MYGAMES_DOS16_TARGET /c /Fotext_caption_scene.obj /I $IncludeDirectory /I (Join-Path $IncludeDirectory 'kvm') /I $kvmIncludeDirectory /I $dos16IncludeDirectory /I $runtimeIncludeDirectory $textCaption
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     $textAssembly = Join-Path $SourceRoot 'kvm/text/scene.c'
-    Invoke-ShortCompiler /nologo /AL @isaFlags /Gs /D MYSMB_DOS16_TARGET /D MYGAMES_DOS16_TARGET /c /Fotext_scene.obj /I $IncludeDirectory /I (Join-Path $IncludeDirectory 'kvm') /I $kvmIncludeDirectory /I $dos16IncludeDirectory /I $runtimeIncludeDirectory $textAssembly
+    Invoke-ShortCompiler $Compiler /nologo /AL @isaFlags /Gs /D MYSMB_DOS16_TARGET /D MYGAMES_DOS16_TARGET /c /Fotext_scene.obj /I $IncludeDirectory /I (Join-Path $IncludeDirectory 'kvm') /I $kvmIncludeDirectory /I $dos16IncludeDirectory /I $runtimeIncludeDirectory $textAssembly
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     foreach ($relativeSource in $sources) {
         $source = Join-Path $SourceRoot $relativeSource
@@ -174,25 +155,25 @@ try {
             # IRQ, clock, input, root or startup source enters this whitelist.
             $renderFlags = @('/Ox','/On','/Ow','/G0')
         }
-        Invoke-ShortCompiler /nologo /AL @isaFlags /Gs @renderFlags /D MYSMB_DOS16_TARGET /D MYGAMES_DOS16_TARGET @resourceDefines /c /Fo$object /I $IncludeDirectory /I (Join-Path $IncludeDirectory 'kvm') /I $kvmIncludeDirectory /I $dos16IncludeDirectory /I $runtimeIncludeDirectory @resourceIncludes $source
+        Invoke-ShortCompiler $Compiler /nologo /AL @isaFlags /Gs @renderFlags /D MYSMB_DOS16_TARGET /D MYGAMES_DOS16_TARGET @resourceDefines /c /Fo$object /I $IncludeDirectory /I (Join-Path $IncludeDirectory 'kvm') /I $kvmIncludeDirectory /I $dos16IncludeDirectory /I $runtimeIncludeDirectory @resourceIncludes $source
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
         $objects += $object
     }
     foreach ($kvmSource in @('color.c','glyph.c','video.c')) {
         $object = 'kvm_' + [IO.Path]::ChangeExtension($kvmSource, '.obj')
-        Invoke-ShortCompiler /nologo /AL @isaFlags /Gs /D MYSMB_DOS16_TARGET /D MYGAMES_DOS16_TARGET /c /Fo$object /I $kvmIncludeDirectory /I $runtimeIncludeDirectory (Join-Path $kvmIncludeDirectory ('kvm/' + $kvmSource))
+        Invoke-ShortCompiler $Compiler /nologo /AL @isaFlags /Gs /D MYSMB_DOS16_TARGET /D MYGAMES_DOS16_TARGET /c /Fo$object /I $kvmIncludeDirectory /I $runtimeIncludeDirectory (Join-Path $kvmIncludeDirectory ('kvm/' + $kvmSource))
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
         $objects += $object
     }
     foreach ($dos16Source in @('command_line.c','raw_keyboard.c','pit_clock.c','text_cells.c','host.c','video_mode.c','vga.c','file.c','pcm.c','pcm_dos.c','executable_path.c')) {
         $object = 'dos16_' + [IO.Path]::ChangeExtension($dos16Source, '.obj')
-        Invoke-ShortCompiler /nologo /AL @isaFlags /Gs /D MYSMB_DOS16_TARGET /D MYGAMES_DOS16_TARGET /c /Fo$object /I $dos16IncludeDirectory /I $kvmIncludeDirectory /I $runtimeIncludeDirectory (Join-Path $dos16Root $dos16Source)
+        Invoke-ShortCompiler $Compiler /nologo /AL @isaFlags /Gs /D MYSMB_DOS16_TARGET /D MYGAMES_DOS16_TARGET /c /Fo$object /I $dos16IncludeDirectory /I $kvmIncludeDirectory /I $runtimeIncludeDirectory (Join-Path $dos16Root $dos16Source)
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
         $objects += $object
     }
     foreach ($resourceSource in $resourceSources) {
         $object = [IO.Path]::ChangeExtension($resourceSource, '.obj')
-        Invoke-ShortCompiler /nologo /AL @isaFlags /Gs /D MYSMB_DOS16_TARGET /D MYGAMES_DOS16_TARGET /c /Fo$object /I $resourceDirectory (Join-Path $resourceDirectory $resourceSource)
+        Invoke-ShortCompiler $Compiler /nologo /AL @isaFlags /Gs /D MYSMB_DOS16_TARGET /D MYGAMES_DOS16_TARGET /c /Fo$object /I $resourceDirectory (Join-Path $resourceDirectory $resourceSource)
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
         $objects += $object
     }
@@ -212,7 +193,7 @@ try {
         throw 'The DOS startup hook requires main(void); review argument consumers.'
     }
     $startupSource = Join-Path $SourceRoot 'kvm/platform/dos16/process_startup.c'
-    Invoke-ShortCompiler /nologo /AL @isaFlags /Gs /c /Fomysmb-startup.obj /I $runtimeIncludeDirectory $startupSource
+    Invoke-ShortCompiler $Compiler /nologo /AL @isaFlags /Gs /c /Fomysmb-startup.obj /I $runtimeIncludeDirectory $startupSource
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     # C vectors are omitted; physical DOS environment and cinit are retained.
     $consumerTool = Join-Path $PSScriptRoot 'VerifyDos16StartupConsumers.py'
@@ -255,8 +236,6 @@ try {
 
 }
 finally {
-    $env:PATH = $originalBuildPath
-    $env:TEMP = $originalTemporaryPath
-    $env:TMP = $originalTemporaryDirectory
+    if($environment){Exit-Legacy16Environment $environment}
     Pop-Location
 }

@@ -12,16 +12,7 @@ param(
     [switch]$LinkOnly
 )
 $ErrorActionPreference='Stop'
-function Invoke-ShortCompiler {
-    $base=[Uri]((Get-Location).Path+'\')
-    $short=@($args | ForEach-Object {
-        if ($_ -match '^[A-Za-z]:[\\/]') {
-            [Uri]::UnescapeDataString($base.MakeRelativeUri([Uri]$_).ToString()).Replace('/','\')
-        } else { $_ }
-    })
-    & $Compiler @short
-    $script:LASTEXITCODE=$LASTEXITCODE
-}
+. (Join-Path $PSScriptRoot 'Legacy16Build.ps1')
 $cpuFlag='/G2sw'
 if($InstructionSet -eq '8086') {$cpuFlag='/G0sw'}
 $repository=Split-Path -Parent $PSScriptRoot
@@ -42,13 +33,11 @@ $RuntimeLibrary=(Resolve-Path -LiteralPath $RuntimeLibrary).Path
 $DosStub=(Resolve-Path -LiteralPath $DosStub).Path
 $RomPath=(Resolve-Path -LiteralPath $RomPath).Path
 New-Item -ItemType Directory -Force -Path $output | Out-Null
-$oldPath=$env:PATH;$oldTemp=$env:TEMP;$oldTmp=$env:TMP
+$environment=$null
 $python=(Get-Command python -ErrorAction Stop).Source
 Push-Location $output
 try {
-    $env:PATH=(Split-Path -Parent $Compiler)+';'+(Join-Path $env:SystemRoot 'System32')
-    $env:TEMP=Join-Path $repository 'build/tmp16';$env:TMP=$env:TEMP
-    New-Item -ItemType Directory -Force -Path $env:TEMP | Out-Null
+    $environment=Enter-Legacy16Environment $Compiler $repository
     if(!$LinkOnly) {
         $generated=Join-Path $output 'local-rom'
         & $python (Join-Path $PSScriptRoot 'smb_rom_codegen.py') --rom $RomPath --output $generated
@@ -77,7 +66,7 @@ try {
                 # retaining the Win16 Windows ABI and unchanged core compiler.
                 $renderFlags=@('/Ox','/On','/Ow')
             }
-            Invoke-ShortCompiler /nologo /AL $cpuFlag /Gs /D MYGAMES_WIN16_TARGET /W3 @renderFlags /c "/Fo$object" /I $SdkIncludeDirectory /I $sourceRoot /I (Join-Path $sourceRoot 'kvm') /I (Join-Path $repository 'src/lib') /I $generated $source
+            Invoke-ShortCompiler $Compiler /nologo /AL $cpuFlag /Gs /D MYGAMES_WIN16_TARGET /W3 @renderFlags /c "/Fo$object" /I $SdkIncludeDirectory /I $sourceRoot /I (Join-Path $sourceRoot 'kvm') /I (Join-Path $repository 'src/lib') /I $generated $source
             if($LASTEXITCODE){throw "Win16 compile failed: $relative"}
             $objects+=$object
         }
@@ -112,5 +101,6 @@ try {
         if($LASTEXITCODE){throw 'Win16 MZ preservation failed'}
     }
 } finally {
-    Pop-Location;$env:PATH=$oldPath;$env:TEMP=$oldTemp;$env:TMP=$oldTmp
+    if($environment){Exit-Legacy16Environment $environment}
+    Pop-Location
 }
