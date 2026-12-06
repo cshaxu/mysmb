@@ -1,25 +1,63 @@
 #include <windows.h>
+#include <stdio.h>
+#include <string.h>
 #include "win32/launch.h"
-int main(int count,char **arguments)
+
+static int run_child(const char *image,const char *mode,DWORD flags)
 {
     char command[1024];
     STARTUPINFOA startup;
     PROCESS_INFORMATION child;
-    DWORD result;
-    (void)arguments;
-    /* The child has this arbitrary test executable as its console-owning
-     * parent. Its name must not affect text selection. */
-    if(count==2)return mygames_win32_parent_console_available()?0:1;
-    FreeConsole();
-    if(!AllocConsole())return 2;
-    if(!GetModuleFileNameA(NULL,command,sizeof(command)-16U))return 3;
-    lstrcatA(command," child");
+    DWORD result=1U;
+    sprintf(command,"\"%s\" %s",image,mode);
     ZeroMemory(&startup,sizeof(startup));startup.cb=sizeof(startup);
     ZeroMemory(&child,sizeof(child));
-    if(!CreateProcessA(NULL,command,NULL,NULL,TRUE,0U,NULL,NULL,&startup,&child))return 4;
-    WaitForSingleObject(child.hProcess,10000U);
-    if(!GetExitCodeProcess(child.hProcess,&result) || result!=0U)return 5;
+    if(!CreateProcessA(image,command,NULL,NULL,FALSE,flags,NULL,NULL,&startup,&child))return 4;
+    if(WaitForSingleObject(child.hProcess,10000U)==WAIT_OBJECT_0)
+        (void)GetExitCodeProcess(child.hProcess,&result);
+    else {
+        TerminateProcess(child.hProcess,6U);
+        WaitForSingleObject(child.hProcess,1000U);
+        result=6U;
+    }
     CloseHandle(child.hThread);CloseHandle(child.hProcess);
+    if(result!=0U)fprintf(stderr,"%s (%lu) failed with %lu\n",mode,
+        (unsigned long)flags,(unsigned long)result);
+    return result!=0U;
+}
+
+int main(int count,char **arguments)
+{
+    char image[MAX_PATH];
+    DWORD ids[8];
+    if(count==2) {
+        /* The private-desktop product probe checks its launch decision here.
+         * Keep these modes distinct from the self-spawn ownership cases. */
+        if(!strcmp(arguments[1],"text") || !strcmp(arguments[1],"graphics")) {
+            enum mygames_win32_console_attachment attachment=mygames_win32_console_acquire(0);
+            int expect_borrowed=!strcmp(arguments[1],"text");
+            return (attachment==MYGAMES_WIN32_CONSOLE_BORROWED)==expect_borrowed?0:14;
+        }
+        if(!strcmp(arguments[1],"owned")) {
+            if(mygames_win32_console_acquire(0)!=MYGAMES_WIN32_CONSOLE_UNATTACHED ||
+                GetConsoleProcessList(ids,8U)!=0U)return 7;
+            if(mygames_win32_console_acquire(1)!=MYGAMES_WIN32_CONSOLE_OWNED ||
+                GetConsoleProcessList(ids,8U)!=1U)return 8;
+        } else {
+            /* The child's arbitrary launcher must be found and retained, with
+             * either inherited, absent or unrelated initial attachment. */
+            if(mygames_win32_console_acquire(0)!=MYGAMES_WIN32_CONSOLE_BORROWED ||
+                GetConsoleProcessList(ids,8U)!=2U)return 9;
+            if(mygames_win32_console_acquire(1)!=MYGAMES_WIN32_CONSOLE_BORROWED ||
+                GetConsoleProcessList(ids,8U)!=2U)return 10;
+        }
+        return FreeConsole()?0:11;
+    }
     FreeConsole();
-    return 0;
+    if(!GetModuleFileNameA(NULL,image,sizeof(image)))return 2;
+    if(!AllocConsole())return 3;
+    if(run_child(image,"borrowed",0U) || run_child(image,"borrowed",DETACHED_PROCESS) ||
+        run_child(image,"borrowed",CREATE_NEW_CONSOLE))return 12;
+    if(!FreeConsole())return 13;
+    return run_child(image,"owned",CREATE_NEW_CONSOLE);
 }

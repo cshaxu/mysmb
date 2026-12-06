@@ -1,25 +1,25 @@
 # Project Status
 
-## M3 T47 S9 Packet
+## M3 T47 S10 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T47 S9, implementation closed. |
+| Identifier Mode | Continuation M3 T47 S10, implementation closed. |
 | Admission And Approval | Owner delegates S5 remediation. |
-| Objective | Replace the fixed DOS frame gate and save clock callbacks with direct device calls. |
-| Non-goals | Keep renderer, gameplay and callback contracts with genuine alternate consumers. |
-| Reference Baseline | 27360ba0. |
-| Candidate Proposal | [S9 admission](../proposals/m3/nesticle-forensic-performance-audit.md#s9-admission---dos-frame-gate-and-save-clock). |
-| Files And ABI Surface | Mario DOS root, main and test substitutes. |
+| Objective | Give Win32 parent console acquisition a single owner and remove repeated attaches. |
+| Non-goals | No VT detection, presenter rendering or game rule changes. |
+| Reference Baseline | b99b3c9a. |
+| Candidate Proposal | [S10 admission](../proposals/m3/nesticle-forensic-performance-audit.md#s10-admission---win32-console-attachment-ownership). |
+| Files And ABI Surface | Shared Win32 launch and console device, Mario and Mine Win32 entry points and join tests. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
-| Verification | Native root and snapshot tests, DOS product link/ISA and six-profile packaging. |
+| Verification | Real process console ownership, both native suites and local product packaging. |
 | Expected Markers | Zero ROM scope and additions. Retained 1991/1992 nodes and 4260/4261 edges. |
-| Asset Needs | Archived local compiler and SDK, previously admitted owner ROM. Outputs remain ignored. |
-| Reporting Requirements | Record timing, fixed bindings and build evidence. |
-| Stop Conditions | Timing or build regression. |
-| Exit Criteria | Both DOS roots link direct calls and the applicable tests and product checks pass. |
+| Asset Needs | Local admitted product resources and existing 16-bit products. Outputs remain ignored. |
+| Reporting Requirements | Record dispatch scope, caller sweep and build evidence. |
+| Stop Conditions | Wrong console ownership or UI regression. |
+| Exit Criteria | Console acquisition and relevant product checks pass. |
 | Original Owner Request | Set an implementation goal and apply audit fixes. |
-| Similar-Issue Sweep | Inspect all clock/gate producers, callers and substitute fixtures. |
+| Similar-Issue Sweep | Inspect both launch paths, Tab switches and shared console device. |
 
 ## Current Technical Baseline
 
@@ -63,3 +63,10 @@ Production DOS uses direct gate and save-clock calls. The native test
 substitutes remain. Both native suites and local-resource focused joins
 passed, and six-profile local packaging and 8086 inventory checks passed.
 Console ownership and remaining independent audit remedies are pending.
+
+## S10 Closure
+
+Parent console acquisition has one shared owner. Both native suites,
+Mario private-desktop launch and Tab routes, and Mine private-desktop
+routes passed. Local six-profile Mario packaging and Mine Windows refresh
+completed. VT capability and Mine asynchronous acquisition remain open.

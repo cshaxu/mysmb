@@ -9,6 +9,6 @@ int main(void)
     if (mygames_win32_console_rows(80U) != 50U) return 3;
     /* Parent-console probing is a host query: this test asserts only that it
      * is callable, never that a specific launcher owns a console. */
-    (void)mygames_win32_parent_console_available();
+    (void)mygames_win32_console_acquire(0);
     return 0;
 }

@@ -166,6 +166,9 @@ def main():
                 handles.append(handle);completed(handle)
                 require(marker.exists() and marker.read_text().strip()=="0","Owned root fixture result missing")
                 rows.append(dict(route=variant+"/input/snapshot/focus/Unicode/recovery",exitCode=0))
+        # The direct launcher must actually be detached for these graphics
+        # routes. Under an interactive runner, it can inherit a real console.
+        k.FreeConsole()
         sources = ["other", "other-console", "cmd-detached", "cmd", "powershell"]
         if shutil.which("pwsh.exe"):
             sources.append("pwsh")
@@ -183,7 +186,8 @@ def main():
                             % (source, exe, suffix))
                 return invocation
 
-            # An arbitrary console-bearing parent must not imply text mode.
+            # Text startup depends on the actual parent attachment. A new
+            # console belonging only to the child keeps graphical startup.
             handle = start(command(policy, "text" if text else "graphics"), name, output, flags)
             handles.append(handle)
             completed(handle)

@@ -105,7 +105,8 @@ int main(int argc,char **argv)
 {
     MSG message;
     struct mygames_kvm_input_event event;
-    int text=mygames_win32_parent_console_available(),i,presented;
+    int text=mygames_win32_console_acquire(0)==MYGAMES_WIN32_CONSOLE_BORROWED;
+    int i,presented;
     unsigned short old_width,old_height;
     for(i=1;i<argc;++i){
         if(!strcmp(argv[i],"--text"))text=1;
@@ -120,9 +121,9 @@ int main(int argc,char **argv)
     create_menu();
     if(text){if(!text_view())graphics_view();}
     else {
-        /* Console-subsystem startup can own a newly allocated launcher console.
-         * Open/suspend through the common session to preserve parent ownership. */
-        if(GetConsoleWindow()){
+        DWORD console_pid;
+        /* Preserve an inherited parent even when --window overrides display. */
+        if(GetConsoleProcessList(&console_pid,1U)){
             if(mygames_win32_text_console_open_profile(&console,window,25,"Mine"))
                 mygames_win32_text_console_suspend(&console);
         }

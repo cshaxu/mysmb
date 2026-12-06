@@ -26,21 +26,15 @@ int mygames_win32_text_console_open_profile(struct mygames_win32_text_console *c
     SMALL_RECT view;
     CONSOLE_CURSOR_INFO cursor;
     DWORD mode,output_mode;
-    DWORD processes[2];
+    enum mygames_win32_console_attachment attachment;
     if(console->opened)return 1;
     console->pending_at=console->pending_count=0U;
     ZeroMemory(&console->pointer,sizeof(console->pointer));
     console->rows=mygames_win32_console_rows(rows);console->colors_valid=0U;
     if(!owner)return 0;
-    if(GetConsoleProcessList(processes,2U)!=0U) {
-        if(!mygames_win32_parent_console_available())return 0;
-        console->borrowed=GetConsoleProcessList(processes,2U)>1U?1U:0U;
-    } else if(mygames_win32_parent_console_available() && AttachConsole(ATTACH_PARENT_PROCESS))
-        console->borrowed=1U;
-    else {
-        if(!AllocConsole())return 0;
-        console->borrowed=0U;
-    }
+    attachment=mygames_win32_console_acquire(1);
+    if(attachment==MYGAMES_WIN32_CONSOLE_UNATTACHED)return 0;
+    console->borrowed=attachment==MYGAMES_WIN32_CONSOLE_BORROWED;
     console->opened=1U;
     exit_owner=owner;
     InterlockedExchange(&close_pending,0L);

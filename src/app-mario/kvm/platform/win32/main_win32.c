@@ -494,7 +494,7 @@ static void mysmb_win32_step(HWND window)
         mysmb_win32_physical_event(&g_console,window,&event);
     if(g_toggle_request && !g_console_thread) {
         g_toggle_request=0U;
-        if(g_text_mode || g_console.opened || mygames_win32_parent_console_available())
+        if(g_text_mode || g_console.opened)
             mysmb_win32_switch_presenter(window,1);
         else mygames_win32_console_begin(window);
     }
@@ -597,8 +597,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command, int sh
 #endif
     }
     mygames_win32_window_enable_dpi();
-    start_text=mygames_win32_parent_console_available();
-    if(!start_text)(void)FreeConsole();
+    start_text=mygames_win32_console_acquire(0)==MYGAMES_WIN32_CONSOLE_BORROWED;
     QueryPerformanceFrequency(&g_frequency);
     QueryPerformanceCounter(&g_last_tick);
     g_game_started = 0U;

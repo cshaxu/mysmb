@@ -154,7 +154,10 @@ and window-close requests. No exit request changes original game state.
 Game code may request neutral buttons, frame ticks, and command sinks. Windows and DOS adapters translate those contracts to host APIs. Text rendering consumes game object/state commands; it never infers semantics from a bitmap. The runtime contains no 6502 CPU, generic NES PPU, or generic NES APU emulator. Platform selection happens at CMake target boundaries; `core/` does not fork on platform macros.
 
 Windows launch policy selects text when the direct parent owns an attachable
-console;other or unknown parents select graphics. The console
+console. Shared Win32 acquisition retains an inherited parent attachment or
+attaches to the detached parent once. A fresh console is allocated only
+for an explicit text request. Other or unknown parents select graphics.
+The console
 subsystem makes interactive CMD wait for the same game process;non-shell
 entry detaches its startup console before showing graphics. Shell text uses
 a separate game screen buffer in the borrowed console. Tab/error/exit restore

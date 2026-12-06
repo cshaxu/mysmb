@@ -2866,6 +2866,7 @@ claim the whole slice was completed. Future IDs are added here on admission.
 | M3 T47 S7 | 0 | 0 | mine-timer; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
 | M3 T47 S8 | 0 | 0 | dos-presenter-ownership; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
 | M3 T47 S9 | 0 | 0 | dos-direct-device-binding; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
+| M3 T47 S10 | 0 | 0 | win32-console-acquisition; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
 | M3 T5 | 0 | - | [record](../../docs/history/M3-T4-vga-indexed-frame.md); [record](../../docs/history/M3-T5-dos16-composition-root.md); S not recorded |
 | M3 T6 | 0 | - | [record](../../docs/history/M3-T5-dos16-composition-root.md); [record](../../docs/history/M3-T6-opennt-mz-link.md); S not recorded |
 | M3 T7 | 0 | - | [record](../../docs/history/M3-T6-opennt-mz-link.md); [record](../../docs/history/M3-T7-dos-hardware-hooks.md); S not recorded |
@@ -4131,3 +4132,4 @@ are not reconstructed as historical promises. Exact scope arrays are in JSON.
 | M3 T47 S7 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
 | M3 T47 S8 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
 | M3 T47 S9 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
+| M3 T47 S10 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |

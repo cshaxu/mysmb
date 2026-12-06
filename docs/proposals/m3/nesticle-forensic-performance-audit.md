@@ -1237,3 +1237,36 @@ All six product profiles were refreshed and packaged locally. Both Win32
 product self-tests passed. Both 8086 inventories reported zero candidates.
 The DOS executable byte counts fall from 347,783 to 347,479 for Accelerated.
 No runtime performance claim is made.
+
+## S10 admission - Win32 console attachment ownership
+
+Implement the attachment half of Q02. Have one shared owner keep an
+inherited parent console or acquire a detached parent exactly once, and
+allow allocation only on an explicit text request. Remove the attachment
+probe from Mario's Tab path. Qualify inherited, detached and unrelated
+startup consoles in a real child process. Leave the separate VT capability
+and general asynchronous transition findings open. Existing owner-local
+resource inputs are used solely for packaging. Zero ROM scope.
+
+### S10 P1 closure
+
+Console acquisition now reports unattached, borrowed or owned and retains a
+successful parent attachment. The console device uses that result and Mario
+no longer probes attachment before dispatching a new Tab acquisition. The
+PID list grows when the stack buffer is insufficient. The path was reviewed
+for size overflow, allocation failure and an unstable second query. No
+more-than-64-process runtime stress test was performed.
+
+The native child fixture passed inherited, detached and unrelated-startup
+borrowing plus explicit owned allocation. Both native suites passed 288/288
+after serializing the shipping packager and the test packager. The Mario
+private-desktop suite passed all 15 routes, including six launch sources,
+borrowed/owned Tab, classic restore and the interactive CMD round trip.
+The validation launcher now detaches its own console for the graphics cases
+and the child fixture retains the launch-policy argument contract.
+Mine passed all three private-desktop routes. Six Mario profiles passed
+packaging, including the two rebuilt Windows binaries and four existing
+16-bit profiles. Both refreshed Mine Win32 binaries were published locally.
+
+Q02 attachment is complete. The VT fingerprint and shared asynchronous
+acquisition for Mine remain separate follow-ups. Zero ROM credit.
