@@ -1,5 +1,6 @@
 #include "scene.h"
 #include "../io/number.h"
+#include "../app/view_geometry.h"
 
 /* Original procedural art: bevels, strokes and small block lettering.
  * No external bitmap strips, font files or WinMine resources. */
@@ -44,8 +45,8 @@ static void label(struct surface *s,int x,int y,const char *text,int color,int s
         x+=6*scale;
     }
 }
-int mine_graphics_width(const MineApp *a){return a->game.width*16+24;}
-int mine_graphics_height(const MineApp *a){return a->game.height*16+76;}
+int mine_graphics_width(const MineApp *a){return MINE_GRAPH_WIDTH(a);}
+int mine_graphics_height(const MineApp *a){return a->game.height*MINE_GRAPH_TILE+76;}
 
 int mine_graphics_rows(const MineApp *a,unsigned short first,unsigned short rows,
     unsigned char *p,unsigned short capacity,struct mygames_kvm_video_band *band)
@@ -61,7 +62,8 @@ int mine_graphics_rows(const MineApp *a,unsigned short first,unsigned short rows
     box(&s,14,15,40,25,0);box(&s,w-54,15,40,25,0);
     mine_number(text,a->game.mines-a->game.flags,3);label(&s,16,20,text,12,2);
     mine_number(text,a->game.seconds,3);label(&s,w-52,20,text,12,2);
-    bevel(&s,w/2-14,14,28,28,!a->down_face);
+    bevel(&s,w/2-MINE_GRAPH_FACE_HALF,MINE_GRAPH_FACE_Y,
+        MINE_GRAPH_FACE_SIZE,MINE_GRAPH_FACE_SIZE,!a->down_face);
     box(&s,w/2-9,18,18,18,14);
     box(&s,w/2-5,22,2,2,0);box(&s,w/2+3,22,2,2,0);
     if(a->game.state==MINE_WON)box(&s,w/2-7,21,14,3,0);
@@ -72,7 +74,7 @@ int mine_graphics_rows(const MineApp *a,unsigned short first,unsigned short rows
     }
     bevel(&s,10,54,w-20,h-64,0);
     for(y=0;y<a->game.height;++y)for(x=0;x<a->game.width;++x){
-        px=12+x*16;py=56+y*16;
+        px=MINE_GRAPH_BOARD_X+x*MINE_GRAPH_TILE;py=MINE_GRAPH_BOARD_Y+y*MINE_GRAPH_TILE;
         if(py+16<=s.first||py>=s.end)continue;
         v=app_tile(a,x,y);c=v==MINE_EXPLODED?12:7;
         if(v==MINE_CLOSED||v==MINE_FLAG||v==MINE_QUESTION)bevel(&s,px,py,16,16,1);
@@ -97,25 +99,4 @@ int mine_graphics_rows(const MineApp *a,unsigned short first,unsigned short rows
     band->pixels=p;band->first=first;band->rows=rows;
     band->width=(unsigned short)w;band->stride=(unsigned short)w;band->capacity=capacity;
     return 1;
-}
-
-void mine_graphics_mouse(MineApp *a,int x,int y,int buttons)
-{
-    int w=mine_graphics_width(a),left=(buttons&1)&&!(a->buttons&1);
-    if(a->suppress){app_mouse(a,-1,-1,buttons);return;}
-    if(a->help){if(left){a->help=0;a->buttons=buttons;app_cancel(a);}else a->buttons=buttons;return;}
-    if(a->down_face){
-        if(!(buttons&1)){
-            a->down_face=0;
-            if(x>=w/2-14&&x<w/2+14&&y>=14&&y<42){
-                app_new(a,a->level);a->suppress=buttons!=0;
-            }
-        }
-        a->buttons=buttons;a->dirty=1;return;
-    }
-    if(left&&x>=w/2-14&&x<w/2+14&&y>=14&&y<42){
-        a->down_face=1;a->buttons=buttons;a->dirty=1;return;
-    }
-    if(x<12||y<56||x>=12+a->game.width*16||y>=56+a->game.height*16)app_mouse(a,-1,-1,buttons);
-    else app_mouse(a,(x-12)/16,(y-56)/16,buttons);
 }

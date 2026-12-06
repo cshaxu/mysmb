@@ -1,25 +1,25 @@
 # Project Status
 
-## M3 T47 S10 Packet
+## M3 T47 S11 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T47 S10, implementation closed. |
+| Identifier Mode | Continuation M3 T47 S11, implementation closed. |
 | Admission And Approval | Owner delegates S5 remediation. |
-| Objective | Give Win32 parent console acquisition a single owner and remove repeated attaches. |
-| Non-goals | No VT detection, presenter rendering or game rule changes. |
-| Reference Baseline | b99b3c9a. |
-| Candidate Proposal | [S10 admission](../proposals/m3/nesticle-forensic-performance-audit.md#s10-admission---win32-console-attachment-ownership). |
-| Files And ABI Surface | Shared Win32 launch and console device, Mario and Mine Win32 entry points and join tests. |
+| Objective | Move Mine pointer routing to the application layer. |
+| Non-goals | Preserve rules, graphics and text layout, and mouse semantics. |
+| Reference Baseline | eeeaff5b. |
+| Candidate Proposal | [S11 admission](../proposals/m3/nesticle-forensic-performance-audit.md#s11-admission---mine-pointer-routing). |
+| Files And ABI Surface | Mine session, pointer, scenes and native/legacy build lists. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
-| Verification | Real process console ownership, both native suites and local product packaging. |
+| Verification | Mine suites, real Win32 interaction and Mine 16-bit build/binding. |
 | Expected Markers | Zero ROM scope and additions. Retained 1991/1992 nodes and 4260/4261 edges. |
-| Asset Needs | Local admitted product resources and existing 16-bit products. Outputs remain ignored. |
-| Reporting Requirements | Record dispatch scope, caller sweep and build evidence. |
-| Stop Conditions | Wrong console ownership or UI regression. |
-| Exit Criteria | Console acquisition and relevant product checks pass. |
+| Asset Needs | Existing local legacy compiler and SDK. No ROM. |
+| Reporting Requirements | Record caller sweep, behavior and build evidence. |
+| Stop Conditions | Gesture, layout or build regression. |
+| Exit Criteria | Pointer code is app-owned and the three Mine products pass relevant checks. |
 | Original Owner Request | Set an implementation goal and apply audit fixes. |
-| Similar-Issue Sweep | Inspect both launch paths, Tab switches and shared console device. |
+| Similar-Issue Sweep | Both view coordinate contracts, session dispatch and tests. |
 
 ## Current Technical Baseline
 
@@ -70,3 +70,9 @@ Parent console acquisition has one shared owner. Both native suites,
 Mario private-desktop launch and Tab routes, and Mine private-desktop
 routes passed. Local six-profile Mario packaging and Mine Windows refresh
 completed. VT capability and Mine asynchronous acquisition remain open.
+
+## S11 Closure
+
+Mine pointer routing is application-owned. Both native suites and both
+private-desktop suites passed. The Mine hybrid built and passed binding.
+All three Mine binaries were refreshed locally.

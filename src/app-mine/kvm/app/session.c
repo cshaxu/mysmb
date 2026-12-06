@@ -1,6 +1,6 @@
 #include "session.h"
 #include "../text/scene.h"
-#include "../graphics/scene.h"
+#include "pointer.h"
 #include <string.h>
 static int command(unsigned short key)
 {
@@ -36,8 +36,7 @@ void mine_session_event(MineSession *s,const struct mygames_kvm_input_event *e)
     else if((e->kind==MYGAMES_KVM_INPUT_KEY&&e->down&&!e->repeat)||e->kind==MYGAMES_KVM_INPUT_COMMAND){
         key=command(e->physical_code);if(key)app_key(&s->app,key);
     }else if(e->kind==MYGAMES_KVM_INPUT_MOUSE_MOVE||e->kind==MYGAMES_KVM_INPUT_MOUSE_BUTTON){
-        if(e->coordinate_space==MYGAMES_KVM_COORD_TEXT_CELLS)text_mouse(&s->app,e->x,e->y,e->buttons&7);
-        else if(e->coordinate_space==MYGAMES_KVM_COORD_CLIENT_PIXELS)mine_graphics_mouse(&s->app,e->x,e->y,e->buttons&7);
+        mine_pointer_event(&s->app,e);
     }
 }
 void mine_session_update(MineSession *s,unsigned long now)

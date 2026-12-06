@@ -1,5 +1,5 @@
 add_library(mine_application STATIC
-    core/mine.c kvm/app/app.c kvm/app/session.c
+    core/mine.c kvm/app/app.c kvm/app/session.c kvm/app/pointer.c
     kvm/text/scene.c kvm/graphics/scene.c kvm/io/number.c)
 target_link_libraries(mine_application PUBLIC mygames_kvm)
 target_include_directories(mine_application PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")

@@ -1270,3 +1270,27 @@ packaging, including the two rebuilt Windows binaries and four existing
 
 Q02 attachment is complete. The VT fingerprint and shared asynchronous
 acquisition for Mine remain separate follow-ups. Zero ROM credit.
+
+## S11 admission - Mine pointer routing
+
+Implement Q05. Place hit testing and modal gesture handling in one Mine
+application owner. Share the view geometry with the draw-only scenes.
+Preserve button edges, coordinate spaces, board bounds, face reset timing
+and menu behavior. Verify both native widths, private-desktop input and
+the existing DOS/Win16 hybrid using the archived local compiler and SDK.
+Zero ROM scope.
+
+### S11 P1 closure
+
+The Mine session sends pointer events directly to the application pointer
+owner. This owner handles suppression, help dismissal, menu, face and
+board routing. Both draw-only scenes share board and face geometry with
+the pointer owner. The application tests now exercise coordinates through
+the session. Existing assertions cover off-board input, focus cancellation,
+chording, graphics face release and text menu selection.
+
+Both native suites passed 29/29. Mine private-desktop integration passed
+the detached, owned and borrowed routes on x86 and x64. The DOS/Win16
+hybrid built and passed binding checks. All three Mine binaries were
+updated locally. There was no fresh interactive DOS/Win16 mouse run.
+Q05 is complete within this scope. No Mario product or ROM ledger delta.

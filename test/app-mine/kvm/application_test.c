@@ -12,6 +12,17 @@ static void key(int code)
     memset(&e,0,sizeof(e));e.kind=MYGAMES_KVM_INPUT_KEY;e.down=1;e.physical_code=(unsigned short)code;
     mine_session_event(&s,&e);
 }
+static void pointer(MineSession *session,int space,int x,int y,int buttons)
+{
+    struct mygames_kvm_input_event event;
+    memset(&event,0,sizeof(event));
+    event.kind=MYGAMES_KVM_INPUT_MOUSE_BUTTON;
+    event.coordinate_space=(unsigned char)space;
+    event.x=(short)x;
+    event.y=(short)y;
+    event.buttons=(unsigned short)buttons;
+    mine_session_event(session,&event);
+}
 int main(void)
 {
     struct mygames_kvm_input_event e;
@@ -35,10 +46,10 @@ int main(void)
     mine_session_update(&s,100);app_mouse(a,0,0,1);app_mouse(a,0,0,0);CHECK(a->game.started&&a->game.opened>0);
     mine_session_update(&s,1100);CHECK(a->game.seconds==1);
     key(MYGAMES_KVM_KEY_N);mine_session_update(&s,4000);CHECK(!a->game.started&&a->game.seconds==0);
-    mine_graphics_mouse(a,mine_graphics_width(a)/2,20,1);CHECK(a->down_face);
-    mine_graphics_mouse(a,-1,-1,0);CHECK(!a->down_face);
-    text_mouse(a,34,0,1);CHECK(a->menu);text_mouse(a,34,0,0);key(MYGAMES_KVM_KEY_ESCAPE);CHECK(!a->menu);
-    key(MYGAMES_KVM_KEY_H);mine_graphics_mouse(a,20,70,1);mine_graphics_mouse(a,20,70,0);CHECK(!a->help);
+    pointer(&s,MYGAMES_KVM_COORD_CLIENT_PIXELS,mine_graphics_width(a)/2,20,1);CHECK(a->down_face);
+    pointer(&s,MYGAMES_KVM_COORD_CLIENT_PIXELS,-1,-1,0);CHECK(!a->down_face);
+    pointer(&s,MYGAMES_KVM_COORD_TEXT_CELLS,34,0,1);CHECK(a->menu);pointer(&s,MYGAMES_KVM_COORD_TEXT_CELLS,34,0,0);key(MYGAMES_KVM_KEY_ESCAPE);CHECK(!a->menu);
+    key(MYGAMES_KVM_KEY_H);pointer(&s,MYGAMES_KVM_COORD_CLIENT_PIXELS,20,70,1);pointer(&s,MYGAMES_KVM_COORD_CLIENT_PIXELS,20,70,0);CHECK(!a->help);
     e.kind=MYGAMES_KVM_INPUT_COMMAND;e.physical_code=MYGAMES_KVM_KEY_3;mine_session_event(&s,&e);CHECK(a->level==2);
     e.kind=MYGAMES_KVM_INPUT_MOUSE_BUTTON;e.coordinate_space=MYGAMES_KVM_COORD_TEXT_CELLS;e.x=10;e.y=4;e.buttons=2;
     mine_session_event(&s,&e);CHECK(a->game.flags==1);
@@ -49,9 +60,9 @@ int main(void)
     e.kind=MYGAMES_KVM_INPUT_MOUSE_BUTTON;e.coordinate_space=MYGAMES_KVM_COORD_CLIENT_PIXELS;
     e.x=20;e.y=64;e.buttons=2;mine_session_event(&s,&e);CHECK(a->game.flags==1);
     e.buttons=0;mine_session_event(&s,&e);
-    mine_graphics_mouse(a,-1,64,1);mine_graphics_mouse(a,-1,64,0);CHECK(!a->game.opened);
-    mine_graphics_mouse(a,mine_graphics_width(a)/2,20,1);
-    mine_graphics_mouse(a,mine_graphics_width(a)/2,20,0);CHECK(!a->game.flags);
+    pointer(&s,MYGAMES_KVM_COORD_CLIENT_PIXELS,-1,64,1);pointer(&s,MYGAMES_KVM_COORD_CLIENT_PIXELS,-1,64,0);CHECK(!a->game.opened);
+    pointer(&s,MYGAMES_KVM_COORD_CLIENT_PIXELS,mine_graphics_width(a)/2,20,1);
+    pointer(&s,MYGAMES_KVM_COORD_CLIENT_PIXELS,mine_graphics_width(a)/2,20,0);CHECK(!a->game.flags);
     app_mouse(a,1,1,4);CHECK(a->chord&&app_tile(a,1,1)==0);
     app_mouse(a,1,1,0);CHECK(!a->gesture);
     app_mouse(a,1,1,1);app_mouse(a,1,1,3);CHECK(a->chord);
@@ -59,12 +70,12 @@ int main(void)
     a->game.cover[10]=MINE_UNCERTAIN;
     app_mouse(a,1,1,1);CHECK(app_tile(a,1,1)==9);app_cancel(a);app_mouse(a,1,1,0);
     /* Text menu and face hit regions belong to the text presenter. */
-    text_mouse(a,38,0,1);text_mouse(a,38,0,0);CHECK(a->help);
-    text_mouse(a,12,7,1);text_mouse(a,12,7,0);CHECK(!a->help);
-    text_mouse(a,40,2,1);text_mouse(a,40,2,0);CHECK(!a->game.opened);
+    pointer(&s,MYGAMES_KVM_COORD_TEXT_CELLS,38,0,1);pointer(&s,MYGAMES_KVM_COORD_TEXT_CELLS,38,0,0);CHECK(a->help);
+    pointer(&s,MYGAMES_KVM_COORD_TEXT_CELLS,12,7,1);pointer(&s,MYGAMES_KVM_COORD_TEXT_CELLS,12,7,0);CHECK(!a->help);
+    pointer(&s,MYGAMES_KVM_COORD_TEXT_CELLS,40,2,1);pointer(&s,MYGAMES_KVM_COORD_TEXT_CELLS,40,2,0);CHECK(!a->game.opened);
     {int row;for(row=2;row<=7;++row){
         app_new(a,0);a->buttons=0;a->suppress=0;a->menu=1;
-        text_mouse(a,32,row,1);text_mouse(a,32,row,0);
+        pointer(&s,MYGAMES_KVM_COORD_TEXT_CELLS,32,row,1);pointer(&s,MYGAMES_KVM_COORD_TEXT_CELLS,32,row,0);
         CHECK(!a->menu);
     }}
     mine_session_init(&s,1,0);mine_session_update(&s,0xfffffff0UL);
