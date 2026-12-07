@@ -1,16 +1,16 @@
 # Project Status
 
-## M3 T48 S52 Packet
+## M3 T48 S53 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T48 S52, implementation closed. |
+| Identifier Mode | Continuation M3 T48 S53, implementation closed. |
 | Admission And Approval | Owner directly commissions repository-wide script cleanup and migration. |
-| Objective | Migrate source graph, access extraction and baseline registry generation. |
+| Objective | Migrate the DOS16 ISA timing benchmark, keeping the fixed emulator budget. |
 | Non-goals | Preserve live tests, manual operating tools and applicable ROM evidence. |
-| Reference Baseline | 243d4bbd. |
-| Candidate Proposal | [S52 admission](../proposals/m3/script-toolchain-migration.md#s52-admission). |
-| Files And ABI Surface | Three coupled M2 inventory and source-processing tools. |
+| Reference Baseline | ea3c3041. |
+| Candidate Proposal | [S53 admission](../proposals/m3/script-toolchain-migration.md#s53-admission). |
+| Files And ABI Surface | DOSBox ISA benchmark orchestration, paired output and timing receipts. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
 | Verification | Verify generated fixtures against the old tools and validate required recorder predicates. |
 | Expected Markers | Zero ROM scope and credit. Retained 1991/1992 nodes and 4260/4261 edges. |

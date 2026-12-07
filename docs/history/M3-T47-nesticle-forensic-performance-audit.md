@@ -893,7 +893,7 @@ SourceRoot build/t47-s3/tree/src/app-mario, with the original tools/dos16
 compiler/runtime, owner MYSMB_ROM_PATH and short output build/i86. Use the
 prepared Build-Probe.ps1 with -Benchmark then -LinkOnly against each product
 object directory, outputs build/t47-s3/current and build/t47-s3/i86. Run
-Run-Dos16IsaBenchmark.py --directory build/t47-s3 --runs 3, supplying the
+`cmake -DDirectory=build/t47-s3 -DRuns=3 -P tools/Run-Dos16IsaBenchmark.cmake`, supplying the
 existing --dosbox and --config; run Audit-Dos16Isa.py for product/probe maps.
 Run the neutral owner unit at
 test/lib/dos16/test_isa_audit.py. No protected source/data is in these tools.

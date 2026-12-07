@@ -1224,3 +1224,26 @@ access atoms and a synthetic 1,992-label baseline. Both rejected a
 truncated inventory. No original listing was used, and no tracked audit
 registry or program material was regenerated. Remaining baseline:
 20 Python scripts.
+
+## S53 admission
+
+Port the matched ISA benchmark to CMake orchestration and Node statistics.
+Retain exit, hash, private emulator configuration and exact frame equality contracts. Zero ROM scope.
+
+### S53 P1 closure
+
+The DOS16 ISA probe uses `tools/Run-Dos16IsaBenchmark.cmake` with
+Directory, DosBoxExecutable, DosBoxConfiguration and optional Runs.
+CMake owns private DOSBox staging and immutable config validation.
+Node compares exact binary frames and emits the original receipt schema.
+The generated DOS batch now exits directly so a completed run does not
+wait for the emulator timeout.
+
+Two synthetic repetitions matched all 128 timing sample rows and eight
+summaries, with floating-point tolerance below one picosecond, and both
+versions rejected an injected frame difference. A real fixed-3000 DOSBox
+run using the timed accelerated probe and a retained timed 8086 probe
+exited successfully. Both masks matched all 32 frames across widths
+byte for byte and the parent DOSBox configuration hash remained intact.
+These are retained local probe checks, without new hardware or game
+certification. Remaining baseline: 19 Python scripts.
