@@ -1755,3 +1755,35 @@ and both 8086 scans found zero newer candidates. No fresh legacy
 interactive execution. No ROM credit. For M2 source relocation, the moved
 block and helper are the new source path; parser uses of area.c remain.
 The prior fixed snapshot and its pending reconciliation are retained.
+
+## S26 admission - Audio source ownership
+
+Implement the remaining audio boundary of Q12. Separate music streams
+and register publication from the frame and SFX scheduler. Keep existing
+order, counters and synchronous hardware-neutral register writes. Zero
+ROM scope.
+
+### S26 P1 closure
+
+Shared music selection and channel streams live in core/audio/music.c.
+CPU address reads, frequency setup and ordered APU writes live in
+core/audio/registers.c. The old audio.c owns SoundEngine scheduling and
+SFX. No public header change. Four private functions acquired external C
+linkage for direct calls. This includes the immediate music-stream resume
+after Bowser flame SFX. The old and new source had identical bodies for all
+69 functions and unchanged symbolic offset values.
+
+An independent synthetic old/new binary probe compared 5120 steps per
+width, including queue arbitration and pause/unpause. RAM, APU registers,
+write count and ordered register/value pairs matched byte-for-byte.
+Both native suites passed 289/289, including square and noise dispatch
+and music header. Both owner-local death-music and DOS audio adapter joins
+passed. The sweep covered native manifests, DOS, Win16 core discovery,
+and the direct OpenNT compile target. All six profiles passed local
+packaging with clean final 16c/16w links and zero newer-ISA candidates in
+both 8086 scans. No fresh hardware audio or legacy interactive run.
+
+The move preserves source ownership for subsequent M2 binding through
+the function names and file split. No M2 proof or node/edge disposition
+was promoted. This completes the planned Q12 source splits. Q02 VT
+capability and remaining audit dispositions stay open for T47 review.
