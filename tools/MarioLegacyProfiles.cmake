@@ -48,11 +48,12 @@ function(build_mario_legacy suffix dos_isa windows_isa)
         -RuntimeDirectory "${ToolchainDirectory}/runtime/LIB"
         -OutputDirectory "${dos}" -RomPath "${RomPath}" -InstructionSet "${dos_isa}")
     run_mario_step("${suffix} Win16 build"
-        ${legacy} "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/Build-OpenNt16Windows.ps1"
-        ${compiler} -SdkIncludeDirectory "${SdkIncludeDirectory}"
-        -WindowsLibrary "${WindowsLibrary}" -RuntimeLibrary "${RuntimeLibrary}"
-        -DosStub "${dos}/mysmb-dos16.exe" -RomPath "${RomPath}"
-        -OutputDirectory "${windows}" -InstructionSet "${windows_isa}")
+        "${CMAKE_COMMAND}" "-DCompiler=${ToolchainDirectory}/cl16.exe"
+        "-DLinker=${ToolchainDirectory}/link16.exe" "-DSdkIncludeDirectory=${SdkIncludeDirectory}"
+        "-DWindowsLibrary=${WindowsLibrary}" "-DRuntimeLibrary=${RuntimeLibrary}"
+        "-DDosStub=${dos}/mysmb-dos16.exe" "-DRomPath=${RomPath}"
+        "-DOutputDirectory=${windows}" "-DInstructionSet=${windows_isa}"
+        -P "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/Build-OpenNt16Windows.cmake")
     if(dos_isa STREQUAL "8086")
         set(audit "${python}" -B "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/Audit-Dos16Isa.py")
         run_mario_step("8086 DOS inventory" ${audit} --directory "${dos}" --output "${dos}/isa.json")

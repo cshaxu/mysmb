@@ -180,3 +180,27 @@ verification. The existing Mine stub/hybrid pair also verified; no fresh
 Mine link was performed. Both native package and binding tests passed.
 No game source or ROM conformance changed. Remaining baseline: 140
 PowerShell/Python scripts (24 PowerShell, 116 Python).
+
+## S6 admission
+
+Move the Mario Win16 legacy driver to CMake script mode. The script owns
+ordered source inputs, compile modes, OMF library grouping and link
+responses. Preserve both ISA targets, short compiler paths, numeric
+bounds and binary binder integration. Use the existing local SDK, CRT,
+compiler and owner ROM only for ignored build evidence. No ROM
+equivalence scope.
+
+### S6 P1 closure
+
+Mario Win16 now uses a CMake legacy driver and common short-path compiler
+and OMF grouping functions. The ordered compile flags, object names,
+groups, linker response and DOS stub binder keep the previous contracts.
+The full product driver invokes the new entry directly. DOS and Mine
+legacy script owners remain separate migration work.
+
+Actual OpenNT compile-only followed by link-only passed for the 286 and
+8086 profiles using the existing local SDK and owner-local resources.
+Both resulting hybrids matched the prior PowerShell-built EXEs byte for
+byte, and the MZ binder accepted them. No game source or ROM conformance
+changed. Remaining baseline: 139 PowerShell/Python scripts (23 PowerShell,
+116 Python).
