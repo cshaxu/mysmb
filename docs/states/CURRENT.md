@@ -1,23 +1,23 @@
 # Project Status
 
-## M3 T48 S13 Packet
+## M3 T48 S14 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T48 S13, implementation closed. |
+| Identifier Mode | Continuation M3 T48 S14, implementation closed. |
 | Admission And Approval | Owner directly commissions repository-wide script cleanup and migration. |
-| Objective | Migrate the binary M2 frame comparator to JavaScript. |
+| Objective | Consolidate the three DOS input and video probe builders in CMake. |
 | Non-goals | Preserve live tests, manual operating tools and applicable ROM evidence. |
-| Reference Baseline | e5682f25. |
-| Candidate Proposal | [S13 admission](../proposals/m3/script-toolchain-migration.md#s13-admission). |
-| Files And ABI Surface | Frame comparison command and current reproducer references. |
+| Reference Baseline | eaef3ed3. |
+| Candidate Proposal | [S14 admission](../proposals/m3/script-toolchain-migration.md#s14-admission). |
+| Files And ABI Surface | Three manual DOS probe entry points and their shared object member list. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
-| Verification | Compare full structured results and malformed trace rejections with the previous tool. |
+| Verification | Compare real legacy compile and host/guest link artifacts and exercise path guards. |
 | Expected Markers | Zero ROM scope and credit. Retained 1991/1992 nodes and 4260/4261 edges. |
-| Asset Needs | Synthetic frame records created below build, with no ROM-derived trace inputs. |
+| Asset Needs | Existing owner-local OpenNT and DOSBox, and local product build dependencies kept under build. |
 | Reporting Requirements | State each removed script, evidence of retirement, and exact remaining count. |
 | Stop Conditions | A live consumer or unique reproducible contract lacks a successor. |
-| Exit Criteria | Preserve the 600-sample limit, both binary layouts, sample offsets, every field and RAM offset reporting. |
+| Exit Criteria | Preserve object ordering, host/guest link modes, bounded guest execution and output ownership. |
 | Original Owner Request | Audit every PowerShell and Python script. Delete obsolete scripts first. For retained scripts prefer CMD, then CMake, then JavaScript. |
 | Similar-Issue Sweep | All tracked PowerShell and Python, CMake commands, imports, and current documentation. |
 

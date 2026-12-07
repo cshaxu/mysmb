@@ -348,3 +348,31 @@ including changes in every field, tied RAM offsets, and native offset
 alignment. Both tools rejected nine malformed or invalid requests.
 No original trace or ROM inputs, product changes, or conformance
 credit. Remaining baseline: 129 scripts, 14 PowerShell and 115 Python.
+
+## S14 admission
+
+Consolidate the input, device lifecycle and native video probe builders
+using the existing legacy CMake compiler owner. Keep individual probe
+selection, the host and DOSBox linker boundaries, and the two video probes'
+ordered object set. For build comparison use local installed OpenNT/CRT,
+DOSBox, and previously generated owner-local model-matched dependencies
+under build only. No third-party files or derived product bytes are
+published. Zero ROM scope.
+
+### S14 P1 closure
+
+The three probe builders and member-list helper are consolidated in
+`tools/Build-Dos16VideoInputProbe.cmake`. Select `-DProbe=Input`,
+`-DProbe=Device` or `-DProbe=NativeVideo` and pass Compiler, Linker,
+ProductDirectory, RuntimeDirectory and OutputDirectory via -D.
+NativeVideo also takes DosBoxDirectory and a guest linker. The driver
+rejects the build root itself and output outside it.
+
+All three probes built with the installed OpenNT tools. Device and
+NativeVideo executables matched the prior scripts byte for byte.
+The old Input builder lacked the shared KVM include path, so the
+corrected Input probe has a successful compile/link receipt only.
+The NativeVideo guest run compared all 61,440 pixels with zero
+mismatches on both output paths, switched twice, and restored mode 3.
+No interactive input qualification, product change, or ROM conformance
+credit. Remaining baseline: 125 scripts, 10 PowerShell and 115 Python.
