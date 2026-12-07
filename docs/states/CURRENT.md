@@ -1,23 +1,23 @@
 # Project Status
 
-## M3 T48 S17 Packet
+## M3 T48 S18 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T48 S17, implementation closed. |
+| Identifier Mode | Continuation M3 T48 S18, implementation closed. |
 | Admission And Approval | Owner directly commissions repository-wide script cleanup and migration. |
-| Objective | Migrate DOSBox audio-device probe and share the existing DOSBox linker harness. |
+| Objective | Migrate the DOSBox input proxy and input/snapshot run scripts to CMake. |
 | Non-goals | Preserve live tests, manual operating tools and applicable ROM evidence. |
-| Reference Baseline | e4d24178. |
-| Candidate Proposal | [S17 admission](../proposals/m3/script-toolchain-migration.md#s17-admission). |
-| Files And ABI Surface | Audio probe CMake entry and the shared DOSBox linker harness used by native VGA. |
+| Reference Baseline | 7f08e429. |
+| Candidate Proposal | [S18 admission](../proposals/m3/script-toolchain-migration.md#s18-admission). |
+| Files And ABI Surface | Proxy build, scheduled input and guest lifecycle/snapshot launchers. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
-| Verification | Compare both audio artifacts and guest receipts and rerun native video linking. |
+| Verification | Compare proxy exports, input schedules, guest receipts and invalid option rejection. |
 | Expected Markers | Zero ROM scope and credit. Retained 1991/1992 nodes and 4260/4261 edges. |
-| Asset Needs | Existing private legacy compiler, DOSBox and project-owned synthetic probes. |
+| Asset Needs | Installed DOSBox and 32-bit MinGW, local probe/game outputs under build only. |
 | Reporting Requirements | State each removed script, evidence of retirement, and exact remaining count. |
 | Stop Conditions | A live consumer or unique reproducible contract lacks a successor. |
-| Exit Criteria | Preserve Sound Blaster PCM submission, guest link/run budgets, and default host configuration. |
+| Exit Criteria | Preserve timed actions, run budgets, receipts, append-only capture scope and guest return. |
 | Original Owner Request | Audit every PowerShell and Python script. Delete obsolete scripts first. For retained scripts prefer CMD, then CMake, then JavaScript. |
 | Similar-Issue Sweep | All tracked PowerShell and Python, CMake commands, imports, and current documentation. |
 

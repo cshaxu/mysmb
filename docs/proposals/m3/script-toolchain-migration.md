@@ -442,3 +442,30 @@ executable also matched after the helper extraction and all three
 input/video compile/link paths passed. This qualifies the automated
 device submission observed in DOSBox. No product or ROM conformance
 change. Remaining baseline: 119 scripts, 9 PowerShell and 110 Python.
+
+## S18 admission
+
+Migrate the SDL diagnostic proxy build and bounded DOSBox I/O
+and snapshot launchers to CMake. Keep existing guest checks and replay
+schedule, share the common process transport, and verify with the installed
+DOSBox 0.74-3 and MinGW x86 using test and owner-local product builds only.
+Raw captures are private build files and confer no ROM equivalence. Zero ROM scope.
+
+### S18 P1 closure
+
+CMake now owns the SDL proxy build and the five DOSBox routes.
+Invoke `tools/Invoke-DosBoxIoProbe.cmake` with -DCompiler,
+-DDosBoxDirectory, -DProductPath, -DOutputDirectory and optional
+-DRoute=Play,Text,Device,UnavailableVideo,Snapshot. Optional SeedPath
+selects the text or snapshot route with a running save under build.
+
+The 202 export entries matched byte for byte. DOSBox passed play,
+device lifecycle, unavailable graphics, and text with and without a
+running seed. The old and migrated snapshot tests with a long rightward
+input both lost the player from the screenshot search region. A 1.2 s
+press keeps the player visible and proves movement and restore. The
+seeded fixture now checks the documented paused save bit, uses Enter
+to resume the restored pause and checks that the paused pictures match.
+Both cold and seeded snapshot validations passed. Invalid route, core,
+seed and output options all failed as intended. No product code or ROM
+credit. Remaining baseline: 116 scripts, 6 PowerShell and 110 Python.

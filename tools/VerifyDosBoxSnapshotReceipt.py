@@ -19,7 +19,9 @@ def verify(folder):
     assert zlib.crc32(data[:32] + data[36:]) == struct.unpack_from('<I', data, 32)[0]
     assert not any(data[36 + 4622:36 + 4746]), 'DOS snapshot must declare absent audio renderer'
     assert data[36 + 4746] == 1, 'current DOS root must preserve enabled text observations'
-    assert not data[36 + 5 + 0x776] & 1, 'paused save must retain a running boundary'
+    script = (folder / 'input.script').read_text().splitlines()
+    seeded = '6000 key 111 1' in script
+    assert bool(data[36 + 5 + 0x776] & 1) == seeded, 'snapshot did not preserve the current pause state'
     assert not (folder / 'mysmb.sav').exists(), 'save incorrectly follows CWD'
     assert not (folder / 'GAME' / 'mysmb.tmp').exists()
     assert not (folder / 'GAME' / 'mysmb.log').exists(), 'operation failed silently'
@@ -36,6 +38,7 @@ def verify(folder):
     assert center('moved') > center('saved') + 10, 'right did not move player'
     assert abs(center('loaded') - center('saved')) <= 4, 'O did not restore position'
     paused = (folder / 'paused.bmp').exists()
+    assert paused == seeded, 'seeded pause capture is missing or unexpected'
     if paused:
         assert pixels(folder / 'paused.bmp') == pixels(folder / 'paused-again.bmp'), 'Enter did not pause'
     assert (folder / 'exit.ok').read_text().strip() == 'MYSMB_EXIT_OK'
