@@ -1058,3 +1058,26 @@ also checks the source-unconditional BCS. The fixtures exercise the
 tool contracts and do not replace the old game recordings.
 No product, configured test or ROM conformance credit changed.
 Remaining baseline: 42 Python scripts.
+
+## S45 admission
+
+Migrate fireball dispatch and core, bubble and timer verification using
+the shared snapshot reader and native process checker. Preserve scoped
+original evidence and distinguish caller, actual and child results. Zero ROM scope.
+
+### S45 P1 closure
+
+Fireball dispatch, fireball core, bubble and timer verifiers now use
+`node test/app-mario/core/fireball/verify_actor_timer_snapshots.js`
+with modes `dispatch`, `core`, `bubble` and `timer`, using the same
+directory and ROM arguments. The shared reader checks observed file
+identity, admitted symbol scope and branch witnesses. Native failures
+stay visible in the reports. Bubble still requires actual checks to
+succeed and keeps its entry/slot, RNG and evidence-size constraints.
+
+The four synthetic fixture suites exercised 110 routes, with a two-outcome
+branch in each suite and actual-check failures in the three caller suites.
+All JSON reports matched and four inconsistent recorder snapshots were
+rejected. This verifies migrated tools without historical replay input.
+No product, configured test or ROM conformance credit changed.
+Remaining baseline: 38 Python scripts.

@@ -111,7 +111,7 @@ reference serial interface. Record `--fixture=t34-dispatch=N` with
 `--dispatch-snapshot=...` and `--control-children=...`; repeat with PC coverage
 and without observers. Observed, coverage and unobserved frames are identical.
 Build both modes of fireball_dispatch_snapshot_check.c and run
-verify_fireball_dispatch_snapshots.py over the contained batch. Raw evidence
+`node test/app-mario/core/fireball/verify_actor_timer_snapshots.js dispatch` over the contained batch. Raw evidence
 is 2,107,441 bytes, below the admitted four-MB limit.
 
 The independent callback test passes 6,144 gate combinations per width and
@@ -218,7 +218,7 @@ Reproduce with fireball_core_fixture.h cases 0-31, one ordinary NMI frame,
 warmup one and zero buttons. Record --fixture=t34-core=N with
 --fireball-core-snapshot and --control-children, then repeat with PC coverage
 and without observers. Build both fireball_core_snapshot_check modes and run
-test/verify_fireball_core_snapshots.py with the contained batch and owner ROM.
+`node test/app-mario/core/fireball/verify_actor_timer_snapshots.js core` with the contained batch and owner ROM.
 It checks instruction boundaries, branch outcomes, exact data binding,
 executable-label hits, observer invariance and cross-width caller/actual
 results. Retained raw evidence is 1,819,664 bytes, below four MB.

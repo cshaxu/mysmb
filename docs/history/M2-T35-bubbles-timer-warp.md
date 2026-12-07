@@ -92,7 +92,7 @@ Reproduce cases 0-29 of bubble_core_fixture.h with --fixture=t35-bubble=N,
 one frame, zero buttons, warmup one and --bubble-snapshot. Repeat with
 --pc-coverage and without observation. Compile bubble_core_snapshot_check.c
 with the shared bubble source for both widths, then run
-test/verify_bubble_core_snapshots.py over the contained batch and owner ROM.
+`node test/app-mario/core/fireball/verify_actor_timer_snapshots.js bubble` over the contained batch and owner ROM.
 No protected trace or generated program data is a tracked fixture.
 
 The independent entry-consistency test passes 18,432 cases per width, plus
@@ -192,7 +192,7 @@ and KillPlayer and recorded in TODO; no child repair or equivalence is claimed.
 Reproduce timer_fixture.h cases 0-15 at ordinary NMI, one frame, warmup one,
 zero buttons, --fixture=t35-timer=N, --timer-snapshot and --control-children.
 Repeat with PC coverage and without observers. Build both modes of
-timer_snapshot_check.c, and run test/verify_timer_snapshots.py against the
+timer_snapshot_check.c, and run `node test/app-mario/core/fireball/verify_actor_timer_snapshots.js timer` against the
 contained batch and owner ROM. The verifier checks instruction boundaries,
 all eight branch outcomes, all four label hits, observer invariance, caller
 results and matching cross-width actual-child diagnostics.
