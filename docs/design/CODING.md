@@ -44,11 +44,16 @@ Shared fixtures are built by their library CMake owner and live in matching
 boundaries without duplicating library assertions. Physical-host joins are
 named integration targets, not silently skipped unit tests.
 
-`Build-Dos16LibraryProbe.ps1` produces model-qualified static device libraries
-and no-game clients with separate S/L object directories and matching CRT.
-`Build-Win16LibraryProbe.ps1` qualifies the neutral USER client with the chosen
-memory model and owner-provided SDK/CRT. Never link S objects to L libraries.
-Actual Win3.x/DOS execution is a separate integration proof from host mocks.
+`tools/Build-Dos16LibraryProbe.cmake` produces model-qualified static device
+libraries and neutral clients. Pass `ProbeSource`, a semicolon-separated
+`Sources` list, and `OutputDirectory` as -D arguments. It supports
+`CompileOnly` followed by `LinkOnly` or a combined build.
+`tools/Build-Win16LibraryProbe.cmake` compiles the neutral USER client with
+`SdkIncludeDirectory`, `WindowsLibrary`, `RuntimeLibrary` and
+`OutputDirectory`, then links with the same inputs and `LinkOnly=ON`.
+Both accept `MemoryModel` (S or L) and optional `ToolchainDirectory`.
+Use matching CRTs and separate build directories for each model. Actual
+Win3.x/DOS execution is a separate integration proof from host mocks.
 Temporary runtime copies and every output stay below ignored build.
 
 The reusable declarations are in `src/lib/*`; Mario `kvm/io` contains its

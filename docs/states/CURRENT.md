@@ -1,23 +1,23 @@
 # Project Status
 
-## M3 T48 S18 Packet
+## M3 T48 S19 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T48 S18, implementation closed. |
+| Identifier Mode | Continuation M3 T48 S19, implementation closed. |
 | Admission And Approval | Owner directly commissions repository-wide script cleanup and migration. |
-| Objective | Migrate the DOSBox input proxy and input/snapshot run scripts to CMake. |
+| Objective | Migrate the DOS and Win16 library probe builders to CMake. |
 | Non-goals | Preserve live tests, manual operating tools and applicable ROM evidence. |
-| Reference Baseline | 7f08e429. |
-| Candidate Proposal | [S18 admission](../proposals/m3/script-toolchain-migration.md#s18-admission). |
-| Files And ABI Surface | Proxy build, scheduled input and guest lifecycle/snapshot launchers. |
+| Reference Baseline | e2c5540c. |
+| Candidate Proposal | [S19 admission](../proposals/m3/script-toolchain-migration.md#s19-admission). |
+| Files And ABI Surface | Library host probe build scripts and source layout documentation. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
-| Verification | Compare proxy exports, input schedules, guest receipts and invalid option rejection. |
+| Verification | Use the existing OpenNT toolchain to compile and link both probes and validate staged object models. |
 | Expected Markers | Zero ROM scope and credit. Retained 1991/1992 nodes and 4260/4261 edges. |
-| Asset Needs | Installed DOSBox and 32-bit MinGW, local probe/game outputs under build only. |
+| Asset Needs | Private OpenNT compiler/SDK and project-owned neutral library fixtures below build. |
 | Reporting Requirements | State each removed script, evidence of retirement, and exact remaining count. |
 | Stop Conditions | A live consumer or unique reproducible contract lacks a successor. |
-| Exit Criteria | Preserve timed actions, run budgets, receipts, append-only capture scope and guest return. |
+| Exit Criteria | Preserve S/L model selection, staged linking, response order and dependency isolation. |
 | Original Owner Request | Audit every PowerShell and Python script. Delete obsolete scripts first. For retained scripts prefer CMD, then CMake, then JavaScript. |
 | Similar-Issue Sweep | All tracked PowerShell and Python, CMake commands, imports, and current documentation. |
 

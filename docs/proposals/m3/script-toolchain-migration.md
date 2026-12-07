@@ -469,3 +469,25 @@ to resume the restored pause and checks that the paused pictures match.
 Both cold and seeded snapshot validations passed. Invalid route, core,
 seed and output options all failed as intended. No product code or ROM
 credit. Remaining baseline: 116 scripts, 6 PowerShell and 110 Python.
+
+## S19 admission
+
+Migrate both legacy library probe builders to CMake. Preserve the
+model-qualified memory and CRT contract, neutral fixtures, ordered
+response generation and compile/link staging. Use actual private SDK
+and compiler inputs with generated files below build. Zero ROM scope.
+
+### S19 P1 closure
+
+The DOS and Win16 neutral library builds now use the shared CMake
+legacy compile owner. They preserve S/L memory models, ordered
+response files, the DOS compile and link options, and the Win16
+two-step build. The revised source-layout guide records both commands.
+
+OpenNT compiled and linked both DOS and both Win16 variants against
+their distinct model libraries. Both DOS probes ran in DOSBox, each
+checking 16 cells and its far palette. The small probe measured 2-byte
+default and 4-byte far pointers, the large probe 4 bytes for both.
+The two Win16 products were checked as NE artifacts. Win3.x runtime
+was outside this build migration's scope. No product change or ROM
+credit. Remaining baseline: 114 scripts, 4 PowerShell and 110 Python.
