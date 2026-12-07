@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 from smb_asm_index import index_listing
-from smb_rom_codegen import read_nrom
+from smb_nrom import read_nrom
 
 
 def record_layout(data, allow_suffix=False):

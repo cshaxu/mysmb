@@ -34,12 +34,9 @@ endforeach()
 file(MAKE_DIRECTORY "${output}")
 
 if(NOT LinkOnly)
-    find_program(python NAMES python REQUIRED)
     set(generated "${output}/local-rom")
-    foreach(generator smb_rom_codegen smb_title_codegen)
-        legacy_run("${generator}" "${python}" -B "${CMAKE_CURRENT_LIST_DIR}/${generator}.py"
-            --rom "${RomPath}" --output "${generated}")
-    endforeach()
+    legacy_run("Mario resources" "${CMAKE_COMMAND}" "-DRomPath=${RomPath}" "-DOutputDirectory=${generated}"
+        -P "${CMAKE_CURRENT_LIST_DIR}/Generate-MarioResources.cmake")
     file(GLOB_RECURSE sources "${source_root}/core/*.c")
     foreach(relative IN ITEMS
         kvm/ppu/state.c kvm/ppu/frame.c kvm/ppu/frame_cache.c

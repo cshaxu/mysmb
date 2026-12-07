@@ -539,3 +539,27 @@ pair produced 32 matching RAM/palette/pixel records with the
 unchanged DOSBox configuration. The two cache CTests passed on both
 widths. No production EXE refresh or ROM credit. Remaining baseline:
 110 scripts, zero PowerShell and 110 Python.
+
+## S22 admission
+
+Migrate the production ROM and title data generation entry points
+and their synthetic tests to CMake. Move remaining research Python
+consumers to a minimal shared NROM reader pending their own migration.
+The owner-supplied ROM remains a nonredistributable, private build
+input. Compare neutral fixtures and local generated output only. Zero ROM scope.
+
+### S22 P1 closure
+
+One CMake script now generates the ROM and title resources in
+native and legacy builds. One parameterized synthetic test runs as the
+two existing CTests. Remaining Python research consumers share the small
+`smb_nrom.py` reader until their own migration.
+
+All five resource files matched the previous generators byte for byte.
+The x86/x64 Ninja resource targets and both seven-test tooling cohorts
+passed. DOS and Win16 rebuilt with the original local ROM, producing
+matching resources and matching EXEs. Invalid length, signature, bank
+count and mapper were rejected without output. No native publication or
+ROM conformance credit. Remaining original baseline: 106 scripts,
+all Python. There are 107 tracked Python scripts including the
+transitional reader.

@@ -25,6 +25,8 @@ def main():
         f'set(repository [=[{repository.as_posix()}]=])')
     builder = builder.replace('${CMAKE_CURRENT_LIST_DIR}/VerifyDos16Memory.js',
         '${repository}/tools/VerifyDos16Memory.js')
+    builder = builder.replace('${CMAKE_CURRENT_LIST_DIR}/Generate-MarioResources.cmake',
+        '${repository}/tools/Generate-MarioResources.cmake')
     (tree / 'tools/Build-OpenNt16Dos.cmake').write_text(builder)
     for script in ('Legacy16Build.cmake', 'OpenNt16DosSources.cmake'):
         shutil.copyfile(repository / 'tools' / script, tree / 'tools' / script)

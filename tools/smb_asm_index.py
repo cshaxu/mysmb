@@ -6,7 +6,7 @@ import hashlib
 import re
 from pathlib import Path
 
-from smb_rom_codegen import read_nrom
+from smb_nrom import read_nrom
 
 OPCODE_SIZES = [1] * 256
 TWO_BYTE_OPCODES = (

@@ -1,23 +1,23 @@
 # Project Status
 
-## M3 T48 S21 Packet
+## M3 T48 S22 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T48 S21, implementation closed. |
+| Identifier Mode | Continuation M3 T48 S22, implementation closed. |
 | Admission And Approval | Owner directly commissions repository-wide script cleanup and migration. |
-| Objective | Migrate the remaining DOS cache probe PowerShell drivers to CMake. |
+| Objective | Migrate the resource and title generators used by all shipped Mario builds. |
 | Non-goals | Preserve live tests, manual operating tools and applicable ROM evidence. |
-| Reference Baseline | 8915508f. |
-| Candidate Proposal | [S21 admission](../proposals/m3/script-toolchain-migration.md#s21-admission). |
-| Files And ABI Surface | Cache allocation, benchmark and slot-copy build/run routes and current Ninja consumers. |
+| Reference Baseline | 9dd99b27. |
+| Candidate Proposal | [S22 admission](../proposals/m3/script-toolchain-migration.md#s22-admission). |
+| Files And ABI Surface | Native and legacy build rules, synthetic resource fixtures and remaining Python reader imports. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
-| Verification | Build all diagnostic entries and verify bounded DOSBox execution with an unchanged owner config. |
+| Verification | Compare generated resources on neutral and existing private inputs, run native configure/build/tests and legacy generation consumers. |
 | Expected Markers | Zero ROM scope and credit. Retained 1991/1992 nodes and 4260/4261 edges. |
-| Asset Needs | Local OpenNT, DOSBox and existing owner-local product dependencies in build. |
+| Asset Needs | Owner local NROM and synthetic iNES inputs, private build outputs only. |
 | Reporting Requirements | State each removed script, evidence of retirement, and exact remaining count. |
 | Stop Conditions | A live consumer or unique reproducible contract lacks a successor. |
-| Exit Criteria | Preserve default, benchmark, slot-copy, link-only and pressure contracts. |
+| Exit Criteria | Preserve iNES header checks, PRG/CHR bounds, title offsets, C declarations and graph dependencies. |
 | Original Owner Request | Audit every PowerShell and Python script. Delete obsolete scripts first. For retained scripts prefer CMD, then CMake, then JavaScript. |
 | Similar-Issue Sweep | All tracked PowerShell and Python, CMake commands, imports, and current documentation. |
 

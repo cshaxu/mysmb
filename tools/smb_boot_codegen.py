@@ -4,7 +4,7 @@
 import argparse
 from pathlib import Path
 
-from smb_rom_codegen import read_nrom
+from smb_nrom import read_nrom
 
 
 def word(data, offset):

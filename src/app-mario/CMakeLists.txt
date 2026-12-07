@@ -1199,9 +1199,10 @@ if(MYSMB_ROM_PATH)
             "${MYSMB_LOCAL_ROM_DIR}/smb1_local_rom.h"
             "${MYSMB_LOCAL_ROM_DIR}/smb1_local_rom.c"
             "${MYSMB_LOCAL_ROM_DIR}/smb1_local_map.txt"
-        COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tools/smb_rom_codegen.py
-            --rom "${MYSMB_ROM_PATH}" --output "${MYSMB_LOCAL_ROM_DIR}"
-        DEPENDS ${CMAKE_SOURCE_DIR}/tools/smb_rom_codegen.py "${MYSMB_ROM_PATH}"
+        COMMAND "${CMAKE_COMMAND}" -DResource=Rom "-DRomPath=${MYSMB_ROM_PATH}"
+            "-DOutputDirectory=${MYSMB_LOCAL_ROM_DIR}" -P "${CMAKE_SOURCE_DIR}/tools/Generate-MarioResources.cmake"
+        DEPENDS "${CMAKE_SOURCE_DIR}/tools/Generate-MarioResources.cmake"
+                "${CMAKE_SOURCE_DIR}/tools/Legacy16Build.cmake" "${MYSMB_ROM_PATH}"
         VERBATIM
     )
     add_custom_target(mysmb_local_rom DEPENDS
@@ -1223,7 +1224,7 @@ if(MYSMB_ROM_PATH)
         COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tools/smb_boot_codegen.py
             --rom "${MYSMB_ROM_PATH}" --output "${MYSMB_STATIC_BOOT_DIR}"
         DEPENDS ${CMAKE_SOURCE_DIR}/tools/smb_boot_codegen.py
-                ${CMAKE_SOURCE_DIR}/tools/smb_rom_codegen.py
+                ${CMAKE_SOURCE_DIR}/tools/smb_nrom.py
                 "${MYSMB_ROM_PATH}"
         VERBATIM
     )
@@ -1242,11 +1243,10 @@ if(MYSMB_ROM_PATH)
         OUTPUT
             "${MYSMB_LOCAL_TITLE_DIR}/smb1_local_title.h"
             "${MYSMB_LOCAL_TITLE_DIR}/smb1_local_title.c"
-        COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tools/smb_title_codegen.py
-            --rom "${MYSMB_ROM_PATH}" --output "${MYSMB_LOCAL_TITLE_DIR}"
-        DEPENDS ${CMAKE_SOURCE_DIR}/tools/smb_title_codegen.py
-                ${CMAKE_SOURCE_DIR}/tools/smb_rom_codegen.py
-                "${MYSMB_ROM_PATH}"
+        COMMAND "${CMAKE_COMMAND}" -DResource=Title "-DRomPath=${MYSMB_ROM_PATH}"
+            "-DOutputDirectory=${MYSMB_LOCAL_TITLE_DIR}" -P "${CMAKE_SOURCE_DIR}/tools/Generate-MarioResources.cmake"
+        DEPENDS "${CMAKE_SOURCE_DIR}/tools/Generate-MarioResources.cmake"
+                "${CMAKE_SOURCE_DIR}/tools/Legacy16Build.cmake" "${MYSMB_ROM_PATH}"
         VERBATIM
     )
     add_custom_target(mysmb_local_title DEPENDS
@@ -1682,7 +1682,7 @@ if(MYSMB_ROM_PATH)
                 --output "${MYSMB_LOCAL_ROM_DIR}/smb1_symbols.txt"
             DEPENDS
                 ${CMAKE_SOURCE_DIR}/tools/smb_asm_index.py
-                ${CMAKE_SOURCE_DIR}/tools/smb_rom_codegen.py
+                ${CMAKE_SOURCE_DIR}/tools/smb_nrom.py
                 "${MYSMB_ROM_PATH}" "${MYSMB_ASM_PATH}"
             VERBATIM
         )

@@ -7,7 +7,7 @@ import re
 from collections import Counter, defaultdict, deque
 from pathlib import Path
 
-from smb_rom_codegen import read_nrom
+from smb_nrom import read_nrom
 
 
 # Official 6502 opcodes used by the 2A03 CPU.  The table is project-owned
