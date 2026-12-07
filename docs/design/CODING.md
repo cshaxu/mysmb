@@ -76,8 +76,9 @@ The SDK must contain mutually compatible Windows3.1 and16-bit CRT headers,
 including errno declarations, plus mmsystem.h. No DLL CRT or32-bit SDK substitute
 is accepted. SDK/runtime resources remain owner-local, never committed.
 
-`tools/Package-MySMB.ps1` requires the original four inputs and the additional
-`Dos86Executable`, `Win86Executable`, `Dos86IsaReceipt`, `Win86IsaReceipt`.
+`cmake -P tools/Package-MySMB.cmake` validates and publishes the six
+standard build outputs. Pass explicit staged inputs and ISA receipts as
+`-DName=value` arguments before `-P` when using a different build layout.
 The optional `mysmb_win16_product_host_integration` target uses
 `tools/Verify-Win16Product.py`: provide `MYSMB_WIN16_SDK`, `WINDOWS_LIBRARY`,
 `RUNTIME_LIBRARY`, `WINDOWS_DIRECTORY`, `DOSBOX`, `CONFIG` (each with the

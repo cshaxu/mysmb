@@ -12,5 +12,5 @@ foreach(width x64 x86)
 endforeach()
 build_mario_legacy(16 Accelerated 286)
 build_mario_legacy(86 8086 8086)
-run_mario_step("Six-product publication" "${powershell}" -NoProfile -ExecutionPolicy Bypass -File
-    "${CMAKE_CURRENT_LIST_DIR}/Package-MySMB.ps1")
+run_mario_step("Six-product publication" "${CMAKE_COMMAND}" -P
+    "${CMAKE_CURRENT_LIST_DIR}/Package-MySMB.cmake")

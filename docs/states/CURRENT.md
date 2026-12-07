@@ -1,23 +1,23 @@
 # Project Status
 
-## M3 T48 S3 Packet
+## M3 T48 S4 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T48 S3, implementation closed. |
+| Identifier Mode | Continuation M3 T48 S4, implementation closed. |
 | Admission And Approval | Owner directly commissions repository-wide script cleanup and migration. |
-| Objective | Replace the six-product and 8086 profile PowerShell entry points with CMake orchestration. |
+| Objective | Migrate the six-product publication transaction and its owning test contract. |
 | Non-goals | Preserve live tests, manual operating tools and applicable ROM evidence. |
-| Reference Baseline | c1af01be. |
-| Candidate Proposal | [S3 admission](../proposals/m3/script-toolchain-migration.md#s3-admission). |
-| Files And ABI Surface | Two Mario build entry scripts, current documentation and the legacy builder arguments. |
+| Reference Baseline | 98473672. |
+| Candidate Proposal | [S4 admission](../proposals/m3/script-toolchain-migration.md#s4-admission). |
+| Files And ABI Surface | Package-MySMB, its existing fixtures and the active CMake callers. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
-| Verification | Argument and failure tests plus an isolated build, ISA and publication route. |
+| Verification | Synthetic package fixtures, rollback and installed product hash checks. |
 | Expected Markers | Zero ROM scope and credit. Retained 1991/1992 nodes and 4260/4261 edges. |
 | Asset Needs | Tracked sources and existing local configuration. No new ROM material. |
 | Reporting Requirements | State each removed script, evidence of retirement, and exact remaining count. |
 | Stop Conditions | A live consumer or unique reproducible contract lacks a successor. |
-| Exit Criteria | Preserve profile order, compiler and SDK inputs, receipt validation, and the six-product gate. |
+| Exit Criteria | Preserve staging, locks, DOS and PE validation, ISA receipts, rollback and recovery state. |
 | Original Owner Request | Audit every PowerShell and Python script. Delete obsolete scripts first. For retained scripts prefer CMD, then CMake, then JavaScript. |
 | Similar-Issue Sweep | All tracked PowerShell and Python, CMake commands, imports, and current documentation. |
 

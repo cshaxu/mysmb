@@ -128,3 +128,29 @@ CMake top-level entry passed both 321-test suites, built all four legacy
 profiles, and published six products. Both 8086 receipts reported zero
 candidates. No game source or ROM conformance changed. Remaining baseline:
 143 PowerShell/Python scripts.
+
+## S4 admission
+
+Continue the build and publication work group with the six-product
+transaction. Evaluate CMake script mode for the lock, staging and rollback
+and reuse the existing binder and package fixture while migrating that
+owner. Inputs are the existing local artifacts and independent synthetic
+headers. Production game code and ROM equivalence have zero scope. The
+remaining legacy compiler migration and host work will have separate
+admissions.
+
+### S4 P1 closure
+
+CMake script mode owns the six-product transaction, profile and receipt
+validation, workspace lock, rollback and recovery record. Capture existing
+files before the first mutation and atomically rename each staged file.
+Reverse the successful mutations after a failure. As before, readers of
+several files can see the intermediate series of replacements. The Win16 MZ
+binder and the existing Windows lock test retain their separately scoped
+migration work.
+
+Both widths passed the package and hybrid fixtures, including invalid
+headers and receipts, a non-directory destination, and a real Windows lock
+on the last product followed by exact rollback. Actual local publication
+preserved the prior SHA-256 of each of the six products. No game source or
+ROM conformance changed. Remaining baseline: 142 PowerShell/Python scripts.

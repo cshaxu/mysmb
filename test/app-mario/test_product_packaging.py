@@ -54,13 +54,13 @@ def main():
         (paths[name] / 'CMakeCache.txt').write_text('MYSMB_ROM_PATH:FILEPATH=private-input.nes\n')
         (paths[name] / 'build.ninja').write_text('MYSMB_LOCAL_TITLE=1\n')
 
-    def invoke(expected, *, defaults=None, **replacements):
-        command = ['powershell.exe', '-NoProfile', '-ExecutionPolicy', 'Bypass',
-                   '-File', str(repository / 'tools/Package-MySMB.ps1')]
+    def invoke(expected, *, defaults=None, destination=products, **replacements):
+        command = ['cmake']
         arguments = dict(paths, **replacements) if defaults is None else dict(BuildRoot=defaults, **replacements)
         for name, value in arguments.items():
-            command.extend(['-' + name, str(value)])
-        command.extend(['-OutputDirectory', str(products)])
+            command.append(f'-D{name}={value}')
+        command.extend([f'-DOutputDirectory={destination}', '-P',
+                        str(repository / 'tools/Package-MySMB.cmake')])
         result = subprocess.run(command, capture_output=True, text=True, timeout=20)
         assert (result.returncode == 0) == expected, result.stdout + result.stderr
         return result
@@ -116,10 +116,14 @@ def main():
     assert handle not in (None, ctypes.c_void_p(-1).value)
     try:
         result = invoke(False)
-        assert 'Replace' in result.stderr, result.stdout + result.stderr
+        assert 'Replacement of mysmb86w.exe failed' in result.stderr, result.stdout + result.stderr
     finally:
         close_handle(handle)
     assert {p: p.read_bytes() for p in products.glob('mysmb*.exe')} == previous
+    invalid_output = output / 'output-is-a-file'
+    invalid_output.write_text('preserve me')
+    invoke(False, destination=invalid_output)
+    assert invalid_output.read_text() == 'preserve me'
     invoke(True)
     invoke(False, Dos86IsaReceipt=paths['Win86IsaReceipt'])
     invoke(False, Win86Executable=paths['Win32Executable'])
@@ -147,7 +151,7 @@ def main():
     (paths['Win32BuildDirectory'] / 'build.ninja').write_text('MYSMB_LOCAL_TITLE=1\n')
     (paths['Win32BuildDirectory'] / 'CMakeCache.txt').write_text('no resource binding\n')
     invoke(False)
-    print('Six-product packaging: four positive and fifteen negative joins passed')
+    print('Six-product packaging: positive, negative and rollback joins passed')
 
 
 if __name__ == '__main__':
