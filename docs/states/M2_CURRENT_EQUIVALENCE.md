@@ -48,7 +48,7 @@ by `BuildM2CurrentAuditRegistry.py` for the baseline and then updated only by
 cohort audit evidence. It contains no ROM bytes or source text: every node
 records its current C owner/counterpart and both evidence tracks, while every
 edge records its C integration counterpart and both evidence tracks.
-[`VerifyM2CurrentAuditRegistry.py`](../../tools/VerifyM2CurrentAuditRegistry.py)
+[`VerifyM2Audit.js registry`](../../tools/VerifyM2Audit.js)
 rejects an `exact` disposition lacking either track and rejects duplicate or
 incomplete node/control-edge identities.
 

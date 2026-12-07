@@ -1184,3 +1184,23 @@ guest timeout and a missing product. Three configured Win16 tests passed.
 No ready installed Win3.1 tree was configured locally, so this does not
 claim a new actual Win3.1 startup or Tab acceptance run. No game code or
 product changed. Remaining baseline: 25 Python scripts.
+
+## S51 admission
+
+Consolidate audit metadata validators with Node for maps, sets, hashes and
+large JSON. Preserve locked denominators and all exact, source, evidence,
+coverage, handoff and final-certification requirements. Zero ROM scope.
+
+### S51 P1 closure
+
+The audit ledger and registry now run through `node tools/VerifyM2Audit.js`
+with `ledger` or `registry`. The registry still invokes the fixed-universe
+validator when it carries a ledger link. Source hashes, scope identifiers,
+evidence fields, coverage and the certificate boundary remain assertions.
+
+The current tracked input is rejected by both old and new tools at the
+already-stale CMakeLists.txt fingerprint. In a build-local copy with
+matching source fingerprints, both full metadata reports agreed. A wrong
+schema, wrong denominator and unsupported complete claim were rejected.
+No tracked evidence fingerprint, disposition or ROM credit was refreshed.
+Remaining baseline: 23 Python scripts.

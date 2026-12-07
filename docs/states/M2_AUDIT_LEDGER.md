@@ -106,7 +106,7 @@ or reachable original logic may be excluded just to make closure pass.
 DOS graphical/hardware qualification remains M3/M4; the original DOS16
 compile/link and three-product requirement remain in force for code repairs.
 
-Run `python tools/VerifyM2AuditLedger.py` and the existing registry verifier.
+Run `node tools/VerifyM2Audit.js ledger` and the existing registry verifier.
 They reject missing/duplicate identities, universe drift, stale source
 bindings and unsupported closure. Passing these checks proves accounting
 consistency only, not semantic equivalence. Reports state local node/control
