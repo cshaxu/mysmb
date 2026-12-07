@@ -419,3 +419,26 @@ respectively, proven data spans and zero candidates in both.
 The migrated CTest passed on both x86 and x64. No binaries were
 refreshed and no ROM conformance credit was added. Remaining
 baseline: 120 scripts, 10 PowerShell and 110 Python.
+
+## S17 admission
+
+Migrate the standalone Sound Blaster audio-device probe to CMake.
+Reuse the CMake legacy compiler owner and share the bounded DOSBox
+LINK transport with the native VGA probe. Use only local installed
+tools and private synthetic probe output. The separate SDL input
+injection and snapshot scripts form a subsequent group. Zero ROM scope.
+
+### S17 P1 closure
+
+The standalone audio probe now builds and runs through
+`tools/Invoke-DosBoxAudioProbe.cmake` with the same Compiler,
+DosLinker, DosBoxDirectory, RuntimeDirectory and OutputDirectory inputs
+as CMake -D arguments. The private DOSBox link transport is shared with
+the native VGA probe. The audio run retains the installed SB16 settings.
+
+The original and migrated audio executables matched byte for byte.
+Both guest runs produced the BLASTER-DSP-DMA-IRQ receipt. The VGA
+executable also matched after the helper extraction and all three
+input/video compile/link paths passed. This qualifies the automated
+device submission observed in DOSBox. No product or ROM conformance
+change. Remaining baseline: 119 scripts, 9 PowerShell and 110 Python.

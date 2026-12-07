@@ -1,6 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 get_filename_component(repository "${CMAKE_CURRENT_LIST_DIR}/.." ABSOLUTE)
 include("${CMAKE_CURRENT_LIST_DIR}/Legacy16Build.cmake")
+include("${CMAKE_CURRENT_LIST_DIR}/DosBoxProbe.cmake")
 
 if(NOT Probe MATCHES "^(Input|Device|NativeVideo)$")
     message(FATAL_ERROR "Set -DProbe=Input, Device or NativeVideo")
@@ -14,25 +15,7 @@ endforeach()
 if(NOT OutputDirectory)
     message(FATAL_ERROR "Set -DOutputDirectory=<directory below build>")
 endif()
-file(TO_CMAKE_PATH "${OutputDirectory}" output)
-cmake_path(ABSOLUTE_PATH output NORMALIZE)
-set(build_root "${repository}/build")
-cmake_path(IS_PREFIX build_root "${output}" NORMALIZE below_build)
-if(NOT below_build OR output STREQUAL build_root)
-    message(FATAL_ERROR "Probe output must be below build")
-endif()
-if(EXISTS "${build_root}")
-    file(REAL_PATH "${build_root}" real_build)
-    set(ancestor "${output}")
-    while(NOT EXISTS "${ancestor}")
-        cmake_path(GET ancestor PARENT_PATH ancestor)
-    endwhile()
-    file(REAL_PATH "${ancestor}" real_ancestor)
-    cmake_path(IS_PREFIX real_build "${real_ancestor}" NORMALIZE ancestor_below_build)
-    if(NOT real_build STREQUAL build_root OR NOT ancestor_below_build)
-        message(FATAL_ERROR "Probe output must resolve below build")
-    endif()
-endif()
+legacy_probe_output("${OutputDirectory}")
 if(Probe STREQUAL "NativeVideo")
     if(NOT EXISTS "${DosBoxDirectory}/DOSBox.exe")
         message(FATAL_ERROR "Provide -DDosBoxDirectory containing DOSBox.exe")
@@ -108,44 +91,4 @@ if(NOT Probe STREQUAL "NativeVideo")
         WORKING_DIRECTORY "${output}" INPUT_FILE NUL COMMAND_ERROR_IS_FATAL ANY)
     return()
 endif()
-file(COPY_FILE "${Linker}" "${output}/LINK.EXE")
-file(REMOVE "${output}/LINK.DON" "${output}/native.exe")
-file(WRITE "${output}/LINK.BAT"
-    "@echo off\r\nLINK /NOE @NATIVE.RSP > LINK.LOG\r\n"
-    "if errorlevel 1 echo 1 > LINK.DON\r\n"
-    "if not errorlevel 1 echo 0 > LINK.DON\r\nexit\r\n")
-file(WRITE "${output}/LINK.CONF" "[sdl]
-fullscreen=false
-output=surface
-waitonerror=false
-mapperfile=mapper-native-link.map
-usescancodes=false
-[dosbox]
-machine=vgaonly
-captures=.
-memsize=16
-[cpu]
-core=auto
-cycles=auto
-[mixer]
-nosound=true
-[midi]
-mpu401=none
-mididevice=none
-[autoexec]
-mount c \"${output}\"
-c:
-LINK.BAT
-exit
-")
-execute_process(COMMAND "${CMAKE_COMMAND}" -E env SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy
-    "${dosbox}" -noconsole -conf LINK.CONF WORKING_DIRECTORY "${output}"
-    TIMEOUT 60 COMMAND_ERROR_IS_FATAL ANY)
-if(NOT EXISTS "${output}/LINK.DON" OR NOT EXISTS "${output}/native.exe")
-    message(FATAL_ERROR "Native video probe link did not produce its receipt and executable")
-endif()
-file(READ "${output}/LINK.DON" result)
-string(STRIP "${result}" result)
-if(NOT result STREQUAL "0")
-    message(FATAL_ERROR "Native video probe link failed")
-endif()
+dosbox_probe_link("${Linker}" NATIVE.RSP NATIVE.EXE)

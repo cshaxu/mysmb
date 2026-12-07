@@ -1,23 +1,23 @@
 # Project Status
 
-## M3 T48 S16 Packet
+## M3 T48 S17 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T48 S16, implementation closed. |
+| Identifier Mode | Continuation M3 T48 S17, implementation closed. |
 | Admission And Approval | Owner directly commissions repository-wide script cleanup and migration. |
-| Objective | Migrate the 8086 instruction auditor and its owner tests. |
+| Objective | Migrate DOSBox audio-device probe and share the existing DOSBox linker harness. |
 | Non-goals | Preserve live tests, manual operating tools and applicable ROM evidence. |
-| Reference Baseline | 2e5fcd73. |
-| Candidate Proposal | [S16 admission](../proposals/m3/script-toolchain-migration.md#s16-admission). |
-| Files And ABI Surface | DOS/Win16 ISA auditor, owned fixture test and both legacy product profile calls. |
+| Reference Baseline | e4d24178. |
+| Candidate Proposal | [S17 admission](../proposals/m3/script-toolchain-migration.md#s17-admission). |
+| Files And ABI Surface | Audio probe CMake entry and the shared DOSBox linker harness used by native VGA. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
-| Verification | Compare the old and new DOS and Win16 reports and run the migrated owner tests. |
+| Verification | Compare both audio artifacts and guest receipts and rerun native video linking. |
 | Expected Markers | Zero ROM scope and credit. Retained 1991/1992 nodes and 4260/4261 edges. |
-| Asset Needs | Synthetic fixtures and private already-built MZ/NE artifacts under build. |
+| Asset Needs | Existing private legacy compiler, DOSBox and project-owned synthetic probes. |
 | Reporting Requirements | State each removed script, evidence of retirement, and exact remaining count. |
 | Stop Conditions | A live consumer or unique reproducible contract lacks a successor. |
-| Exit Criteria | Preserve objdump ranges, proven table/data exclusions and the SHA-bound report format. |
+| Exit Criteria | Preserve Sound Blaster PCM submission, guest link/run budgets, and default host configuration. |
 | Original Owner Request | Audit every PowerShell and Python script. Delete obsolete scripts first. For retained scripts prefer CMD, then CMake, then JavaScript. |
 | Similar-Issue Sweep | All tracked PowerShell and Python, CMake commands, imports, and current documentation. |
 
