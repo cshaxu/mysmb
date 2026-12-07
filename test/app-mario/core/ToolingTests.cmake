@@ -15,6 +15,6 @@ add_test(NAME mysmb.static-analysis
 add_test(NAME mysmb.listing-layout
          COMMAND "${MYGAMES_NODE_EXECUTABLE}" --test "${CMAKE_SOURCE_DIR}/test/app-mario/core/test_smb_listing_layout.js")
 add_test(NAME mysmb.listing-reconcile
-         COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/test/app-mario/core/test_smb_listing_reconcile.py)
+         COMMAND "${MYGAMES_NODE_EXECUTABLE}" --test "${CMAKE_SOURCE_DIR}/test/app-mario/core/test_smb_listing_reconcile.js")
 add_test(NAME mysmb.complete-analysis
-         COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/test/app-mario/core/test_smb_complete_analysis.py)
+         COMMAND "${MYGAMES_NODE_EXECUTABLE}" --test "${CMAKE_SOURCE_DIR}/test/app-mario/core/test_smb_complete_analysis.js")

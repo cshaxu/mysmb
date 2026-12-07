@@ -993,3 +993,25 @@ synthetic test also confirms an invalid dispatch target remains a frontier
 rather than causing endless refinement. Six focused configured checks passed.
 No ROM conformance credit or product change. Remaining baseline: 54 Python
 scripts and three transitional Python modules.
+
+## S42 admission
+
+Migrate opcode signature reconciliation and the complete PRG ledger.
+Reuse the JavaScript listing layout and static analyzer. Validate report
+parity and remove the three transitional Python helpers. Zero ROM scope.
+
+### S42 P1 closure
+
+Use `node tools/smb_prg_reports.js reconcile` or `complete` with
+`--rom`, `--listing` and `--output` for the two former Python reports.
+The reports reuse the static and symbolic analyzers and keep signature
+uniqueness, revision span accounting and unresolved bytes visible.
+Both CTests now use Node. The transitional layout, static analyzer and
+NROM Python modules have no consumers and are removed.
+
+The synthetic input includes a unique displaced signature and three
+reconciled code additions. The old and new commands agreed on all
+9 reconciliation and 24 complete-ledger rows after line ending normalization.
+Six related configured tests passed. No original listing was available
+for this comparison. No game code, assets or ROM conformance credit changed.
+Remaining baseline and tracked Python scripts: 50.
