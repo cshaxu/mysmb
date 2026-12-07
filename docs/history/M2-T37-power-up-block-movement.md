@@ -1148,7 +1148,7 @@ score scratch, drawing, VRAM high-row and full-frame debts remain open.
 Reproduce with mysmb_horizontal_movement_smoke and
 mysmb_horizontal_snapshot_check. Record `--fixture=t37-horizontal=N` (0-95)
 with `--horizontal-snapshot=...`; collect `--pc-coverage=...` separately.
-Run `python test/verify_horizontal_snapshots.py <ignored-directory> <owner-rom>`.
+Run `node test/app-mario/core/world/verify_world_snapshots.js horizontal <ignored-directory> <owner-rom>`.
 Raw evidence stays under ignored build/m2-t37-s7, below four MB. The three
 owner-authorized local test artifacts below are not redistribution or full
 M2 completion evidence.
@@ -1281,7 +1281,7 @@ transferred unfinished. Gravity interiors remain outside this credit.
 
 The preceding checkpoint records the original routes, child boundaries and
 operational results. Reproduce the evidence review with
-`python -X utf8 -B test/verify_vertical_snapshots.py build/m2-t37-s8 <owner-rom>`.
+`node test/app-mario/core/world/verify_world_snapshots.js vertical build/m2-t37-s8 <owner-rom>`.
 The verifier checks all fourteen labels, actual original branch and call
 operands, all four player gate combinations, exact child cardinality, both
 outcomes of conditional branches, the two constant branches, and identical
@@ -1439,7 +1439,7 @@ execution credit. T37 still requires its final cross-chain closure review.
 
 The preceding checkpoints contain source mapping, independent native checks,
 read-only recording proof and the exact similar-issue sweep. Reproduce the
-final review with `python -X utf8 -B test/verify_gravity_snapshots.py
+final review with `node test/app-mario/core/world/verify_world_snapshots.js gravity
 build/m2-t37-s9 build/m2-t37-s8 <owner-rom> <admitted-listing>`.
 The verifier checks original prefix/table binding, all twelve named nodes,
 all six gravity branches in both directions, no observed residual entry,

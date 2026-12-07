@@ -54,7 +54,7 @@ function checkScope(directory, names) {
 function nativeCheck(exe, args, accepted) {
     const result = spawnSync(exe, args, { encoding: 'utf8', timeout: 10000, windowsHide: true });
     if (result.error) throw result.error;
-    check(accepted.includes(result.status), path.basename(exe) + ' exited with ' + result.status + ': ' + result.stderr);
+    check(result.status !== null && (!accepted || accepted.includes(result.status)), path.basename(exe) + ' exited with ' + result.status + ': ' + result.stderr);
     return { exit: result.status, differences: result.stdout.replace(/\r\n?/g, '\n') };
 }
 

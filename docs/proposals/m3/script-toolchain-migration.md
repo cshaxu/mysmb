@@ -1124,3 +1124,23 @@ The physics and friction fixtures exercised the one-way branch predicates,
 and climbing exercised all four side indices. Historical game traces
 were unavailable. No executable or ROM credit changed. Remaining
 baseline: 30 Python scripts.
+
+## S48 admission
+
+Migrate horizontal, vertical and gravity record checks. Retain return-A,
+gate and child witnesses, original control-transfer proofs, residual
+entry exclusions, and all actual failures in the reports. Zero ROM scope.
+
+### S48 P1 closure
+
+Use `node test/app-mario/core/world/verify_world_snapshots.js` with
+`horizontal`, `vertical` or `gravity`, followed by the former arguments.
+The three verifiers still prove signed return A and jumpspring gates,
+resolve encoded vertical transitions, preserve actual failures, and
+distinguish natural gravity execution from the static residual proof.
+
+Both versions agreed across 192 synthetic input snapshots, including
+the prior vertical cohort used by gravity. All three rejected a shortened
+record and the vertical report retained nonzero diagnostics. The supplied
+listing for this test was synthetic. No configured test, product or ROM
+credit changed. Remaining baseline: 27 Python scripts.
