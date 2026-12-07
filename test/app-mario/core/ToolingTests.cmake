@@ -2,7 +2,7 @@ add_test(NAME mysmb.rom-codegen
          COMMAND "${CMAKE_COMMAND}" -DResource=Rom
                  -P "${CMAKE_SOURCE_DIR}/test/app-mario/core/test_mario_resource_codegen.cmake")
 add_test(NAME mysmb.asm-index
-         COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/test/app-mario/core/test_smb_asm_index.py)
+         COMMAND "${MYGAMES_NODE_EXECUTABLE}" --test "${CMAKE_SOURCE_DIR}/test/app-mario/core/test_smb_asm_index.js")
 add_test(NAME mysmb.enemy-data-bindings-synthetic
          COMMAND ${Python3_EXECUTABLE} -B ${CMAKE_SOURCE_DIR}/test/app-mario/core/test_smb_enemy_data_audit.py)
 add_test(NAME mysmb.title-codegen

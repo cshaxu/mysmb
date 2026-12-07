@@ -767,3 +767,23 @@ owner-ROM PRG addresses matched. The historical assembly listing was
 unavailable, so a three-way comparison using that listing was not
 rerun. No product change or conformance promotion. Remaining original
 baseline: 87 Python scripts plus one transitional reader.
+
+## S32 admission
+
+Migrate the local listing indexer and its synthetic test to JavaScript.
+Preserve the symbol report and its partial diagnostic outputs. Keep a
+small bridge for the two Python callers until their tools are migrated.
+Use neutral fixtures since the historical reviewed listing is absent. Zero ROM scope.
+
+### S32 P1 closure
+
+The local assembly symbol generator, CMake target and synthetic
+tests now use JavaScript. The two remaining Python consumers use a
+short JSON bridge, with the index rules owned solely by the new tool.
+
+Both complete and partial diagnostic symbol files matched the old
+generator byte for byte on synthetic ROM/listing inputs. Both host
+widths ran the actual Ninja symbol target and passed index and enemy
+binding unit tests. The historical reviewed listing remains unavailable.
+No product change or ROM credit. Remaining original baseline: 85
+Python scripts, plus the transitional NROM reader and index bridge.

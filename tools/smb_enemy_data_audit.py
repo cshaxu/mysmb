@@ -4,7 +4,7 @@ import json
 import re
 from pathlib import Path
 
-from smb_asm_index import index_listing
+from smb_asm_index_bridge import index_listing
 from smb_nrom import read_nrom
 
 

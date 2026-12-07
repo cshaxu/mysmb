@@ -1657,12 +1657,11 @@ if(MYSMB_ROM_PATH)
     if(MYSMB_ASM_PATH)
         add_custom_command(
             OUTPUT "${MYSMB_LOCAL_ROM_DIR}/smb1_symbols.txt"
-            COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tools/smb_asm_index.py
+            COMMAND "${MYGAMES_NODE_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tools/smb_asm_index.js"
                 --rom "${MYSMB_ROM_PATH}" --asm "${MYSMB_ASM_PATH}"
                 --output "${MYSMB_LOCAL_ROM_DIR}/smb1_symbols.txt"
             DEPENDS
-                ${CMAKE_SOURCE_DIR}/tools/smb_asm_index.py
-                ${CMAKE_SOURCE_DIR}/tools/smb_nrom.py
+                ${CMAKE_SOURCE_DIR}/tools/smb_asm_index.js
                 "${MYSMB_ROM_PATH}" "${MYSMB_ASM_PATH}"
             VERBATIM
         )
