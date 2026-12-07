@@ -1,23 +1,23 @@
 # Project Status
 
-## M3 T48 S28 Packet
+## M3 T48 S29 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T48 S28, implementation closed. |
+| Identifier Mode | Continuation M3 T48 S29, implementation closed. |
 | Admission And Approval | Owner directly commissions repository-wide script cleanup and migration. |
-| Objective | Migrate the DOS cache matrix timing and its statistical fixtures. |
+| Objective | Migrate the LINK 3.65 OMF stage to JavaScript. |
 | Non-goals | Preserve live tests, manual operating tools and applicable ROM evidence. |
-| Reference Baseline | b359a160. |
-| Candidate Proposal | [S28 admission](../proposals/m3/script-toolchain-migration.md#s28-admission). |
-| Files And ABI Surface | Cache matrix runner, paired summaries, report and owning CTest. |
+| Reference Baseline | 7f9abcc3. |
+| Candidate Proposal | [S29 admission](../proposals/m3/script-toolchain-migration.md#s29-admission). |
+| Files And ABI Surface | OMF stage and its CMake caller, preserving record validation and group order. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
-| Verification | Compare captured timing and synthetic matrix summaries, then execute a bounded matched DOSBox pair. |
+| Verification | Compare all staged bytes for an existing local OpenNT build and relink through DOSBox. |
 | Expected Markers | Zero ROM scope and credit. Retained 1991/1992 nodes and 4260/4261 edges. |
-| Asset Needs | Existing private probe, installed DOSBox and bounded diagnostics below build. |
+| Asset Needs | Private existing local OpenNT objects, installed linker and DOSBox. |
 | Reporting Requirements | State each removed script, evidence of retirement, and exact remaining count. |
 | Stop Conditions | A live consumer or unique reproducible contract lacks a successor. |
-| Exit Criteria | Preserve phase parsing, signed paired margins, exact output and configuration bounds. |
+| Exit Criteria | Preserve OMF records, code segment renaming, checksums and manifest contract. |
 | Original Owner Request | Audit every PowerShell and Python script. Delete obsolete scripts first. For retained scripts prefer CMD, then CMake, then JavaScript. |
 | Similar-Issue Sweep | All tracked PowerShell and Python, CMake commands, imports, and current documentation. |
 

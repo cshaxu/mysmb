@@ -19,16 +19,14 @@ set(stack "${RuntimeDirectory}/LVARSTCK.OBJ")
 if(NOT EXISTS "${runtime}" OR NOT EXISTS "${stack}" OR NOT EXISTS "${dosbox}")
     message(FATAL_ERROR "The DOS runtime or DOSBox installation is incomplete")
 endif()
-if(NOT Python)
-    find_program(Python NAMES python REQUIRED)
-endif()
+find_program(node NAMES node REQUIRED)
 get_filename_component(toolchain "${Compiler}" DIRECTORY)
 execute_process(COMMAND "${CMAKE_COMMAND}" "-DCompiler=${Compiler}"
     "-DLinker=${toolchain}/link16.exe" "-DIncludeDirectory=${IncludeDirectory}"
     "-DSourceRoot=${SourceRoot}" "-DOutputDirectory=${product}"
     "-DRuntimeDirectory=${RuntimeDirectory}" "-DRomPath=${RomPath}" -DCompileOnly=ON
     -P "${CMAKE_CURRENT_LIST_DIR}/Build-OpenNt16Dos.cmake" COMMAND_ERROR_IS_FATAL ANY)
-execute_process(COMMAND "${Python}" -B "${CMAKE_CURRENT_LIST_DIR}/PrepareDosLink365Omf.py"
+execute_process(COMMAND "${node}" "${CMAKE_CURRENT_LIST_DIR}/PrepareDosLink365Omf.js"
     --input "${product}" --output "${output}" --stack mysmb-stack.obj
     --direct mysmb-startup.obj --direct kvm_platform_dos16_main_dos16.c COMMAND_ERROR_IS_FATAL ANY)
 file(READ "${output}/manifest.json" manifest)

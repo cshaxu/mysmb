@@ -700,3 +700,23 @@ AB/ABC DOSBox pair produced 32 byte-identical output records. The
 fixture, and the CTest passed on x86 and x64. No full 18-run performance
 claim, product change or ROM credit. Remaining original baseline:
 92 Python scripts plus one transitional reader.
+
+## S29 admission
+
+Migrate the OMF stage used by DOS LINK 3.65 to JavaScript buffers.
+Compare manifest, group ordering, all patched objects and the resulting
+linked executable with the prior stage on private inputs. Test malformed
+records and invalid workspace paths before any stage replacement. Zero ROM scope.
+
+### S29 P1 closure
+
+The alternate LINK CMake driver now calls the JavaScript OMF
+stage. It retains librarian member order, original CODE coalescing,
+checksums and manifest fields. Input and record validation complete
+before the private staging directory is replaced.
+
+The old and new stages produced identical content for 190 binary files
+and the same manifest. Five invalid input/workspace controls were
+rejected with the old stage preserved. The actual DOSBox LINK 3.65
+path produced the same MZ as S20. No release or ROM credit. Remaining
+original baseline: 91 Python scripts plus one transitional reader.
