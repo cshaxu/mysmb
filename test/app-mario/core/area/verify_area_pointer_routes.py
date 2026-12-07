@@ -7,7 +7,7 @@ import csv
 import json
 import struct
 from pathlib import Path
-from verify_castle_column_routes import RECORD_SIZE, read_frames
+from legacy_route_frames import RECORD_SIZE, read_frames
 
 
 def main():

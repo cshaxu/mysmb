@@ -808,3 +808,30 @@ cases are retained. Both host widths passed the registered test.
 No original listing route was replayed, no product changes or ROM
 credit. Remaining original baseline: 83 Python scripts plus two
 temporary helpers.
+
+## S34 admission
+
+Migrate five area route comparators as one JavaScript command with
+common trace, RAM and recorder counter handling. Remove the Python
+listing bridge after its last consumer moves. Keep the old frame-reader
+service for out-of-scope block and area callers through a minimal
+helper. Validate invented traces and malformed controls; original
+scene listing and trace packages are unavailable. Zero ROM scope.
+
+### S34 P1 closure
+
+One JavaScript entry now verifies the castle column, staircase,
+pipe, parser boundary and scene routes. Use
+`node test/app-mario/core/area/verify_area_routes.js <mode> <build-directory>`
+with modes castle-column, stairs, pipe, boundary and scene. Scene
+also takes --rom, --asm and optional --family. The listing bridge
+was removed. The remaining Python consumers use the small shared
+two-frame reader until their respective migrations.
+
+All five structured reports matched the old tools on generated
+packages. Both implementations rejected a shortened frame in each
+mode. All eight remaining frame-reader callers passed an import
+and --help check, including four previously outside the area path.
+Original recorder packages were unavailable. No product change or
+ROM credit. Remaining original baseline: 78 Python scripts plus
+two temporary helpers.

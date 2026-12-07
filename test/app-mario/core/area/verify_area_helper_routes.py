@@ -6,7 +6,7 @@ import argparse
 import csv
 import json
 from pathlib import Path
-from verify_castle_column_routes import read_frames
+from legacy_route_frames import read_frames
 
 
 def main():
