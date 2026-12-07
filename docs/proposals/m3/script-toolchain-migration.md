@@ -720,3 +720,25 @@ and the same manifest. Five invalid input/workspace controls were
 rejected with the old stage preserved. The actual DOSBox LINK 3.65
 path produced the same MZ as S20. No release or ROM credit. Remaining
 original baseline: 91 Python scripts plus one transitional reader.
+
+## S30 admission
+
+Migrate the executable footprint inspection and snapshot continuation
+comparison tools to JavaScript buffers. Preserve current local receipts,
+PE loader comparison and bounded numeric audio differences. Verify
+existing private data and controlled invalid inputs. Zero ROM scope.
+
+### S30 P1 closure
+
+Executable footprint and snapshot continuation diagnostics now
+use JavaScript buffers. The footprint receipt retains the PE loader
+sections and DOS MZ/map accounting. The continuation comparator
+retains exact stream bytes, exact integer audio and the previous
+numeric tolerance for host floating states.
+
+Six PE/MZ cases matched the prior receipts, including a PE overlay
+and a DOS map. A PE entry address change was rejected. The 240-frame
+cross-width continuation and six numeric metrics matched exactly.
+Separate PCM, integer-state and numeric-field corruptions were
+rejected by both tools. No product change or ROM credit. Remaining
+original baseline: 89 Python scripts plus one transitional reader.

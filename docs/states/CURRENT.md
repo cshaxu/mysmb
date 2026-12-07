@@ -1,23 +1,23 @@
 # Project Status
 
-## M3 T48 S29 Packet
+## M3 T48 S30 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T48 S29, implementation closed. |
+| Identifier Mode | Continuation M3 T48 S30, implementation closed. |
 | Admission And Approval | Owner directly commissions repository-wide script cleanup and migration. |
-| Objective | Migrate the LINK 3.65 OMF stage to JavaScript. |
+| Objective | Migrate executable footprint and snapshot continuation comparators to JavaScript. |
 | Non-goals | Preserve live tests, manual operating tools and applicable ROM evidence. |
-| Reference Baseline | 7f9abcc3. |
-| Candidate Proposal | [S29 admission](../proposals/m3/script-toolchain-migration.md#s29-admission). |
-| Files And ABI Surface | OMF stage and its CMake caller, preserving record validation and group order. |
+| Reference Baseline | 8a18e6da. |
+| Candidate Proposal | [S30 admission](../proposals/m3/script-toolchain-migration.md#s30-admission). |
+| Files And ABI Surface | Independent diagnostic comparators for PE/MZ receipts and cross-width continuation output. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
-| Verification | Compare all staged bytes for an existing local OpenNT build and relink through DOSBox. |
+| Verification | Compare private existing product and continuation receipts, then reject damaged synthetic inputs. |
 | Expected Markers | Zero ROM scope and credit. Retained 1991/1992 nodes and 4260/4261 edges. |
-| Asset Needs | Private existing local OpenNT objects, installed linker and DOSBox. |
+| Asset Needs | Existing local executables and ignored continuation streams; no resource publication. |
 | Reporting Requirements | State each removed script, evidence of retirement, and exact remaining count. |
 | Stop Conditions | A live consumer or unique reproducible contract lacks a successor. |
-| Exit Criteria | Preserve OMF records, code segment renaming, checksums and manifest contract. |
+| Exit Criteria | Preserve loader-visible field checks and both byte and numeric continuation contracts. |
 | Original Owner Request | Audit every PowerShell and Python script. Delete obsolete scripts first. For retained scripts prefer CMD, then CMake, then JavaScript. |
 | Similar-Issue Sweep | All tracked PowerShell and Python, CMake commands, imports, and current documentation. |
 
