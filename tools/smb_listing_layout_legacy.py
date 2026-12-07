@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Construct a local address layout from a local 6502 source listing.
+"""Transitional Python layout for the two reports awaiting migration.
 
 This utility does not emit source text or ROM bytes.  It supplies local
 address claims that must be reconciled by smb_static_analysis.py before they

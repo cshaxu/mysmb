@@ -13,7 +13,7 @@ add_test(NAME mysmb.platform-purity
 add_test(NAME mysmb.static-analysis
          COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/test/app-mario/core/test_smb_static_analysis.py)
 add_test(NAME mysmb.listing-layout
-         COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/test/app-mario/core/test_smb_listing_layout.py)
+         COMMAND "${MYGAMES_NODE_EXECUTABLE}" --test "${CMAKE_SOURCE_DIR}/test/app-mario/core/test_smb_listing_layout.js")
 add_test(NAME mysmb.listing-reconcile
          COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/test/app-mario/core/test_smb_listing_reconcile.py)
 add_test(NAME mysmb.complete-analysis

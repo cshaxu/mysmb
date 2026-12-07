@@ -949,3 +949,25 @@ Old and new reports matched across 64 synthetic cases. Both tools rejected
 PC hits, incomplete branch outcomes and synthetic ROM bytes. Historical
 replay packages were unavailable. No product or configured test command
 changed. Remaining baseline: 59 Python scripts.
+
+## S40 admission
+
+Migrate the symbolic listing layout and its configured test. Reuse one
+6502 mnemonic and mode table across JavaScript tools. Retain a transitional
+Python layout only while the two downstream reports still use it. Zero ROM scope.
+
+### S40 P1 closure
+
+The symbolic listing layout and its CTest now use JavaScript and
+share the 6502 opcode metadata with the prior ROM-backed index. The
+strict index still reads instruction lengths from the ROM. The symbolic
+layout resolves labels, constants and operands without using the ROM.
+The original Python layout remains under a transitional name for its
+two still-live report callers and will be removed with those ports.
+
+The layout's complete structured output agreed for 153 synthetic
+instruction entries plus constants, labels, data spans and unknown
+directives. Six focused configured tests passed after reconfiguration.
+No original listing was needed for these neutral fixtures. No product
+code or ROM conformance credit changed. Remaining baseline: 57 Python
+scripts plus two transitional Python helpers.

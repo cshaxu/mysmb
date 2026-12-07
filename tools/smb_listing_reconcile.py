@@ -6,7 +6,7 @@ import hashlib
 from collections import Counter
 from pathlib import Path
 
-from smb_listing_layout import layout
+from smb_listing_layout_legacy import layout
 from smb_nrom import read_nrom
 from smb_static_analysis import analyze
 
