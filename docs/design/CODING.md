@@ -57,12 +57,16 @@ Apps own every keyboard/mouse meaning and every refresh/dirty/deadline policy.
 
 ## Additional8086 products
 
-`tools/Build-MarioProducts.ps1` builds/tests both configured Ninja widths,
+`tools/Build-MarioProducts.cmake` builds/tests both configured Ninja widths,
 builds both DOS/Win16 ISA pairs and publishes all six products together. It
 accepts the same SDK/runtime/ROM inputs as the8086-only builder below.
 
-`tools/Build-Mario8086.ps1` accepts `SdkIncludeDirectory`, `WindowsLibrary`,
+`tools/Build-Mario8086.cmake` accepts `SdkIncludeDirectory`, `WindowsLibrary`,
 `RuntimeLibrary` (large-model Windows EXE CRT) and owner-local `RomPath`.
+Pass these as `-DName=value` arguments before `-P tools/Build-Mario8086.cmake`
+or `-P tools/Build-MarioProducts.cmake`. The optional `ToolchainDirectory`
+selects an installed legacy compiler and its sibling linker and runtime;
+the default is `tools/dos16`.
 It builds `build/86c/mysmb-dos16.exe` and `build/86w/mysmb16.exe` with
 `InstructionSet 8086`, then creates code/CRT ISA receipts beside them. The
 ordinary builders retain `Accelerated` DOS and `286` Win16 defaults. All

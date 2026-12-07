@@ -101,3 +101,30 @@ invoked DOS memory fixture also passed its 17 cases and idempotence check,
 supporting retention of that manual fixture. Inventory remaining: 145
 PowerShell/Python scripts (27 PowerShell and 118 Python). No native
 product or ROM conformance change.
+
+## S3 admission
+
+Migrate the two retained Mario product/profile driver scripts to CMake
+script mode. CMD cannot preserve structured ISA receipt validation and
+the shared conditional build steps as directly. Direct legacy compiler,
+binary validators and publication remain explicit downstream owners in
+this increment. Verify argument handling and failure propagation before
+an end-to-end product run. No ROM equivalence scope.
+
+### S3 P1 closure
+
+The two top-level Mario entry points now use CMake, with one legacy profile
+invocation owner. The full build still configures, builds and tests both
+native widths before constructing accelerated and 8086 legacy profiles
+and publishing the complete set. The 8086-only entry shares the same ISA
+scan and zero-candidate receipt checks. The optional ToolchainDirectory
+supports the owner-local installed compiler while defaulting to tools/dos16.
+The lower-level compiler, audit and publishing scripts retain their own
+migration owners.
+
+A local synthetic fixture exercised paths containing spaces, profile
+sequence, child failure, and rejection of a nonzero ISA receipt. The actual
+CMake top-level entry passed both 321-test suites, built all four legacy
+profiles, and published six products. Both 8086 receipts reported zero
+candidates. No game source or ROM conformance changed. Remaining baseline:
+143 PowerShell/Python scripts.

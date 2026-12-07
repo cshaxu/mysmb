@@ -1,0 +1,16 @@
+cmake_minimum_required(VERSION 3.20)
+include("${CMAKE_CURRENT_LIST_DIR}/MarioLegacyProfiles.cmake")
+foreach(width x64 x86)
+    set(tree "${repository}/build/ninja-ccache-${width}-release")
+    if(NOT EXISTS "${tree}/CMakeCache.txt")
+        message(FATAL_ERROR "Configure the ${width} Ninja/ccache preset before publication")
+    endif()
+    run_mario_step("${width} resource configuration"
+        "${CMAKE_COMMAND}" -S "${repository}" -B "${tree}" "-DMYSMB_ROM_PATH:FILEPATH=${RomPath}")
+    run_mario_step("${width} build" "${CMAKE_COMMAND}" --build --preset "build-${width}")
+    run_mario_step("${width} tests" "${CMAKE_CTEST_COMMAND}" --preset "test-${width}")
+endforeach()
+build_mario_legacy(16 Accelerated 286)
+build_mario_legacy(86 8086 8086)
+run_mario_step("Six-product publication" "${powershell}" -NoProfile -ExecutionPolicy Bypass -File
+    "${CMAKE_CURRENT_LIST_DIR}/Package-MySMB.ps1")

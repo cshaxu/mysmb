@@ -52,6 +52,6 @@ ROM path. `ccache -s` reports local compiler-cache reuse.
 
 The additional8086 targets are `mysmb86c.exe` (pure DOS) and `mysmb86w.exe`
 (DOS/Win16 hybrid). Existing accelerated16c/16w and32/64 products remain.
-Use `tools/Build-Mario8086.ps1` with a complete owner-local Win16 SDK and
+Use `tools/Build-Mario8086.cmake` with a complete owner-local Win16 SDK and
 large-model EXE runtime; see [build and publication](docs/design/CODING.md#additional8086-products).
 The application ISA is8086; Windows and VGA/peripheral requirements remain.
