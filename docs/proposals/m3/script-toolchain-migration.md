@@ -903,3 +903,26 @@ failures and the player matrix rejected missing join coverage. This
 checks the shell integration and reports without claiming the original
 game ran. No configured test command or product changed. Remaining
 baseline: 67 Python scripts.
+
+## S38 admission
+
+Consolidate the name-table initialization, joypad and VRAM packet comparers.
+Reuse the versioned frame reader. Preserve each scenario-specific byte scope,
+required ROM hit list, debounce branch coverage and native-width equality. Zero ROM scope.
+
+### S38 P1 closure
+
+The three bounded NMI comparisons now use
+`node test/app-mario/core/verify_nmi_frame_routes.js` with `init-tables`,
+`joypad` or `vram`, followed by the former positional trace and PC inputs.
+The shared versioned reader verifies length and record type. The three
+scoped checks retain the table/attribute and Buffer1 reset checks,
+joypad and PPU scalars with both debounce outcomes, and the original packet
+bytes plus native CIRAM witnesses and full native-width equality.
+
+The three synthetic invocations produced the same success reports as
+Python. Both tools rejected 17 mutations of trace lengths, comparison
+fields, PC coverage and branch outcomes and returned 64 for invalid
+argument counts. No active caller referenced these scripts by path.
+No product, configured test or ROM credit changed. Remaining baseline:
+64 Python scripts.

@@ -1,16 +1,16 @@
 # Project Status
 
-## M3 T48 S37 Packet
+## M3 T48 S38 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T48 S37, implementation closed. |
+| Identifier Mode | Continuation M3 T48 S38, implementation closed. |
 | Admission And Approval | Owner directly commissions repository-wide script cleanup and migration. |
-| Objective | Restore the three documented cross-chain replay entry points and consolidate their runner. |
+| Objective | Consolidate the bounded NMI frame comparison tools. |
 | Non-goals | Preserve live tests, manual operating tools and applicable ROM evidence. |
-| Reference Baseline | d822b022. |
-| Candidate Proposal | [S37 admission](../proposals/m3/script-toolchain-migration.md#s37-admission). |
-| Files And ABI Surface | Standalone area, dispatch and player replay tools and their history links. |
+| Reference Baseline | 30ec1608. |
+| Candidate Proposal | [S38 admission](../proposals/m3/script-toolchain-migration.md#s38-admission). |
+| Files And ABI Surface | Name-table initialization, joypad and VRAM packet verification. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
 | Verification | Verify generated fixtures against the old tools and validate required recorder predicates. |
 | Expected Markers | Zero ROM scope and credit. Retained 1991/1992 nodes and 4260/4261 edges. |
