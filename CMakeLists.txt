@@ -5,8 +5,8 @@ project(mygames LANGUAGES C)
 # Applications own policy and products; libraries build without app resources.
 enable_testing()
 find_package(Python3 COMPONENTS Interpreter REQUIRED)
-add_test(NAME mygames.library-purity COMMAND ${Python3_EXECUTABLE}
-    ${CMAKE_SOURCE_DIR}/test/lib/test_dependency_purity.py)
+add_test(NAME mygames.library-purity COMMAND "${CMAKE_COMMAND}"
+    -P "${CMAKE_SOURCE_DIR}/test/lib/test_dependency_purity.cmake")
 add_subdirectory(src/lib/kvm)
 add_subdirectory(src/lib/dos16)
 add_subdirectory(src/lib/win32)

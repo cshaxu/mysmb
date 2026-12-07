@@ -25,9 +25,9 @@ if(WIN32)
         mygames_win32 mysmb_app_input_mapping mysmb_game_snapshot mysmb_game_io mysmb_text_elements mysmb_io_snapshot user32 gdi32 winmm)
     target_link_libraries(mysmb_win32_snapshot_binding_smoke PRIVATE
         mygames_win32 mysmb_app_input_mapping mysmb_game_snapshot mysmb_game_io mysmb_io_support mysmb_text_elements user32 gdi32 winmm)
-    add_test(NAME mysmb.win32-audio-exit COMMAND ${Python3_EXECUTABLE}
-        ${CMAKE_SOURCE_DIR}/test/app-mario/kvm/platform/win32/test_audio_exit.py
-        $<TARGET_FILE:mysmb_win32_snapshot_binding_smoke>)
+    add_test(NAME mysmb.win32-audio-exit COMMAND "${CMAKE_COMMAND}"
+        "-DPROGRAM=$<TARGET_FILE:mysmb_win32_snapshot_binding_smoke>"
+        -P "${CMAKE_CURRENT_LIST_DIR}/test_audio_exit.cmake")
     add_executable(mysmb_win32_focus_pause_smoke
         ${CMAKE_SOURCE_DIR}/test/app-mario/kvm/platform/win32/win32_focus_pause_smoke.c
         kvm/platform/win32/focus_pause.c)

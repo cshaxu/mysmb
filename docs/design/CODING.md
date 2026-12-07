@@ -39,7 +39,7 @@ bindings, Tab, snapshots and borrowed/owned session lifecycles.
 
 Shared fixtures are built by their library CMake owner and live in matching
 `test/lib` directories. The cross-library dependency gate is
-`test/lib/test_dependency_purity.py`; Mario's separate gate covers app/core/PPU
+`test/lib/test_dependency_purity.cmake`; Mario's separate gate covers app/core/PPU
 boundaries without duplicating library assertions. Physical-host joins are
 named integration targets, not silently skipped unit tests.
 

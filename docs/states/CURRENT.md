@@ -1,6 +1,25 @@
 # Project Status
 
-**Idle.**
+## M3 T48 S1 Packet
+
+| Field | Required record |
+| --- | --- |
+| Identifier Mode | New M3 T48 S1, implementation closed. |
+| Admission And Approval | Owner directly commissions repository-wide script cleanup and migration. |
+| Objective | Inventory 150 scripts and migrate the direct legacy compilation and first CTest gates. |
+| Non-goals | Preserve product source, existing assertions and optional research boundaries. |
+| Reference Baseline | 5fc943cf. |
+| Candidate Proposal | [T48 script toolchain migration](../proposals/m3/script-toolchain-migration.md#s1-admission). |
+| Files And ABI Surface | Legacy compile wrapper, Win32 audio exit and shared dependency purity gates and their callers. |
+| Applicable Rules | Execution, architecture, coding and documentation rules. |
+| Verification | Legacy wrapper success and failure, owner-local CTest and negative gate checks. |
+| Expected Markers | Zero ROM scope and credit. Retained 1991/1992 nodes and 4260/4261 edges. |
+| Asset Needs | Existing local compiler and synthetic inputs only. |
+| Reporting Requirements | Report exact migrated paths, remaining count and validation. |
+| Stop Conditions | Changed production behavior or weakened gates. |
+| Exit Criteria | The three scoped scripts have audited replacements and active callers use them. |
+| Original Owner Request | Audit every PowerShell and Python script. Delete obsolete scripts first. For retained scripts prefer CMD, then CMake, then JavaScript. |
+| Similar-Issue Sweep | Tracked script paths and scoped CMake, build and documentation references. |
 
 ## Current Technical Baseline
 

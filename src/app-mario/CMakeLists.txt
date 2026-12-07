@@ -852,315 +852,69 @@ if(MYSMB_OPENNT_CL16)
     # width-specific Ninja directory so modern long build paths do not make
     # the historical compiler fail before issuing a diagnostic.
     set(MYSMB_OPENNT_OUTPUT_DIR "${CMAKE_BINARY_DIR}/dos16-opennt")
-    add_custom_target(mysmb_opennt16_core
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/boot.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/frame_root.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/title_modes.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/terminal_modes.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/game.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/audio.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/audio/music.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/audio/registers.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/area.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/area/object_dispatch.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/area/output.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/enemy/stream.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/enemy/init.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-                        -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/enemy/core.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/enemy/movement.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/enemy/normal.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/enemy/background.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/enemy/side_collision.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/enemy/frenzy.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/player.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/scroll.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/entry.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/player_control.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/player_transition.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/player_modes.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/player_end_level.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/player_movement.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/objects.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/bridge.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/oam/bullet_bill_gfx.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/oam/hammer_gfx.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/oam/firebar_gfx.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/oam/vine_gfx.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/enemy_bounds.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/oam/power_up_gfx.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/oam/object_position.c core/oam/block_gfx.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/oam/goomba_gfx.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/fireball/bubble.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/oam/piranha_gfx.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/oam/cheep_gfx.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/oam/bloober_gfx.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/oam/podoboo_gfx.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-            COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-                "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-                -Compiler "${MYSMB_OPENNT_CL16}"
-                -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-                -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/oam/normal_enemy_gfx.c"
-                -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/oam/spiny_gfx.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/oam/hammer_bro_gfx.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/oam/bowser_gfx.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/endgame_objects.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/core/oam/small_platform_gfx.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/kvm/io/planar_frame.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_SOURCE_DIR}/test/app-mario/kvm/ppu/validate/text_frame.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.ps1"
-            -Compiler "${MYSMB_OPENNT_CL16}"
-            -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-            -Source "${CMAKE_CURRENT_SOURCE_DIR}/kvm/platform/dos16/dos16_root.c"
-            -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}"
-        VERBATIM
+    set(opennt_core_sources
+        core/boot.c
+        core/frame_root.c
+        core/title_modes.c
+        core/terminal_modes.c
+        core/game.c
+        core/audio.c
+        core/audio/music.c
+        core/audio/registers.c
+        core/area.c
+        core/area/object_dispatch.c
+        core/area/output.c
+        core/enemy/stream.c
+        core/enemy/init.c
+        core/enemy/core.c
+        core/enemy/movement.c
+        core/enemy/normal.c
+        core/enemy/background.c
+        core/enemy/side_collision.c
+        core/enemy/frenzy.c
+        core/player.c
+        core/scroll.c
+        core/entry.c
+        core/player_control.c
+        core/player_transition.c
+        core/player_modes.c
+        core/player_end_level.c
+        core/player_movement.c
+        core/objects.c
+        core/bridge.c
+        core/oam/bullet_bill_gfx.c
+        core/oam/hammer_gfx.c
+        core/oam/firebar_gfx.c
+        core/oam/vine_gfx.c
+        core/enemy_bounds.c
+        core/oam/power_up_gfx.c
+        core/oam/object_position.c core/oam/block_gfx.c
+        core/oam/goomba_gfx.c
+        core/fireball/bubble.c
+        core/oam/piranha_gfx.c
+        core/oam/cheep_gfx.c
+        core/oam/bloober_gfx.c
+        core/oam/podoboo_gfx.c
+        core/oam/normal_enemy_gfx.c
+        core/oam/spiny_gfx.c
+        core/oam/hammer_bro_gfx.c
+        core/oam/bowser_gfx.c
+        core/endgame_objects.c
+        core/oam/small_platform_gfx.c
+        kvm/io/planar_frame.c
+        "${CMAKE_SOURCE_DIR}/test/app-mario/kvm/ppu/validate/text_frame.c"
+        kvm/platform/dos16/dos16_root.c
     )
+    file(TO_NATIVE_PATH "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Core.cmd" opennt_core_script)
+    set(opennt_core_commands)
+    foreach(source IN LISTS opennt_core_sources)
+        get_filename_component(source "${source}" ABSOLUTE BASE_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
+        list(APPEND opennt_core_commands COMMAND cmd.exe /D /C call
+            "${opennt_core_script}"
+            "${MYSMB_OPENNT_CL16}" "${CMAKE_CURRENT_SOURCE_DIR}"
+            "${source}" "${MYSMB_OPENNT_OUTPUT_DIR}")
+    endforeach()
+    add_custom_target(mysmb_opennt16_core ${opennt_core_commands} VERBATIM)
     if(MYSMB_DOS_RUNTIME_DIR)
         get_filename_component(MYSMB_OPENNT_LINK16 "${MYSMB_OPENNT_CL16}" DIRECTORY)
         set(MYSMB_OPENNT_LINK16 "${MYSMB_OPENNT_LINK16}/link16.exe")
