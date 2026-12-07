@@ -1344,3 +1344,31 @@ The active x64 presentation-performance CTest passed; it retains the
 current measured presentation regression checks. Historical performance
 receipts remain as evidence with their original scope.
 Remaining baseline: 3 Python scripts.
+
+## S59 admission
+
+Move Win32 API operations to native private-desktop probes. Keep the
+CMake host targets and inspect only test-owned windows and input handles.
+Validate real isolated product and library flows before removing Python. Zero ROM scope.
+The Mario text renderer needs game resources even in a host-only probe.
+Use the owner-supplied Nintendo SMB1 ROM for local runtime qualification,
+with generated resources, executables and probe outputs below ignored build.
+
+### S59 P1 closure
+
+The three remaining Python probes are replaced by native Win32 test
+helpers under their owners. CMake invokes the private desktop probes.
+The test runner detaches from its parent Console before owned launches
+and resolves the real system conhost from both Windows architectures.
+The owned probe checks the current 80x25 default, client size, input,
+exit while acquisition is pending, and actual returned content.
+
+The Mario startup matrix passed 15 routes on each width with the local
+owner resource build. The owned probe passed three text cycles and a
+pending-close run on each width. The library passed its two routes per
+width, and Mine passed detached, owned and borrowed on both widths.
+The conventional suites passed 288/288 each. A resource-free Mario
+binary cannot author the text scene. Classic scrolling was exercised
+through conhost; the separate three-cycle owned run used native Terminal
+on this host. No product source or ROM conformance credit changed.
+Remaining baseline: zero PowerShell and zero Python scripts.

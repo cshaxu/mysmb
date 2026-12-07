@@ -61,13 +61,20 @@ add_executable(mygames_win32_frame_wait_smoke ${CMAKE_SOURCE_DIR}/test/lib/win32
 target_link_libraries(mygames_win32_frame_wait_smoke PRIVATE mygames_win32)
 add_test(NAME mygames.win32-frame-wait-smoke COMMAND mygames_win32_frame_wait_smoke)
 
-find_package(Python3 COMPONENTS Interpreter REQUIRED)
+add_library(mygames_test_private_desktop STATIC
+    "${CMAKE_SOURCE_DIR}/test/lib/win32/private_desktop.c")
+target_include_directories(mygames_test_private_desktop PUBLIC "${CMAKE_SOURCE_DIR}/test/lib/win32")
+target_link_libraries(mygames_test_private_desktop PUBLIC user32)
+add_executable(mygames_win32_startup_probe "${CMAKE_SOURCE_DIR}/test/lib/win32/startup_console_integration.c")
+target_link_libraries(mygames_win32_startup_probe PRIVATE mygames_test_private_desktop)
+if(MINGW)
+    target_link_options(mygames_win32_startup_probe PRIVATE -municode)
+endif()
 add_custom_target(mygames_win32_host_integration
-    COMMAND ${Python3_EXECUTABLE}
-        "${CMAKE_SOURCE_DIR}/tools/Verify-Win32StartupConsole.py"
+    COMMAND "$<TARGET_FILE:mygames_win32_startup_probe>"
         --devices-only --devices "$<TARGET_FILE:mygames_win32_devices_probe>"
         --output "${CMAKE_BINARY_DIR}/library-host-integration"
-    DEPENDS mygames_win32_devices_probe
+    DEPENDS mygames_win32_devices_probe mygames_win32_startup_probe
     USES_TERMINAL VERBATIM)
 
 add_executable(mygames_win32_console_acquisition_smoke

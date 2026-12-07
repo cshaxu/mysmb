@@ -20,23 +20,22 @@ MySMB does not distribute Nintendo ROM bytes, graphics, music, derived C/data, o
 ## Local builds
 
 All normal CMake builds use Ninja and ccache. Node.js 20 or newer runs the
-Win16 executable binding checks. Build output, generated program
+Win16 executable binding checks and the structured verification tools.
+Build output, generated program
 data, diagnostics and test files remain below the ignored `build/` directory.
 The cache is developer-local and is not a repository artifact.
 
 Set local inputs only through environment variables; do not add machine paths to
 the repository:
 
-```powershell
-$env:MYSMB_ROM_PATH = '...'
-$env:MYSMB_ASM_PATH = '...'
-$env:MYSMB_OPENNT_CL16 = '...'
-$env:MYSMB_DOS_RUNTIME_DIR = '...'
+```bat
+set "MYSMB_ROM_PATH=..."
+set "MYSMB_ASM_PATH=..."
 ```
 
 Configure and build the Win32 products with separate x64 and x86 trees:
 
-```powershell
+```bat
 cmake --preset ninja-ccache-x64-release
 cmake --build --preset win32-x64
 ctest --preset test-x64

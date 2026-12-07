@@ -36,8 +36,13 @@ if(WIN32)
     if(NOT MSVC)
         target_compile_options(mine PRIVATE -Wall -Wextra -Werror -pedantic)
     endif()
+    add_executable(mine_win32_host_probe "${CMAKE_SOURCE_DIR}/test/app-mine/kvm/platform/win32/integration.c")
+    target_link_libraries(mine_win32_host_probe PRIVATE mygames_test_private_desktop gdi32)
+    if(MINGW)
+        target_link_options(mine_win32_host_probe PRIVATE -municode)
+    endif()
     add_custom_target(mine_win32_host_integration
-        COMMAND ${Python3_EXECUTABLE} "${CMAKE_SOURCE_DIR}/test/app-mine/kvm/platform/win32/integration.py"
+        COMMAND "$<TARGET_FILE:mine_win32_host_probe>"
             --product "$<TARGET_FILE:mine>" --output "${CMAKE_BINARY_DIR}/mine-host-integration"
-        DEPENDS mine USES_TERMINAL VERBATIM)
+        DEPENDS mine mine_win32_host_probe USES_TERMINAL VERBATIM)
 endif()

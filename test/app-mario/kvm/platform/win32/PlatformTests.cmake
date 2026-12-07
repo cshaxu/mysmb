@@ -63,8 +63,7 @@ if(WIN32)
     add_custom_target(mysmb_win32_host_integration
         COMMAND ${CMAKE_COMMAND} -E make_directory
             "${CMAKE_BINARY_DIR}/win32-host-integration"
-        COMMAND ${Python3_EXECUTABLE}
-            "${CMAKE_SOURCE_DIR}/tools/Verify-Win32StartupConsole.py"
+        COMMAND "$<TARGET_FILE:mygames_win32_startup_probe>"
             --product "$<TARGET_FILE:mysmb_win32>"
             --policy "$<TARGET_FILE:mygames_win32_launch_policy_smoke>"
             --switch "$<TARGET_FILE:mysmb_win32_text_switch_smoke>"
@@ -73,6 +72,16 @@ if(WIN32)
             --output "${CMAKE_BINARY_DIR}/win32-host-integration"
         DEPENDS mysmb_win32 mygames_win32_launch_policy_smoke
             mysmb_win32_text_switch_smoke mygames_win32_parent_console_smoke mygames_win32_devices_probe
+            mygames_win32_startup_probe
         USES_TERMINAL
         VERBATIM)
+    add_executable(mysmb_win32_owned_console_probe "${CMAKE_CURRENT_LIST_DIR}/owned_console_integration.c")
+    target_link_libraries(mysmb_win32_owned_console_probe PRIVATE mygames_test_private_desktop)
+    if(MINGW)
+        target_link_options(mysmb_win32_owned_console_probe PRIVATE -municode)
+    endif()
+    add_custom_target(mysmb_win32_owned_console_integration
+        COMMAND "$<TARGET_FILE:mysmb_win32_owned_console_probe>"
+            --product "$<TARGET_FILE:mysmb_win32>" --output "${CMAKE_BINARY_DIR}/owned-console-integration"
+        DEPENDS mysmb_win32 mysmb_win32_owned_console_probe USES_TERMINAL VERBATIM)
 endif()

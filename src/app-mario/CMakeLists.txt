@@ -1179,7 +1179,6 @@ add_test(NAME mysmb.dos16-compact-vga-layout-smoke COMMAND mysmb_dos16_compact_v
 add_test(NAME mysmb.dos16-compact-overlay-smoke COMMAND mysmb_dos16_compact_overlay_smoke)
 add_test(NAME mysmb.dos16-root-smoke COMMAND mysmb_dos16_root_smoke)
 
-find_package(Python3 COMPONENTS Interpreter REQUIRED)
 
 include(${CMAKE_SOURCE_DIR}/test/app-mario/kvm/platform/win32/PlatformTests.cmake)
 
