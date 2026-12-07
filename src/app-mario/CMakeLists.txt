@@ -1974,10 +1974,11 @@ foreach(setting IN ITEMS SDK WINDOWS_LIBRARY RUNTIME_LIBRARY WINDOWS_DIRECTORY D
     set(MYSMB_WIN16_${setting} "" CACHE STRING "Owner-local Win16 qualification ${setting}")
 endforeach()
 add_custom_target(mysmb_win16_product_host_integration
-    COMMAND ${Python3_EXECUTABLE} -B ${CMAKE_SOURCE_DIR}/tools/Verify-Win16Product.py
-        --compiler "${MYSMB_OPENNT_CL16}" --sdk "${MYSMB_WIN16_SDK}"
-        --windows-library "${MYSMB_WIN16_WINDOWS_LIBRARY}" --runtime-library "${MYSMB_WIN16_RUNTIME_LIBRARY}"
-        --windows-directory "${MYSMB_WIN16_WINDOWS_DIRECTORY}" --dosbox "${MYSMB_WIN16_DOSBOX}"
-        --config "${MYSMB_WIN16_CONFIG}" --product "${CMAKE_SOURCE_DIR}/build/86w/mysmb16.exe"
-        --output "${CMAKE_SOURCE_DIR}/build/win16-product-probe"
+    COMMAND "${CMAKE_COMMAND}"
+        "-DCompiler=${MYSMB_OPENNT_CL16}" "-DSdk=${MYSMB_WIN16_SDK}"
+        "-DWindowsLibrary=${MYSMB_WIN16_WINDOWS_LIBRARY}" "-DRuntimeLibrary=${MYSMB_WIN16_RUNTIME_LIBRARY}"
+        "-DWindowsDirectory=${MYSMB_WIN16_WINDOWS_DIRECTORY}" "-DDosbox=${MYSMB_WIN16_DOSBOX}"
+        "-DConfig=${MYSMB_WIN16_CONFIG}" "-DProduct=${CMAKE_SOURCE_DIR}/build/86w/mysmb16.exe"
+        "-DOutput=${CMAKE_SOURCE_DIR}/build/win16-product-probe"
+        -P "${CMAKE_SOURCE_DIR}/tools/Verify-Win16Product.cmake"
     USES_TERMINAL VERBATIM)

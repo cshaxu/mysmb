@@ -1,16 +1,16 @@
 # Project Status
 
-## M3 T48 S49 Packet
+## M3 T48 S50 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T48 S49, implementation closed. |
+| Identifier Mode | Continuation M3 T48 S50, implementation closed. |
 | Admission And Approval | Owner directly commissions repository-wide script cleanup and migration. |
-| Objective | Migrate the six-product packaging test and prevent cross-build test lock contention. |
+| Objective | Migrate the Win16 product qualification command to CMake. |
 | Non-goals | Preserve live tests, manual operating tools and applicable ROM evidence. |
-| Reference Baseline | 49c71b62. |
-| Candidate Proposal | [S49 admission](../proposals/m3/script-toolchain-migration.md#s49-admission). |
-| Files And ABI Surface | Mario packaging CTest, synthetic header writer and Windows file-sharing test helper. |
+| Reference Baseline | bb112bb7. |
+| Candidate Proposal | [S50 admission](../proposals/m3/script-toolchain-migration.md#s50-admission). |
+| Files And ABI Surface | Win16 optional host integration target, CMake process driver and usage. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
 | Verification | Verify generated fixtures against the old tools and validate required recorder predicates. |
 | Expected Markers | Zero ROM scope and credit. Retained 1991/1992 nodes and 4260/4261 edges. |

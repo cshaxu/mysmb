@@ -1166,3 +1166,21 @@ The x86 and x64 test-only helpers built with the existing toolchain and
 both packaging suites passed when launched together. The production
 packager and product outputs were not changed. Remaining baseline:
 26 Python scripts.
+
+## S50 admission
+
+Migrate the Win16 compiler, linker and private DOSBox orchestration to CMake. Preserve receipt checks and immutable owner inputs. Verify with neutral subprocess probes and retain genuine host qualification prerequisites. Zero ROM scope.
+
+### S50 P1 closure
+
+The optional Win16 product integration target now uses a CMake script.
+It stages the private Windows directory, invokes the compiler and linker,
+runs the private DOSBox configuration, and keeps the same product hash
+and runtime stage receipt. The persistent DOSBox config remains unchanged.
+
+Native synthetic subprocesses exercised a successful receipt, compile and
+link command arguments, private INI changes, and rejection of blank video,
+guest timeout and a missing product. Three configured Win16 tests passed.
+No ready installed Win3.1 tree was configured locally, so this does not
+claim a new actual Win3.1 startup or Tab acceptance run. No game code or
+product changed. Remaining baseline: 25 Python scripts.

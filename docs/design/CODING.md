@@ -86,7 +86,7 @@ is accepted. SDK/runtime resources remain owner-local, never committed.
 standard build outputs. Pass explicit staged inputs and ISA receipts as
 `-DName=value` arguments before `-P` when using a different build layout.
 The optional `mysmb_win16_product_host_integration` target uses
-`tools/Verify-Win16Product.py`: provide `MYSMB_WIN16_SDK`, `WINDOWS_LIBRARY`,
+`tools/Verify-Win16Product.cmake`: provide `MYSMB_WIN16_SDK`, `WINDOWS_LIBRARY`,
 `RUNTIME_LIBRARY`, `WINDOWS_DIRECTORY`, `DOSBOX`, `CONFIG` (each with the
 `MYSMB_WIN16_` prefix) and `MYSMB_OPENNT_CL16`. It compiles the neutral probe,
 boots a private Windows3.1 copy with the current86w product, checks first
