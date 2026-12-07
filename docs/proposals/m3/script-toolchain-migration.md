@@ -74,3 +74,30 @@ checks. Existing archived evidence is preserved.
 Both current title checks passed on x86 and x64 after removal. No tracked
 caller remains. There are 146 baseline PowerShell and Python files left
 after the three S1 migrations and this first S2 deletion.
+
+Removed `tools/Generate-RomMigrationInventory.ps1`. It recreates the
+initial open checklist and overwrites the maintained conformance inventory
+by default. Neither its DOT file nor its symbol-mention report has a
+tracked consumer. Preserve the maintained inventory, graph extraction and
+the node/task verifiers.
+
+The reference scan classified build/CTest entry points and import/direct
+call chains separately from standalone tools. Historical route verifiers
+with unique byte, PC coverage, or cross-width assertions remain in scope
+for migration. Examples are the area pointer routes and snapshot
+continuation comparator. The synthetic DOS memory acceptance fixture
+still tests both acceptance and rejection of the current loader's
+memory contract. Retain the alternate DOS linker, hardware qualification
+and private-desktop tools where the current ordinary build or CTest
+suite lacks their contract. A bare historical reference or missing
+registration did not determine disposal.
+
+### S2 P2 closure
+
+Two baseline-only scripts were retired across P1 and P2. The current
+ledger, graph and title tests have no reference to either removed entry.
+The two configured native suites passed 321 tests each. The individually
+invoked DOS memory fixture also passed its 17 cases and idempotence check,
+supporting retention of that manual fixture. Inventory remaining: 145
+PowerShell/Python scripts (27 PowerShell and 118 Python). No native
+product or ROM conformance change.

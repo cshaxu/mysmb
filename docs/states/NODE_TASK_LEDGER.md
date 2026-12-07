@@ -4175,4 +4175,4 @@ are not reconstructed as historical promises. Exact scope arrays are in JSON.
 | M3 T47 S28 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
 | M3 T47 S29 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
 | M3 T48 S1 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/script-toolchain-migration.md) |
-| M3 T48 S2 | 0 | 1992 | none / 0 | none / 0 | open; [record](../../docs/proposals/m3/script-toolchain-migration.md) |
+| M3 T48 S2 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/script-toolchain-migration.md) |

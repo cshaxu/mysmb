@@ -10522,8 +10522,8 @@
           ],
           "canReceive": false,
           "admissionRole": "implementation",
-          "state": "open",
-          "receipt": "Deletion-first review admitted for the 147 remaining baseline scripts."
+          "state": "closed",
+          "receipt": "Removed two obsolete baseline entries after reference and contract review; active suites pass on both widths. Zero ROM scope."
         }
       ]
     }
@@ -1124199,7 +1124199,7 @@
       "maximumComplete": 1992,
       "actualMatches": [],
       "evidence": "docs/proposals/m3/script-toolchain-migration.md",
-      "state": "open"
+      "state": "closed"
     }
   ]
 }

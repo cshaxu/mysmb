@@ -4,7 +4,7 @@
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T48 S2, implementation active. |
+| Identifier Mode | Continuation M3 T48 S2, implementation closed. |
 | Admission And Approval | Owner directly commissions repository-wide script cleanup and migration. |
 | Objective | Review the remaining 147 baseline scripts and remove confirmed obsolete entries. |
 | Non-goals | Preserve live tests, manual operating tools and applicable ROM evidence. |
