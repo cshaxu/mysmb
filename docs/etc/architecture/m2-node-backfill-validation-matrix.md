@@ -87,8 +87,8 @@ This proves properties of the existing trace files, not freshness against the
 current working tree or branch coverage for every label. PC/branch-to-label
 evidence is still absent; broad route equality cannot close individual nodes.
 
-Reproduce using `tools/Compare-M2FrameTrace.ps1 -ReferenceTrace <reference>
--NativeTrace <native>`. Inputs under `build/m2-t17-s6-current/traces/` are
+Reproduce using `node tools/Compare-M2FrameTrace.js --reference-trace <reference>
+--native-trace <native>`. Inputs under `build/m2-t17-s6-current/traces/` are
 `reference-v2.msfr` with `native-x64-bootstrap.msfn` / `native-x86-bootstrap.msfn`,
 `mushroom-reference.msfr` with `mushroom-native-x64.msfn` / `mushroom-native-x86.msfn`,
 and `fire-sixth-landjump-reference.msfr` with `fire-sixth-landjump-native-x64.msfn`.

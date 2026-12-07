@@ -1,23 +1,23 @@
 # Project Status
 
-## M3 T48 S12 Packet
+## M3 T48 S13 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T48 S12, implementation closed. |
+| Identifier Mode | Continuation M3 T48 S13, implementation closed. |
 | Admission And Approval | Owner directly commissions repository-wide script cleanup and migration. |
-| Objective | Migrate the node task ledger validator and Markdown renderer to JavaScript. |
+| Objective | Migrate the binary M2 frame comparator to JavaScript. |
 | Non-goals | Preserve live tests, manual operating tools and applicable ROM evidence. |
-| Reference Baseline | 451e6b2f. |
-| Candidate Proposal | [S12 admission](../proposals/m3/script-toolchain-migration.md#s12-admission). |
-| Files And ABI Surface | Ledger validator and renderer, current documentation, and the two CMake gate callers. |
+| Reference Baseline | e5682f25. |
+| Candidate Proposal | [S13 admission](../proposals/m3/script-toolchain-migration.md#s13-admission). |
+| Files And ABI Surface | Frame comparison command and current reproducer references. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
-| Verification | Run both gates on the repository and exercise synthetic rejection cases. |
+| Verification | Compare full structured results and malformed trace rejections with the previous tool. |
 | Expected Markers | Zero ROM scope and credit. Retained 1991/1992 nodes and 4260/4261 edges. |
-| Asset Needs | Repository Markdown and existing governance tools only. |
+| Asset Needs | Synthetic frame records created below build, with no ROM-derived trace inputs. |
 | Reporting Requirements | State each removed script, evidence of retirement, and exact remaining count. |
 | Stop Conditions | A live consumer or unique reproducible contract lacks a successor. |
-| Exit Criteria | Preserve schema, event replay, forecasts, closures, queries and generated Markdown. |
+| Exit Criteria | Preserve the 600-sample limit, both binary layouts, sample offsets, every field and RAM offset reporting. |
 | Original Owner Request | Audit every PowerShell and Python script. Delete obsolete scripts first. For retained scripts prefer CMD, then CMake, then JavaScript. |
 | Similar-Issue Sweep | All tracked PowerShell and Python, CMake commands, imports, and current documentation. |
 

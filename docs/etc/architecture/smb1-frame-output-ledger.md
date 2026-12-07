@@ -761,7 +761,7 @@ Start/release plus held-input syntax as the local summary tool. The trace is
 not a product path, fixture, or evidence artifact; it is written only under
 an ignored build directory and deleted immediately after comparison.
 
-`tools/Compare-M2FrameTrace.ps1` validates both trace headers and lengths,
+`tools/Compare-M2FrameTrace.js` validates both trace headers and lengths,
 enforces the 600-sample limit, and compares CPU RAM, each CIRAM page, palette,
 OAM, and PPU scalar fields independently. SMB1's mapper-0 vertical mirroring
 maps the two physical CIRAM pages directly to the two native name tables. The

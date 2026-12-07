@@ -329,3 +329,22 @@ transfer and S query results and rejected 17 negative cases. The
 leaving and entering Markdown generators also rejected the other's
 stale invocation. No ROM or product changes. Remaining baseline:
 130 scripts, 15 PowerShell and 115 Python.
+
+## S13 admission
+
+Migrate the manual frame trace comparator using JavaScript buffer access.
+Preserve both versioned headers, the containment limit, exact field offsets,
+sample alignment, and JSON output. Validate on synthetic records only. Zero ROM scope.
+
+### S13 P1 closure
+
+The binary M2 frame comparator now uses JavaScript buffers and
+keeps the comparison fields, RAM offset ranking, sample alignment,
+JSON report and 600-sample bound. Current reproducer commands use
+the new command-line options.
+
+Three synthetic comparisons agreed with the prior PowerShell results,
+including changes in every field, tied RAM offsets, and native offset
+alignment. Both tools rejected nine malformed or invalid requests.
+No original trace or ROM inputs, product changes, or conformance
+credit. Remaining baseline: 129 scripts, 14 PowerShell and 115 Python.

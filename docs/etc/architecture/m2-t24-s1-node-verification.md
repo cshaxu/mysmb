@@ -83,7 +83,7 @@ Reproduction: the tracked reference recorder now accepts
 `--pc-coverage=build/<task>/<route>-pc.csv`; invoke it with ROM path, output
 trace, 600, initial buttons, controller script and optional --warmup.
 Use `test/local_frame_recorder.c` with the corresponding native script,
---bootstrap-title and the same warmup. Compare with Compare-M2FrameTrace.ps1.
+--bootstrap-title and the same warmup. Compare with `tools/Compare-M2FrameTrace.js`.
 Exact scripts and neutral per-route hashes are in the route manifest below.
 Audit harness sources, aggregate PC counts and neutral results are retained
 under ignored `build/m2-t24-s1/`; new raw frame payloads are deleted after
