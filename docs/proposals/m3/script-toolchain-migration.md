@@ -1204,3 +1204,23 @@ matching source fingerprints, both full metadata reports agreed. A wrong
 schema, wrong denominator and unsupported complete claim were rejected.
 No tracked evidence fingerprint, disposition or ROM credit was refreshed.
 Remaining baseline: 23 Python scripts.
+
+## S52 admission
+
+Migrate source graph and access extraction plus the baseline registry writer
+with a single inventory reader. Preserve ordering, cohort ownership and
+access/control distinctions. Test with neutral invented ASM only. Zero ROM scope.
+
+### S52 P1 closure
+
+Source control graph, data-access extraction and registry baseline creation
+now share `node tools/m2_source_audit.js` modes `graph`, `access` and
+`baseline`. They keep the former named options. Labels, assembly line
+numbers, vector/call/return ownership, dispatch selectors and metadata
+classifications remain separate from executable material.
+
+Both implementations agreed on 12 synthetic control relations, seven
+access atoms and a synthetic 1,992-label baseline. Both rejected a
+truncated inventory. No original listing was used, and no tracked audit
+registry or program material was regenerated. Remaining baseline:
+20 Python scripts.

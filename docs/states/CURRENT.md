@@ -1,16 +1,16 @@
 # Project Status
 
-## M3 T48 S51 Packet
+## M3 T48 S52 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T48 S51, implementation closed. |
+| Identifier Mode | Continuation M3 T48 S52, implementation closed. |
 | Admission And Approval | Owner directly commissions repository-wide script cleanup and migration. |
-| Objective | Migrate the coupled fixed-universe and current registry gates. |
+| Objective | Migrate source graph, access extraction and baseline registry generation. |
 | Non-goals | Preserve live tests, manual operating tools and applicable ROM evidence. |
-| Reference Baseline | a0f1bad4. |
-| Candidate Proposal | [S51 admission](../proposals/m3/script-toolchain-migration.md#s51-admission). |
-| Files And ABI Surface | Audit ledger, current equivalence registry and authoritative reproduction commands. |
+| Reference Baseline | 243d4bbd. |
+| Candidate Proposal | [S52 admission](../proposals/m3/script-toolchain-migration.md#s52-admission). |
+| Files And ABI Surface | Three coupled M2 inventory and source-processing tools. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
 | Verification | Verify generated fixtures against the old tools and validate required recorder predicates. |
 | Expected Markers | Zero ROM scope and credit. Retained 1991/1992 nodes and 4260/4261 edges. |

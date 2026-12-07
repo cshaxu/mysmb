@@ -44,7 +44,7 @@ false relations and are mapped to existing H1–H8 graph-governance candidates.
 
 The machine-readable node/control-edge ledger is
 [`M2_CURRENT_EQUIVALENCE.json`](M2_CURRENT_EQUIVALENCE.json). It is generated
-by `BuildM2CurrentAuditRegistry.py` for the baseline and then updated only by
+by `node tools/m2_source_audit.js baseline` for the baseline and then updated only by
 cohort audit evidence. It contains no ROM bytes or source text: every node
 records its current C owner/counterpart and both evidence tracks, while every
 edge records its C integration counterpart and both evidence tracks.
@@ -348,7 +348,7 @@ Every cohort performs the node-semantics pass before the independent edge and
 integration pass. Node equality does not infer call/return/branch/data-flow
 equality: each relation receives its own counterpart, ordering contract and
 evidence. A cohort remains open until both scoped ledgers have dispositions.
-[`ExtractM2RomDataAccesses.py`](../../tools/ExtractM2RomDataAccesses.py)
+[`m2_source_audit.js access`](../../tools/m2_source_audit.js)
 provides the source-addressed read/write atoms for that work. Its output is a
 local audit input, not a data-edge list or a verdict.
 
