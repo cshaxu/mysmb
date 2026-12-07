@@ -1787,3 +1787,48 @@ The move preserves source ownership for subsequent M2 binding through
 the function names and file split. No M2 proof or node/edge disposition
 was promoted. This completes the planned Q12 source splits. Q02 VT
 capability and remaining audit dispositions stay open for T47 review.
+
+## S27 admission - PCM queue ordering
+
+Review Q08, keeping synthesis synchronous and asynchronous device
+ownership bounded. The Win32 worker's unordered slot scan can miss an
+earlier publication in an already-scanned slot and select a later
+publication in another slot. Consume the exact next publication and
+rebase after a successful queue reset. Exercise reset, saturation,
+completion, order and lifetime. DOS16 and Win16 are comparison owners.
+No ROM scope or new ROM credit.
+
+### S27 P1 closure
+
+The Win32 worker now selects the exact next publication sequence. Its
+publication event retries a scan that passed the next slot too early.
+Successful reset discards the old generation and rebases the consumer
+position. The process and queue counts, device-owned slots, close fence
+and public API are unchanged. Production diff adds 13 lines and removes 8.
+
+A deterministic local barrier stopped the worker after it read the first
+free slot. Publishing two blocks before resuming made the old worker
+submit the second block first on both x86 and x64. The new worker
+submitted both in publication order. A separate three-slot model counted
+5 old out-of-order selections in 60 interleavings, and 0 new ones.
+The owner test asserts playback after discarded queue entries and
+rejection of a borrowed producer slot across reset. Existing owner and
+integration tests cover saturation, ring reuse, device failure, ordered
+APU replay, snapshot transactions, and close/reset lifetimes.
+
+The sweep found one Win32 session consumer, Mario's audio adapter. It
+consumes APU writes synchronously and advances synthesis across device
+backpressure. Win16 uses a single cooperative owner, a bounded waveOut
+ring and WHDR_INQUEUE retention. DOS uses two DMA blocks and IRQ-gated
+handoffs; it masks DMA before deferring cleanup for a latched interrupt.
+These paths maintain their existing ownership barriers. No substitute
+callback or app-level queue is needed. No fresh Win16 hardware audio run.
+
+All 321 configured tests passed on each width. The x64 packaging fixture
+was rerun serially after the two fixtures contended for the workspace
+publication lock. Each width passed 40 additional
+PCM session runs. Both Win32 product self-tests and local six-profile
+packaging passed. The four legacy products reused the byte-equivalent
+S26 inputs because this change builds solely in the Win32 library.
+No game source, ROM node or ROM control edge changed. Q08 review and
+the observed ordering defect are resolved. Q02 VT capability stays open.

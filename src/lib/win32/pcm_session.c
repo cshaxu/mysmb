@@ -54,7 +54,7 @@ static DWORD WINAPI run(void *context)
     LONG request;
     int ready,ok,selected;
     unsigned short i,pass;
-    DWORD last=0,delta,best;
+    DWORD next=1;
     events[0]=s->wake;events[1]=s->completion;
     call_begin(s);
     ready=mygames_win32_pcm_open_event(&s->pcm,s->rate,1,s->bits,
@@ -77,7 +77,12 @@ static DWORD WINAPI run(void *context)
             phase(s,MYGAMES_AUDIO_RESETTING);
             if(producer_busy(s)){WaitForSingleObject(s->wake,INFINITE);continue;}
             call_begin(s);ok=mygames_win32_pcm_reset(&s->pcm);call_end(s);
-            if(ok)discard_ready(s);
+            if(ok) {
+                discard_ready(s);
+                /* The reset fence has stopped publication and discarded the
+                 * pending generation. Resume after its last sequence. */
+                next=s->sequence+1U;
+            }
             else ready=0;
             InterlockedExchange(&s->result,ok?MYGAMES_AUDIO_OK:MYGAMES_AUDIO_ERROR);
             InterlockedExchange(&s->done,request);
@@ -86,19 +91,19 @@ static DWORD WINAPI run(void *context)
         }
         if(ready)for(pass=0;pass<s->count;++pass) {
             if(read_long(&s->stop) || read_long(&s->request)!=read_long(&s->done))break;
-            selected=-1;best=MAXDWORD;
+            selected=-1;
             for(i=0;i<s->count;++i) {
                 if(read_long(&s->slots[i])==SLOT_DRIVER && (s->headers[i].dwFlags&WHDR_DONE))
                     InterlockedExchange(&s->slots[i],SLOT_FREE);
-                if(read_long(&s->slots[i])==SLOT_READY) {
-                    delta=s->order[i]-last;
-                    if(delta<best){selected=i;best=delta;}
-                }
+                /* Publication can race the scan. If the next block was
+                 * missed, its wake event schedules a new scan. */
+                if(read_long(&s->slots[i])==SLOT_READY && s->order[i]==next)
+                    selected=i;
             }
             if(selected>=0) {
                 i=(unsigned short)selected;
                 call_begin(s);ok=mygames_win32_pcm_submit(&s->pcm,i);call_end(s);
-                if(ok){last=s->order[i];InterlockedExchange(&s->slots[i],SLOT_DRIVER);}
+                if(ok){++next;InterlockedExchange(&s->slots[i],SLOT_DRIVER);}
                 else {phase(s,MYGAMES_AUDIO_FAILED);ready=0;break;}
             } else break;
         }

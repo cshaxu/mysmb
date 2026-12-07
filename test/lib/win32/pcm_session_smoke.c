@@ -132,12 +132,27 @@ int main(void)
     }
     if(mygames_win32_pcm_session_reset_result(s,request)!=MYGAMES_AUDIO_OK || calls[3]!=1)return 15;
     if(!wait_phase(s,MYGAMES_AUDIO_READY))return 16;
+    /* The discarded generation leaves sequence gaps. The next block still
+     * reaches the driver, and a producer-owned block cannot cross a reset. */
+    samples=mygames_win32_pcm_session_acquire(s,&slot);if(!samples)return 33;
+    samples[0]=99;
+    request=mygames_win32_pcm_session_reset(s);
+    if(!wait_phase(s,MYGAMES_AUDIO_RESETTING) ||
+        mygames_win32_pcm_session_reset_result(s,request)!=MYGAMES_AUDIO_PENDING)return 34;
+    mygames_win32_pcm_session_publish(s,slot);
+    if(!wait_phase(s,MYGAMES_AUDIO_READY) ||
+        mygames_win32_pcm_session_reset_result(s,request)!=MYGAMES_AUDIO_OK)return 35;
+    samples=mygames_win32_pcm_session_acquire(s,&slot);if(!samples)return 36;
+    samples[0]=100;mygames_win32_pcm_session_publish(s,slot);
+    start=GetTickCount();
+    while(calls[3]<2){if(GetTickCount()-start>2000U)return 37;Sleep(1);}
     samples=mygames_win32_pcm_session_acquire(s,&slot);if(!samples)return 17;
     mygames_win32_pcm_session_stop(s);
     Sleep(5);
     if(mygames_win32_pcm_session_release(&s))return 18;
     mygames_win32_pcm_session_publish(s,slot);
     if(!release_session(&s))return 19;
+    if(calls[3]!=2 || written[1]!=100)return 38;
     for(operation=1;operation<=6;++operation) {
         initialize(0);fail=operation;
         s=mygames_win32_pcm_session_begin(8000,8,8,8,&api);if(!s)return 20;

@@ -1,25 +1,25 @@
 # Project Status
 
-## M3 T47 S26 Packet
+## M3 T47 S27 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T47 S26, implementation closed. |
+| Identifier Mode | Continuation M3 T47 S27, implementation closed. |
 | Admission And Approval | Owner delegates S5 remediation. |
-| Objective | Separate music streaming, audio register writes, and SFX/frame dispatch. |
-| Non-goals | Preserve counters, direct call order, and public audio ABI. |
-| Reference Baseline | 15b0bb95. |
-| Candidate Proposal | [S26 admission](../proposals/m3/nesticle-forensic-performance-audit.md#s26-admission---audio-source-ownership). |
-| Files And ABI Surface | Shared Mario audio units and native and legacy build lists. |
+| Objective | Review Q08 audio ownership and preserve strict Win32 PCM playback order. |
+| Non-goals | Preserve device queues, game APU batches, and platform-specific synthesis. |
+| Reference Baseline | 5c8831b5. |
+| Candidate Proposal | [S27 admission](../proposals/m3/nesticle-forensic-performance-audit.md#s27-admission---pcm-queue-ordering). |
+| Files And ABI Surface | Win32 PCM session and its owner-local test. No public ABI change. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
-| Verification | Moved body equality, both native suites, focused audio tests and six products. |
+| Verification | PCM queue saturation, ordering, reset and release. Native suites and six Mario profiles. |
 | Expected Markers | Zero ROM scope and additions. Retained 1991/1992 nodes and 4260/4261 edges. |
-| Asset Needs | Previously admitted local build inputs and archive tools. |
-| Reporting Requirements | Report source owners, write ordering evidence and legacy output. |
-| Stop Conditions | Changed APU order, counter semantics, or unresolved build failure. |
-| Exit Criteria | Focused audio and applicable product checks pass on both widths. |
+| Asset Needs | Existing local build inputs only. |
+| Reporting Requirements | Report source delta, queue semantics, test scope and product receipts. |
+| Stop Conditions | Lost PCM generation fence, driver-owned slot reuse or unresolved build failure. |
+| Exit Criteria | Ordered next-block submission and post-reset playback pass on both widths. |
 | Original Owner Request | Set an implementation goal and apply audit fixes. |
-| Similar-Issue Sweep | SoundEngine entry, register helpers, music stream and build lists. |
+| Similar-Issue Sweep | Compare synchronous APU delivery and Win32, Win16 and DOS16 PCM owners. |
 
 ## Current Technical Baseline
 
@@ -29,12 +29,6 @@ alternatives stay in DOS adapters. Win16 now publishes after a slow tick batch
 instead of waiting indefinitely for debt to vanish. Research stays unadmitted.
 Historical1992/1992;retained local1991/1992nodes and4260/4261feasible controls
 unchanged,not an end-to-end certificate.
-
-## S19 Closure
-
-Indexed encoding candidates matched synthetic output on both native widths.
-A 512-byte attribute lookup earned implementation follow-up. PPU background
-comparison remains necessary under the current mutable state contract.
 
 ## S20 Closure
 
@@ -73,3 +67,9 @@ and output. Both native suites and six local profiles passed.
 Music streams and APU register writes have separate source owners.
 Both native suites and six local products passed. Synthetic ordered
 write traces matched the baseline on both widths.
+
+## S27 Closure
+
+The Win32 PCM worker submits blocks in publication order and resumes
+after the reset fence. Both native suites and all six local product
+checks passed. Q02 host capability remains open.
