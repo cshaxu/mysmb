@@ -77,10 +77,9 @@ foreach(link IN LISTS links)
     endif()
 endforeach()
 
-find_program(powershell NAMES powershell.exe pwsh REQUIRED)
 find_program(python NAMES python python3 REQUIRED)
-execute_process(COMMAND "${powershell}" -NoProfile -ExecutionPolicy Bypass -File
-    "${root}/tools/Verify-NodeProgress.ps1" -RepositoryRoot "${root}" COMMAND_ERROR_IS_FATAL ANY)
+execute_process(COMMAND "${CMAKE_COMMAND}" "-DRepositoryRoot=${root}" -P
+    "${root}/tools/Verify-NodeProgress.cmake" COMMAND_ERROR_IS_FATAL ANY)
 execute_process(COMMAND "${python}" -B "${root}/tools/node_task_ledger.py" --root "${root}"
     COMMAND_ERROR_IS_FATAL ANY)
 execute_process(COMMAND git -c core.quotePath=false -C "${root}" ls-files --cached --others --exclude-standard -- "*.md"

@@ -293,3 +293,20 @@ controlled defects covering packet fields, missing queue links,
 completed tasks in the queue, local paths and malformed text.
 No Mario product code or ROM evidence changed. Remaining baseline:
 132 scripts, 16 PowerShell and 116 Python.
+
+## S11 admission
+
+Migrate the node progress and admission gate to CMake script mode. Preserve
+node inventory, named progress and census checks, admission JSON output
+and delegation to the authoritative task ledger. Zero ROM scope.
+
+### S11 P1 closure
+
+CMake now validates node progress, inventory and census consistency,
+admission forecasts and delegation to the task ledger. The mandatory
+documentation gate and documented admission command call it directly.
+
+Old and new output agreed for the real repository and a synthetic
+mixed-status inventory with nonempty scope. Both rejected 16 controlled
+defects in inventory, progress, census and forecast. No ROM or product
+changes. Remaining baseline: 131 scripts, 15 PowerShell and 116 Python.

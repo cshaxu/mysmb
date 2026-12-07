@@ -71,7 +71,7 @@ accepted. Keep all previous events and historical relations. Then run:
 
 ```powershell
 python tools/node_task_ledger.py --write
-powershell -NoProfile -ExecutionPolicy Bypass -File tools/Verify-NodeProgress.ps1 -RepositoryRoot . -AdmissionPath build/<task>/node-admission.json
+cmake "-DAdmissionPath=build/<task>/node-admission.json" -P tools/Verify-NodeProgress.cmake
 ```
 
 The admission file includes `taskId` and `kind` as well as the established
