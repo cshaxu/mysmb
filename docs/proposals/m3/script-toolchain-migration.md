@@ -1247,3 +1247,23 @@ exited successfully. Both masks matched all 32 frames across widths
 byte for byte and the parent DOSBox configuration hash remained intact.
 These are retained local probe checks, without new hardware or game
 certification. Remaining baseline: 19 Python scripts.
+
+## S54 admission
+
+Migrate dispatcher source-order constraints to CMake and the scroll/entrance
+record comparers to shared Node I/O. Preserve reached vector targets, branch
+coverage, snapshot hashes and caller-vs-actual distinctions. Zero ROM scope.
+
+### S54 P1 closure
+
+Dispatcher source ordering runs directly in CMake script mode.
+Scroll and entrance snapshots use `verify_dispatch_snapshots.js`
+with mode `scroll` or `entrance`, followed by the former private
+directory and ROM arguments. Reports preserve native failure details,
+the original vector witnesses and exact branch coverage.
+
+Both source checkers passed on the current C and rejected a reordered
+dispatcher fixture. The migrated snapshot tools matched the earlier
+reports across 46 neutral inputs, including nonzero actual-production
+diagnostics and both corrupted-capture rejections. No program or ROM
+equivalence change. Remaining baseline: 16 Python scripts.

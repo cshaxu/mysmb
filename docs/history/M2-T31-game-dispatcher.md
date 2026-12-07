@@ -1456,7 +1456,7 @@ exposed without alteration. No host code or platform-specific game branch
 is added. The earlier source audit, caller tests and fixture correction form
 the implementation review; this section supplies the original-ROM proof.
 
-[The reproducible verifier](../../test/verify_scroll_snapshots.py) checks
+[The reproducible verifier](../../test/app-mario/core/verify_dispatch_snapshots.js) (`scroll`) checks
 the four bytes at $b034-$b037 and all nine conditional branches in $af93-$b049.
 Both outcomes of every branch execute across 24 ordinary NMI routes through
 GameRoutines -> VerticalPipeEntry -> ScrollHandler. This source caller keeps
@@ -1576,7 +1576,7 @@ eleven conditional branches. Read-only entry/return and child observers
 produce identical frame records to unobserved execution; they do not alter
 ROM, PC, registers, stack or RAM.
 
-[The reproducible verifier](../../test/verify_entrance_snapshots.py)
+[The reproducible verifier](../../test/app-mario/core/verify_dispatch_snapshots.js) (`entrance`)
 consumes the ignored S4 evidence directory and owner ROM. It verifies 44
 x86/x64 caller comparisons over 1,784 persistent bytes, including mirrors.
 Caller comparisons check child identity, order, argument and entry RAM, then
