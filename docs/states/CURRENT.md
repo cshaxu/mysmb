@@ -1,23 +1,23 @@
 # Project Status
 
-## M3 T48 S30 Packet
+## M3 T48 S31 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T48 S30, implementation closed. |
+| Identifier Mode | Continuation M3 T48 S31, implementation closed. |
 | Admission And Approval | Owner directly commissions repository-wide script cleanup and migration. |
-| Objective | Migrate executable footprint and snapshot continuation comparators to JavaScript. |
+| Objective | Migrate the two manual graphics and title table comparators. |
 | Non-goals | Preserve live tests, manual operating tools and applicable ROM evidence. |
-| Reference Baseline | 8a18e6da. |
-| Candidate Proposal | [S30 admission](../proposals/m3/script-toolchain-migration.md#s30-admission). |
-| Files And ABI Surface | Independent diagnostic comparators for PE/MZ receipts and cross-width continuation output. |
+| Reference Baseline | 6df70dd5. |
+| Candidate Proposal | [S31 admission](../proposals/m3/script-toolchain-migration.md#s31-admission). |
+| Files And ABI Surface | Enemy graphics ROM/listing/C comparison and title demo listing/C check. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
-| Verification | Compare private existing product and continuation receipts, then reject damaged synthetic inputs. |
+| Verification | Compare old and new against synthetic tables and preserve exact known title spans. |
 | Expected Markers | Zero ROM scope and credit. Retained 1991/1992 nodes and 4260/4261 edges. |
-| Asset Needs | Existing local executables and ignored continuation streams; no resource publication. |
+| Asset Needs | Synthetic source and binary fixtures. Original listing is not present locally. |
 | Reporting Requirements | State each removed script, evidence of retirement, and exact remaining count. |
 | Stop Conditions | A live consumer or unique reproducible contract lacks a successor. |
-| Exit Criteria | Preserve loader-visible field checks and both byte and numeric continuation contracts. |
+| Exit Criteria | Preserve table equality, range uniqueness and title tick ordering assertions. |
 | Original Owner Request | Audit every PowerShell and Python script. Delete obsolete scripts first. For retained scripts prefer CMD, then CMake, then JavaScript. |
 | Similar-Issue Sweep | All tracked PowerShell and Python, CMake commands, imports, and current documentation. |
 

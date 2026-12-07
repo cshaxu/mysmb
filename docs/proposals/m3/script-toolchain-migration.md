@@ -742,3 +742,28 @@ cross-width continuation and six numeric metrics matched exactly.
 Separate PCM, integer-state and numeric-field corruptions were
 rejected by both tools. No product change or ROM credit. Remaining
 original baseline: 89 Python scripts plus one transitional reader.
+
+## S31 admission
+
+Migrate the manual enemy graphics and title demo table checkers,
+keeping the two independent comparison contracts. Fix obsolete source
+paths and preserve a reproducible command taking the already-admitted
+local inputs. The reviewed historical listing is currently absent. Use
+invented local fixtures and do not award new ROM credits. Zero ROM scope.
+
+### S31 P1 closure
+
+One manual JavaScript entry replaces the two table checks.
+Run `node tools/Verify-MarioTableBindings.js --mode title --listing
+<local-listing>` or choose enemy and add --rom. The title route points
+to the current C owner. The graphics comparator now checks the
+current named graphics span and both existing read-through tables.
+The previous tool incorrectly appended four offset bytes to a
+graphics table that had already been narrowed to its named span.
+
+Synthetic inputs proved valid and invalid table and uniqueness checks.
+An independent comparison of all five C tables to the established
+owner-ROM PRG addresses matched. The historical assembly listing was
+unavailable, so a three-way comparison using that listing was not
+rerun. No product change or conformance promotion. Remaining original
+baseline: 87 Python scripts plus one transitional reader.
