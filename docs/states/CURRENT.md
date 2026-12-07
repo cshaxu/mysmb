@@ -1,25 +1,25 @@
 # Project Status
 
-## M3 T47 S21 Packet
+## M3 T47 S22 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T47 S21, implementation closed. |
+| Identifier Mode | Continuation M3 T47 S22, implementation closed. |
 | Admission And Approval | Owner delegates S5 remediation. |
-| Objective | Keep one DOS product graphics constructor and call its palette row sink directly. |
-| Non-goals | Preserve native fixtures, device/frame/clock ordering and cache allocation policy. |
-| Reference Baseline | 2fa87069. |
-| Candidate Proposal | [S21 admission](../proposals/m3/nesticle-forensic-performance-audit.md#s21-admission---dos-palette-row-composition). |
-| Files And ABI Surface | Mario DOS root, product composition and build driver. |
+| Objective | Move Mario Win32 presenter ownership and device transitions out of the game loop. |
+| Non-goals | Preserve input semantics, timing and device transition order. |
+| Reference Baseline | e25d4159. |
+| Candidate Proposal | [S22 admission](../proposals/m3/nesticle-forensic-performance-audit.md#s22-admission---win32-presenter-ownership). |
+| Files And ABI Surface | Mario Win32 presenter module, entry point and integration check bindings. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
-| Verification | DOS link maps, native fixtures and six-product packaging. |
+| Verification | Native suites, real Win32 host paths both widths and six local products. |
 | Expected Markers | Zero ROM scope and additions. Retained 1991/1992 nodes and 4260/4261 edges. |
 | Asset Needs | Previously admitted local build inputs and archive tools. |
-| Reporting Requirements | Report retained fixtures, excluded production paths and product evidence. |
-| Stop Conditions | Broken diagnostics, altered cache/presenter ordering or mode output. |
-| Exit Criteria | Both DOS products contain only their palette row route and native fixtures pass. |
+| Reporting Requirements | Report ownership and regressions. |
+| Stop Conditions | Lost visibility, input, borrowed console identity or exit cleanup. |
+| Exit Criteria | Both widths and local products pass their applicable checks. |
 | Original Owner Request | Set an implementation goal and apply audit fixes. |
-| Similar-Issue Sweep | Three constructors, diagnostic palette hook, graphics and text transitions. |
+| Similar-Issue Sweep | Startup, Tab, fallback and teardown in the Mario Win32 root. |
 
 ## Current Technical Baseline
 
@@ -29,12 +29,6 @@ alternatives stay in DOS adapters. Win16 now publishes after a slow tick batch
 instead of waiting indefinitely for debt to vanish. Research stays unadmitted.
 Historical1992/1992;retained local1991/1992nodes and4260/4261feasible controls
 unchanged,not an end-to-end certificate.
-
-## S14 Closure
-
-Mario and Mine share asynchronous Win32 console acquisition. Both native
-suites passed 289/289. Both app and shared device host suites passed on
-both widths. All six Mario profiles and Mine32/64 were refreshed locally.
 
 ## S15 Closure
 
@@ -75,3 +69,9 @@ refreshed locally.
 
 DOS products use their palette-row graphics path exclusively. Both native
 suites and focused snapshot joins passed. Six profiles were refreshed.
+
+## S22 Closure
+
+Mario Win32 presenter transitions have a dedicated owner. Both native
+suites and both private-desktop joins passed. Six profiles were packaged
+locally.

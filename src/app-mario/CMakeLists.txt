@@ -1167,6 +1167,7 @@ if(WIN32)
     # Console subsystem makes interactive CMD wait for the same process.
     # The root detaches the initial console for non-shell graphical launches.
     add_executable(mysmb_win32 kvm/platform/win32/main_win32.c
+        kvm/platform/win32/presenter.c
         kvm/platform/win32/audio_output.c
         kvm/platform/win32/audio_renderer.c
         kvm/platform/win32/focus_pause.c

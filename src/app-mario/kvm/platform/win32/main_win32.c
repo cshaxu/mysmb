@@ -20,7 +20,7 @@
 #include "platform/win32/audio_output.h"
 #include "platform/win32/focus_pause.h"
 #include "win32/text_console.h"
-#include "win32/console_acquisition.h"
+#include "platform/win32/presenter.h"
 #include "win32/launch.h"
 #include "win32/input.h"
 #include "win32/window.h"
@@ -54,15 +54,14 @@ static struct mysmb_snapshot_keys g_snapshot_keys;
 static mygames_kvm_u8 g_snapshot_fingerprint[16];
 static mygames_kvm_u8 g_snapshot_ready;
 static mygames_kvm_u8 g_snapshot_requests;
-static struct mygames_win32_text_console g_console;
-static struct mygames_win32_console_acquisition g_console_acquisition;
+static struct mysmb_win32_presenter g_presenter;
 static struct mygames_win32_input g_keyboard;
 static struct mygames_win32_window_input g_window_input;
 static struct mysmb_app_input_mapping g_input_mapping;
 static mysmb_u8 g_mapped_buttons;
 static struct mysmb_text_scene_workspace g_text_workspace;
 static struct mysmb_io_text_frame g_text_frame;
-static mygames_kvm_u8 g_text_mode,g_switching,g_toggle_request,g_text_failed;
+static mygames_kvm_u8 g_toggle_request;
 static mygames_kvm_u8 g_window_focused;
 static LARGE_INTEGER g_frequency;
 static LARGE_INTEGER g_last_tick;
@@ -86,7 +85,7 @@ static int mysmb_win32_presenter_focused(HWND window)
     (void)window;
     /* Input delivery belongs to each device,not a global foreground HWND.
      * RDP/terminal hosts can expose a different or unavailable HWND. */
-    return g_text_mode?g_console.opened && g_console.focused:g_window_focused;
+    return g_presenter.text_mode?g_presenter.console.opened && g_presenter.console.focused:g_window_focused;
 }
 static void mysmb_win32_apply_requests(HWND window,mygames_kvm_u8 requests,
     mygames_kvm_u8 pressed)
@@ -134,9 +133,9 @@ static void mysmb_win32_physical_event(void *context,HWND window,
     if(event->kind==MYGAMES_KVM_INPUT_FOCUS) {
         if(!context) {
             g_window_focused=event->down;
-            if(g_text_mode)return; /* Hidden GUI focus is not Console focus. */
+            if(g_presenter.text_mode)return; /* Hidden GUI focus is not Console focus. */
         }
-        if(!g_switching) {
+        if(!g_presenter.switching) {
             if(event->down)mysmb_win32_focus_pause_gained(&g_focus_pause);
             else {
                 mysmb_win32_focus_pause_lost(&g_focus_pause,g_game_started,&g_game);
@@ -185,8 +184,7 @@ static mysmb_u8 mysmb_win32_buttons_from_keys(unsigned int keys)
 static void mysmb_win32_finish_exit(HWND window)
 {
     if (!g_control.exit_requested)return;
-    (void)mygames_win32_console_acquisition_finish(&g_console_acquisition,NULL);
-    if(g_console_acquisition.thread)return;
+    if(!mysmb_win32_presenter_ready_to_close(&g_presenter))return;
     g_load_pending=0U;
     if(!g_exit_wait){g_exit_wait=1U;g_exit_started=GetTickCount();}
     if(mysmb_win32_audio_close(&g_audio_output))DestroyWindow(window);
@@ -244,9 +242,9 @@ static void mysmb_win32_build_frame(void)
 {
     struct mysmb_palette_video_frame video;
 
-    if(g_text_mode) {
-        g_text_failed=(mygames_kvm_u8)(!mysmb_text_scene_build_profile(&g_game,&g_text_workspace,&g_text_frame,25U) ||
-            mysmb_win32_present_text(&g_console,&g_text_frame)==MYGAMES_WIN32_CONSOLE_LOST);
+    if(g_presenter.text_mode) {
+        g_presenter.text_failed=(mygames_kvm_u8)(!mysmb_text_scene_build_profile(&g_game,&g_text_workspace,&g_text_frame,25U) ||
+            mysmb_win32_present_text(&g_presenter.console,&g_text_frame)==MYGAMES_WIN32_CONSOLE_LOST);
         return;
     }
     mysmb_ppu_frame_palette(&g_game.ppu,g_video_palette);
@@ -255,66 +253,25 @@ static void mysmb_win32_build_frame(void)
     mysmb_win32_draw_gameplay(&video);
 }
 
-static void mysmb_win32_console_begin(HWND window)
+static void mysmb_win32_redraw_presenter(HWND window)
 {
-    if(g_console_acquisition.thread)return;
-    mysmb_win32_transfer_keys();
-    g_switching=(mygames_kvm_u8)mygames_win32_console_acquisition_begin(
-        &g_console_acquisition,window,25U,"MySMB");
+    mysmb_win32_build_frame();
+    if(!g_presenter.text_mode)InvalidateRect(window,NULL,FALSE);
 }
 
 static void mysmb_win32_console_complete(HWND window)
 {
-    int result=mygames_win32_console_acquisition_finish(&g_console_acquisition,&g_console);
-    if(!result)return;
-    if(result>0) {
-        g_text_mode=1U;ShowWindow(window,SW_HIDE);
-        if(g_console.window_usable) {
-            ShowWindow(g_console.window,SW_SHOW);SetForegroundWindow(g_console.window);
-        }
-    }
-    g_switching=0U;g_text_failed=0U;
-    mysmb_win32_build_frame();
-    if(!g_text_mode)InvalidateRect(window,NULL,FALSE);
+    if(mysmb_win32_presenter_complete(&g_presenter,window))
+        mysmb_win32_redraw_presenter(window);
 }
 
-/* Only the root chooses a presenter; device code receives neutral cells.
- * Internal focus transfer never enters the game's auto-pause input path. */
+/* Internal focus transfer does not enter the app's auto-pause path. */
 static void mysmb_win32_switch_presenter(HWND window,int activate)
 {
-    g_switching=1U;
+    g_presenter.switching=1U;
     mysmb_win32_transfer_keys();
-    if(!g_text_mode) {
-        if(g_console.opened && !mygames_win32_text_console_resume(&g_console))
-            mygames_win32_text_console_close(&g_console);
-        if(activate && !g_console.opened) {
-            mysmb_win32_console_begin(window);
-            return;
-        }
-        if((g_console.opened ||
-            mygames_win32_text_console_open_profile(&g_console,window,25U,"MySMB"))) {
-            g_text_mode=1U;
-            if(activate) {
-                ShowWindow(window,SW_HIDE);
-                if(g_console.window_usable) {
-                    ShowWindow(g_console.window,SW_SHOW);
-                    SetForegroundWindow(g_console.window);
-                }
-            }
-        }
-    } else {
-        g_text_mode=0U;
-        /* A borrowed parent console survives Tab for an identity-preserving
-         * return. A console allocated by this graphical session must close. */
-        if(g_text_failed || !g_console.borrowed ||
-            !mygames_win32_text_console_suspend(&g_console))
-            mygames_win32_text_console_close(&g_console);
-        if(activate) {ShowWindow(window,SW_SHOW);SetForegroundWindow(window);}
-    }
-    g_switching=0U;
-    g_text_failed=0U;
-    mysmb_win32_build_frame();
-    if(!g_text_mode)InvalidateRect(window,NULL,FALSE);
+    if(mysmb_win32_presenter_toggle(&g_presenter,window,activate))
+        mysmb_win32_redraw_presenter(window);
 }
 
 static void mysmb_win32_snapshot_initialize(void)
@@ -469,7 +426,7 @@ static void mysmb_win32_paint(HWND window)
 }
 static void mysmb_win32_console_input(void *context,const struct mygames_kvm_input_event *event)
 {
-    mysmb_win32_physical_event(&g_console,(HWND)context,event);
+    mysmb_win32_physical_event(&g_presenter.console,(HWND)context,event);
 }
 
 static void mysmb_win32_step(HWND window)
@@ -484,18 +441,16 @@ static void mysmb_win32_step(HWND window)
     unsigned int events;
 
     /* A queued toggle while acquisition was pending targets the same view. */
-    if(g_console_acquisition.thread)g_toggle_request=0U;
+    if(g_presenter.acquisition.thread)g_toggle_request=0U;
     mysmb_win32_console_complete(window);
-    if(g_text_mode && g_text_failed && !g_console_acquisition.thread)
+    if(g_presenter.text_mode && g_presenter.text_failed && !g_presenter.acquisition.thread)
         mysmb_win32_switch_presenter(window,1);
-    for(events=0U;events<64U && g_text_mode &&
-        mygames_win32_text_console_dispatch(&g_console,&g_keyboard,
+    for(events=0U;events<64U && g_presenter.text_mode &&
+        mygames_win32_text_console_dispatch(&g_presenter.console,&g_keyboard,
             mysmb_win32_console_input,window);++events) {}
     if(g_toggle_request) {
         g_toggle_request=0U;
-        if(g_text_mode || g_console.opened)
-            mysmb_win32_switch_presenter(window,1);
-        else mysmb_win32_console_begin(window);
+        mysmb_win32_switch_presenter(window,1);
     }
     decoded.buttons=0U;decoded.buttons2=0U;decoded.requests=0U;
     mysmb_io_control_input(&g_control,&decoded);
@@ -512,7 +467,7 @@ static void mysmb_win32_step(HWND window)
     }
     g_game_started = 1U;
 
-    if (!g_switching && g_focus_pause.focused != 0U && !mysmb_win32_presenter_focused(window)) {
+    if (!g_presenter.switching && g_focus_pause.focused != 0U && !mysmb_win32_presenter_focused(window)) {
         mysmb_win32_release_keys();
         mysmb_win32_focus_pause_lost(&g_focus_pause, g_game_started, &g_game);
     }
@@ -544,7 +499,7 @@ static void mysmb_win32_step(HWND window)
     /* Retain remaining logical-frame debt. The next batch still returns to
      * the message pump after at most four updates;no game ticks are dropped. */
     mysmb_win32_build_frame();
-    if(!g_text_mode)InvalidateRect(window, NULL, FALSE);
+    if(!g_presenter.text_mode)InvalidateRect(window, NULL, FALSE);
 }
 
 static LRESULT CALLBACK mysmb_win32_window_proc(HWND window, UINT message,
@@ -559,7 +514,7 @@ static LRESULT CALLBACK mysmb_win32_window_proc(HWND window, UINT message,
         return 0;
     }
     /* The retained hidden GUI is not the active input device in text mode. */
-    if(g_text_mode && (message==WM_KILLFOCUS || message==WM_SETFOCUS || message==WM_ACTIVATEAPP)) {
+    if(g_presenter.text_mode && (message==WM_KILLFOCUS || message==WM_SETFOCUS || message==WM_ACTIVATEAPP)) {
         g_window_focused=(mygames_kvm_u8)(message==WM_SETFOCUS ||
             (message==WM_ACTIVATEAPP && w_param && GetFocus()==window));
         return 0;
@@ -572,7 +527,7 @@ static LRESULT CALLBACK mysmb_win32_window_proc(HWND window, UINT message,
     }
     if (message == WM_DESTROY) {
         mygames_win32_pcm_session_stop(g_audio_output.session);
-        mygames_win32_text_console_close(&g_console);
+        mysmb_win32_presenter_close(&g_presenter);
         PostQuitMessage(0);
         return 0;
     }
@@ -611,11 +566,8 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command, int sh
         mysmb_win32_window_proc,&g_window_geometry);
     if(!window)return 1;
     if(start_text)mysmb_win32_switch_presenter(window,0);
-    if(g_text_mode) {
-        if(g_console.window_usable) {
-            ShowWindow(g_console.window,show);
-            SetForegroundWindow(g_console.window);
-        }
+    if(g_presenter.text_mode) {
+        mysmb_win32_presenter_show_text(&g_presenter,show);
     } else {
         ShowWindow(window, show);
         UpdateWindow(window);

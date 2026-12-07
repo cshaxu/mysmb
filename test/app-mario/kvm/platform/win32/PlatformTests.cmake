@@ -11,12 +11,12 @@ if(WIN32)
     add_test(NAME mysmb.win32-keyboard-smoke COMMAND mysmb_win32_keyboard_smoke)
 
     add_executable(mysmb_win32_snapshot_binding_smoke
-        ${CMAKE_SOURCE_DIR}/test/app-mario/kvm/platform/win32/win32_snapshot_binding_smoke.c kvm/platform/win32/audio_output.c
+        ${CMAKE_SOURCE_DIR}/test/app-mario/kvm/platform/win32/win32_snapshot_binding_smoke.c kvm/platform/win32/presenter.c kvm/platform/win32/audio_output.c
         kvm/platform/win32/audio_renderer.c kvm/platform/win32/focus_pause.c
         kvm/io/file/snapshot_files.c
         kvm/platform/win32/audio_snapshot.c kvm/platform/win32/audio_snapshot_real.c)
     add_executable(mysmb_win32_text_switch_smoke WIN32
-        ${CMAKE_SOURCE_DIR}/test/app-mario/kvm/platform/win32/win32_text_switch_smoke.c kvm/platform/win32/audio_output.c
+        ${CMAKE_SOURCE_DIR}/test/app-mario/kvm/platform/win32/win32_text_switch_smoke.c kvm/platform/win32/presenter.c kvm/platform/win32/audio_output.c
         kvm/platform/win32/audio_renderer.c kvm/platform/win32/focus_pause.c
         kvm/io/file/snapshot_files.c
          kvm/platform/win32/audio_snapshot.c

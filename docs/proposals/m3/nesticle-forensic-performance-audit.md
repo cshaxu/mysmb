@@ -1643,3 +1643,26 @@ root and snapshot pairs passed. Six profiles passed local packaging,
 the native product self-tests passed, and both 8086 inventories reported
 zero newer instruction candidates. No new DOSBox or Win16 interactive
 route and no frame timing measurement. Zero ROM scope or matches.
+
+## S22 admission - Win32 presenter ownership
+
+Implement the Win32 portion of Q12 after Q07. Move window/console
+presentation transitions to their own module. Keep key transfer, focus
+pause, render and ticking policy in the Mario root. Zero ROM scope.
+
+### S22 P1 closure
+
+The Mario presenter module owns console handles, pending acquisition,
+completion, visibility, suspension and close. The main loop retains key
+transfer, focus pause, video composition and choice of when to redraw.
+The sweep covered inherited startup, owned asynchronous allocation,
+borrowed resume, failed presentation recovery, and teardown. The existing
+root inclusion fixtures link the same presenter as the shipped product.
+The main source drops 48 lines, offset by 87 source and header lines.
+
+Both resource-free suites passed 289/289. The x86 and x64 private desktops
+passed both console ownership modes, maximized-parent restore, repeated
+Tab, focus handling, recovery, snapshots, and interactive CMD exit. The
+native product self-tests, both 8086 inventories and six-profile local
+packaging also passed. No fresh RDP or legacy interactive test was run.
+Zero ROM scope or new matches. Other Q12 module boundaries remain open.

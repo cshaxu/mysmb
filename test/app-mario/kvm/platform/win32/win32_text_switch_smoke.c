@@ -39,7 +39,7 @@ static int read_key(struct mygames_win32_input *keys,struct mygames_kvm_input_ev
     unsigned int remaining=64U;
     key->kind=0U;
     while(remaining-- &&
-        mygames_win32_text_console_dispatch(&g_console,keys,capture_key,key))
+        mygames_win32_text_console_dispatch(&g_presenter.console,keys,capture_key,key))
         if(key->kind)return 1;
     return 0;
 }
@@ -73,11 +73,11 @@ static int console_restore_route(void)
     COORD size,origin={0,0};
     SMALL_RECT view;
     unsigned int cycle,phase,i,attempt,rows,cells;
-    HWND host=g_console.window;
-    rows=g_console.rows;cells=80U*rows;
+    HWND host=g_presenter.console.window;
+    rows=g_presenter.console.rows;cells=80U*rows;
     size.X=80;size.Y=(SHORT)rows;
     ZeroMemory(&font,sizeof(font));font.cbSize=sizeof(font);
-    if(!GetCurrentConsoleFontEx(g_console.output,FALSE,&font))return 110;
+    if(!GetCurrentConsoleFontEx(g_presenter.console.output,FALSE,&font))return 110;
     for(cycle=0;cycle<3;++cycle) {
         for(phase=0;phase<2;++phase) {
             /* Same WM_SYSCOMMAND as title-bar maximize/Restore buttons. */
@@ -95,16 +95,16 @@ static int console_restore_route(void)
              * rendering until every cell converges,with a one-second bound. */
             for(attempt=0;attempt<40;++attempt) {
                 mysmb_win32_build_frame();
-                if(!g_text_mode || g_text_failed || host!=g_console.window)return 113;
-                if(!GetConsoleScreenBufferInfo(g_console.output,&info))return 114;
+                if(!g_presenter.text_mode || g_presenter.text_failed || host!=g_presenter.console.window)return 113;
+                if(!GetConsoleScreenBufferInfo(g_presenter.console.output,&info))return 114;
                 view.Left=view.Top=0;view.Right=79;view.Bottom=(SHORT)(rows-1U);
-                if(!ReadConsoleOutputW(g_console.output,readback,size,origin,&view))return 117;
+                if(!ReadConsoleOutputW(g_presenter.console.output,readback,size,origin,&view))return 117;
                 /* Console API cell readback is the indexed projection's
                  * contract. A VT host may accept and display SGR while not
                  * decoding it into readable CHAR_INFO cells. Exact VT bytes
                  * have a separate owner-local encoder test; this route owns
                  * geometry and session continuity. */
-                if(g_console.vt_output) {
+                if(g_presenter.console.vt_output) {
                     /* A terminal owns its restored viewport. VT output clips
                      * to that valid view; only lifecycle continuity is ours. */
                     if(info.dwSize.X>0 && info.dwSize.Y>0 &&
@@ -119,11 +119,11 @@ static int console_restore_route(void)
                 Sleep(25U);
             }
             if(attempt==40)return 118;
-            if(!g_console.vt_output && phase && (info.dwSize.X!=80 || info.dwSize.Y!=(SHORT)rows ||
+            if(!g_presenter.console.vt_output && phase && (info.dwSize.X!=80 || info.dwSize.Y!=(SHORT)rows ||
                 info.srWindow.Left!=0 || info.srWindow.Top!=0 ||
                 info.srWindow.Right!=79 || info.srWindow.Bottom!=(SHORT)(rows-1U)))return 115;
             ZeroMemory(&after,sizeof(after));after.cbSize=sizeof(after);
-            if(!GetCurrentConsoleFontEx(g_console.output,FALSE,&after) ||
+            if(!GetCurrentConsoleFontEx(g_presenter.console.output,FALSE,&after) ||
                 font.dwFontSize.X!=after.dwFontSize.X ||
                 font.dwFontSize.Y!=after.dwFontSize.Y)return 116;
         }
@@ -255,7 +255,7 @@ static void input_only_step(HWND window)
     {
         DWORD deadline=GetTickCount()+8000U;
         MSG message;
-        while(g_console_acquisition.thread && (LONG)(GetTickCount()-deadline)<0L) {
+        while(g_presenter.acquisition.thread && (LONG)(GetTickCount()-deadline)<0L) {
             while(PeekMessage(&message,NULL,0U,0U,PM_REMOVE)) {
                 TranslateMessage(&message);DispatchMessage(&message);
             }
@@ -272,7 +272,7 @@ static int input_record(WORD key,WORD scan,int down)
     event.Event.KeyEvent.wVirtualScanCode=scan;
     event.Event.KeyEvent.bKeyDown=down?TRUE:FALSE;
     event.Event.KeyEvent.wRepeatCount=1U;
-    return WriteConsoleInputA(g_console.input,&event,1U,&written) && written==1U;
+    return WriteConsoleInputA(g_presenter.console.input,&event,1U,&written) && written==1U;
 }
 static int event_input_route(HWND window)
 {
@@ -313,17 +313,17 @@ static int event_input_route(HWND window)
     owned_focus=window;SendMessage(window,WM_SETFOCUS,0U,0L);
     SendMessage(window,WM_KEYDOWN,VK_TAB,0);
     input_only_step(window);
-    if(!g_text_mode)return 57;
+    if(!g_presenter.text_mode)return 57;
     {
         struct mysmb_win32_focus_pause before=g_focus_pause;
         SendMessage(window,WM_KILLFOCUS,0,0);
         if(memcmp(&before,&g_focus_pause,sizeof(before)))return 97;
     }
-    ShowWindow(g_console.window,SW_HIDE);owned_focus=g_console.window;
-    FlushConsoleInputBuffer(g_console.input);
+    ShowWindow(g_presenter.console.window,SW_HIDE);owned_focus=g_presenter.console.window;
+    FlushConsoleInputBuffer(g_presenter.console.input);
     if(!input_record(VK_TAB,0U,1))return 58;
     input_only_step(window);
-    if(!g_text_mode || g_toggle_request)return 59;
+    if(!g_presenter.text_mode || g_toggle_request)return 59;
     for(i=0U;i<sizeof(keys)/sizeof(keys[0]);++i) {
         if(!input_record(keys[i],0U,1))return 60;
         input_only_step(window);
@@ -347,25 +347,25 @@ static int event_input_route(HWND window)
     input_only_step(window);(void)mysmb_win32_poll_keys();
     ZeroMemory(&focus,sizeof(focus));focus.EventType=FOCUS_EVENT;
     focus.Event.FocusEvent.bSetFocus=FALSE;
-    if(!WriteConsoleInputA(g_console.input,&focus,1U,&written) || written!=1U)return 69;
+    if(!WriteConsoleInputA(g_presenter.console.input,&focus,1U,&written) || written!=1U)return 69;
     input_only_step(window);
-    if(mysmb_win32_poll_keys() || g_console.focused)return 70;
+    if(mysmb_win32_poll_keys() || g_presenter.console.focused)return 70;
     /* A character-only remote record needs neither a VK nor a focus gain. */
     {
         INPUT_RECORD character;
         ZeroMemory(&character,sizeof(character));character.EventType=KEY_EVENT;
         character.Event.KeyEvent.bKeyDown=TRUE;
         character.Event.KeyEvent.uChar.UnicodeChar=L'w';
-        if(!WriteConsoleInputW(g_console.input,&character,1U,&written) || written!=1U)return 87;
+        if(!WriteConsoleInputW(g_presenter.console.input,&character,1U,&written) || written!=1U)return 87;
         input_only_step(window);
-        if(!g_console.focused || mysmb_win32_buttons_from_keys(mysmb_win32_poll_keys())!=MYSMB_BUTTON_UP)return 88;
+        if(!g_presenter.console.focused || mysmb_win32_buttons_from_keys(mysmb_win32_poll_keys())!=MYSMB_BUTTON_UP)return 88;
         character.Event.KeyEvent.bKeyDown=FALSE;
-        if(!WriteConsoleInputW(g_console.input,&character,1U,&written) || written!=1U)return 89;
+        if(!WriteConsoleInputW(g_presenter.console.input,&character,1U,&written) || written!=1U)return 89;
         input_only_step(window);if(mysmb_win32_poll_keys())return 90;
     }
     if(!input_record(VK_TAB,0U,0) || !input_record(VK_TAB,0U,1))return 71;
     input_only_step(window);owned_focus=window;
-    if(g_text_mode || async_calls)return 72;
+    if(g_presenter.text_mode || async_calls)return 72;
     SendMessage(window,WM_KEYUP,VK_TAB,0L);
     mysmb_win32_release_keys();
     return 0;
@@ -377,7 +377,7 @@ static int console_shortcut(HWND window,WORD key,unsigned char down)
     DWORD written;
     ZeroMemory(&record,sizeof(record));record.EventType=KEY_EVENT;
     record.Event.KeyEvent.wVirtualKeyCode=key;record.Event.KeyEvent.bKeyDown=down?TRUE:FALSE;
-    if(!WriteConsoleInputA(g_console.input,&record,1U,&written) || written!=1U)return 0;
+    if(!WriteConsoleInputA(g_presenter.console.input,&record,1U,&written) || written!=1U)return 0;
     if(!read_key(&g_keyboard,&event) ||
         event.physical_code!=mygames_kvm_windows_key(key,0U) || event.down!=down)return 0;
     mysmb_win32_physical_event(0,window,&event);
@@ -415,8 +415,8 @@ static int text_snapshot_route(HWND window,const char *directory)
     if(i==1200U)return 31;
     g_game_started=1U;
     mysmb_win32_switch_presenter(window,0);
-    if(!g_text_mode)return 32;
-    ShowWindow(g_console.window,SW_HIDE);owned_focus=g_console.window;
+    if(!g_presenter.text_mode)return 32;
+    ShowWindow(g_presenter.console.window,SW_HIDE);owned_focus=g_presenter.console.window;
     expected_text=g_text_frame;
     /* An optional console loss hint clears held state and reaches auto-pause.
      * Valid subsequent key records must work even without a gain hint. */
@@ -426,8 +426,8 @@ static int text_snapshot_route(HWND window,const char *directory)
         DWORD written;
         ZeroMemory(&loss,sizeof(loss));loss.EventType=FOCUS_EVENT;
         loss.Event.FocusEvent.bSetFocus=FALSE;
-        FlushConsoleInputBuffer(g_console.input);
-        if(!WriteConsoleInputA(g_console.input,&loss,1U,&written) || written!=1U)return 85;
+        FlushConsoleInputBuffer(g_presenter.console.input);
+        if(!WriteConsoleInputA(g_presenter.console.input,&loss,1U,&written) || written!=1U)return 85;
     }
     QueryPerformanceCounter(&now);
     g_last_tick.QuadPart=now.QuadPart-g_frequency.QuadPart/60;
@@ -437,13 +437,13 @@ static int text_snapshot_route(HWND window,const char *directory)
         !mysmb_win32_audio_capture(&g_audio_output.renderer,
             expected_snapshot.payload+MYSMB_SNAPSHOT_CORE_BYTES))return 31;
     saved_audio=g_audio_output;expected_text=g_text_frame;
-    owned_focus=g_console.window;
+    owned_focus=g_presenter.console.window;
     if(!console_shortcut(window,'P',1U))return 34;
     mysmb_win32_snapshot_request(window);
     if(!console_shortcut(window,'P',0U))return 35;
     if(!console_shortcut(window,'O',1U) ||
         !mysmb_win32_snapshot_request(window))return 36;
-    if(!g_text_mode || !g_console.opened || g_text_failed ||
+    if(!g_presenter.text_mode || !g_presenter.console.opened || g_presenter.text_failed ||
         !mysmb_game_is_paused(&g_game))return 37;
     if(!mysmb_game_snapshot_capture(&g_game,&restored_snapshot,g_snapshot_fingerprint) ||
         !mysmb_win32_audio_capture(&g_audio_output.renderer,
@@ -527,7 +527,7 @@ static int mysmb_fixture_run(HINSTANCE instance,HINSTANCE previous,LPSTR command
         result=event_input_route(window);if(result)return result;
         for(i=0U;i<3U;++i) {
             mysmb_win32_switch_presenter(window,0);
-            if(!g_text_mode || !g_console.borrowed) {
+            if(!g_presenter.text_mode || !g_presenter.console.borrowed) {
                 char cwd[MAX_PATH];
                 DWORD count,ids[64],error=GetLastError();
                 FILE *file;
@@ -536,15 +536,15 @@ static int mysmb_fixture_run(HINSTANCE instance,HINSTANCE previous,LPSTR command
                     file=fopen("state-80.log","w");
                     if(file) {
                         fprintf(file,"cycle=%u text=%u borrowed=%u opened=%u thread=%d error=%lu processes=%lu\n",
-                            i,g_text_mode,g_console.borrowed,g_console.opened,
-                            g_console_acquisition.thread!=NULL,(unsigned long)error,(unsigned long)count);
+                            i,g_presenter.text_mode,g_presenter.console.borrowed,g_presenter.console.opened,
+                            g_presenter.acquisition.thread!=NULL,(unsigned long)error,(unsigned long)count);
                         fclose(file);
                     }
                 }
                 return 80;
             }
-            if(parent && parent!=g_console.window)return 81;
-            parent=g_console.window;owned_focus=parent;
+            if(parent && parent!=g_presenter.console.window)return 81;
+            parent=g_presenter.console.window;owned_focus=parent;
             result=console_restore_route();if(result)return result;
             if(memcmp(&saved_game,&g_game,sizeof(g_game)) ||
                 memcmp(&saved_audio,&g_audio_output,sizeof(saved_audio)) ||
@@ -552,12 +552,12 @@ static int mysmb_fixture_run(HINSTANCE instance,HINSTANCE previous,LPSTR command
             mysmb_win32_shortcut(window,VK_TAB,0U);
             mysmb_win32_shortcut(window,VK_TAB,1U);
             input_only_step(window);owned_focus=window;
-            if(g_text_mode || !g_console.opened || !g_console.suspended ||
-                !g_console.borrowed)return 83;
+            if(g_presenter.text_mode || !g_presenter.console.opened || !g_presenter.console.suspended ||
+                !g_presenter.console.borrowed)return 83;
             size.X=80;size.Y=25;origin.X=origin.Y=0;
             view.Left=view.Top=0;view.Right=79;view.Bottom=24;
             memset(cells,0xcc,sizeof(cells));
-            if(!ReadConsoleOutputW(g_console.output,cells,size,origin,&view))return 135;
+            if(!ReadConsoleOutputW(g_presenter.console.output,cells,size,origin,&view))return 135;
             /* ReadConsoleOutput returns the actual intersecting rectangle.
              * A narrow host leaves the rest of the destination untouched. */
             if(view.Right<view.Left || view.Bottom<view.Top)return 135;
@@ -570,8 +570,8 @@ static int mysmb_fixture_run(HINSTANCE instance,HINSTANCE previous,LPSTR command
                     }
             }
             if(!retained_input) {
-                retained_input=g_console.input;retained_output=g_console.output;
-            } else if(retained_input!=g_console.input || retained_output!=g_console.output)return 133;
+                retained_input=g_presenter.console.input;retained_output=g_presenter.console.output;
+            } else if(retained_input!=g_presenter.console.input || retained_output!=g_presenter.console.output)return 133;
             {
                 RECT resized;
                 SetWindowPos(window,NULL,0,0,672,633,SWP_NOMOVE|SWP_NOZORDER|SWP_NOACTIVATE);
@@ -590,83 +590,83 @@ static int mysmb_fixture_run(HINSTANCE instance,HINSTANCE previous,LPSTR command
     mysmb_win32_shortcut(window,VK_TAB,1U);
     if(g_toggle_request!=MYSMB_IO_REQUEST_TOGGLE)return 3;
     g_toggle_request=0U;mysmb_win32_switch_presenter(window,0);
-    if(!g_text_mode || !g_console.opened)return 4000+(int)GetLastError();
-    console_rows=g_console.rows;console_cells=80U*console_rows;
+    if(!g_presenter.text_mode || !g_presenter.console.opened)return 4000+(int)GetLastError();
+    console_rows=g_presenter.console.rows;console_cells=80U*console_rows;
     {
         char title[80];
         if(GetConsoleTitleA(title,sizeof(title))!=5U || strcmp(title,"MySMB"))return 51;
     }
-    ShowWindow(g_console.window,SW_HIDE);
-    owned_focus=g_console.window;
+    ShowWindow(g_presenter.console.window,SW_HIDE);
+    owned_focus=g_presenter.console.window;
     if(memcmp(&saved_game,&g_game,sizeof(g_game)) ||
         memcmp(&saved_audio,&g_audio_output,sizeof(g_audio_output)) ||
         g_focus_pause.pending!=0U)return 5;
-    if(!GetConsoleScreenBufferInfo(g_console.output,&info))return 6;
-    if(g_console.vt_output) {
+    if(!GetConsoleScreenBufferInfo(g_presenter.console.output,&info))return 6;
+    if(g_presenter.console.vt_output) {
         if(info.dwSize.X<=0 || info.dwSize.Y<=0 ||
             info.srWindow.Right<info.srWindow.Left ||
             info.srWindow.Bottom<info.srWindow.Top)return 6;
     } else if(info.dwSize.X!=80 || info.dwSize.Y!=(SHORT)console_rows ||
         info.srWindow.Right-info.srWindow.Left+1!=80 ||
         info.srWindow.Bottom-info.srWindow.Top+1!=(SHORT)console_rows)return 6;
-    if(!GetConsoleMode(g_console.input,&mode) ||
+    if(!GetConsoleMode(g_presenter.console.input,&mode) ||
         (mode&(ENABLE_VIRTUAL_TERMINAL_INPUT|ENABLE_LINE_INPUT|
             ENABLE_ECHO_INPUT|ENABLE_PROCESSED_INPUT|ENABLE_QUICK_EDIT_MODE)))return 46;
-    close_state=GetMenuState(GetSystemMenu(g_console.window,FALSE),SC_CLOSE,MF_BYCOMMAND);
+    close_state=GetMenuState(GetSystemMenu(g_presenter.console.window,FALSE),SC_CLOSE,MF_BYCOMMAND);
     /* Some terminal hosts expose no classic system menu. Where that optional
      * decoration exists, its Close command must remain enabled. */
     if(close_state!=(UINT)-1 && (close_state&(MF_DISABLED|MF_GRAYED)))return 45;
-    if(!g_console.vt_output) {
+    if(!g_presenter.console.vt_output) {
         ZeroMemory(&color_info,sizeof(color_info));color_info.cbSize=sizeof(color_info);
-        if(!GetConsoleScreenBufferInfoEx(g_console.output,&color_info))return 43;
+        if(!GetConsoleScreenBufferInfoEx(g_presenter.console.output,&color_info))return 43;
         for(i=0U;i<16U;++i) {
             rgb=mygames_kvm_color_text_rgb((mygames_kvm_u8)i);
             if(color_info.ColorTable[i]!=RGB((rgb>>16U)&255UL,(rgb>>8U)&255UL,rgb&255UL))return 44;
         }
     }
-    if(!g_console.vt_output) {
+    if(!g_presenter.console.vt_output) {
         size.X=80;size.Y=(SHORT)console_rows;origin.X=origin.Y=0;
         view.Left=view.Top=0;view.Right=79;view.Bottom=(SHORT)(console_rows-1U);
-        if(!ReadConsoleOutputW(g_console.output,cells,size,origin,&view))return 7;
+        if(!ReadConsoleOutputW(g_presenter.console.output,cells,size,origin,&view))return 7;
         for(i=0U;i<console_cells;++i)
             if(!console_frame_cell_matches(cells,i,&g_text_frame,1U))return 8;
     }
     glyph_frame=g_text_frame;
     for(i=0U;i<16U;++i)glyph_frame.cells[i].character=glyph_ids[i];
     {
-        HANDLE input=g_console.input;
+        HANDLE input=g_presenter.console.input;
         int accepted;
-        g_console.input=INVALID_HANDLE_VALUE;
-        accepted=mysmb_win32_present_text(&g_console,&glyph_frame);
-        g_console.input=input;
+        g_presenter.console.input=INVALID_HANDLE_VALUE;
+        accepted=mysmb_win32_present_text(&g_presenter.console,&glyph_frame);
+        g_presenter.console.input=input;
         if(accepted)return 132;
     }
-    if(!mysmb_win32_present_text(&g_console,&glyph_frame))return 46;
-    if(!g_console.vt_output) {
+    if(!mysmb_win32_present_text(&g_presenter.console,&glyph_frame))return 46;
+    if(!g_presenter.console.vt_output) {
         view.Left=view.Top=0;view.Right=79;view.Bottom=(SHORT)(console_rows-1U);
-        if(!ReadConsoleOutputW(g_console.output,cells,size,origin,&view))return 47;
+        if(!ReadConsoleOutputW(g_presenter.console.output,cells,size,origin,&view))return 47;
         for(i=0U;i<16U;++i)
             if(cells[i].Char.UnicodeChar!=glyph_unicode[i])return 48;
     }
     glyph_frame.cells[0].character=0x80U;
-    if(!mysmb_win32_present_text(&g_console,&glyph_frame))return 49;
-    if(!mysmb_win32_present_text(&g_console,&g_text_frame))return 50;
+    if(!mysmb_win32_present_text(&g_presenter.console,&glyph_frame))return 49;
+    if(!mysmb_win32_present_text(&g_presenter.console,&g_text_frame))return 50;
     result=console_restore_route();if(result)return result;
     /* Real owned console input,including a held repeat and physical break. */
-    FlushConsoleInputBuffer(g_console.input);
+    FlushConsoleInputBuffer(g_presenter.console.input);
     ZeroMemory(&event,sizeof(event));event.EventType=KEY_EVENT;
     event.Event.KeyEvent.wVirtualKeyCode=VK_TAB;
     event.Event.KeyEvent.bKeyDown=TRUE;
-    if(!WriteConsoleInputA(g_console.input,&event,1U,&written) || written!=1U)return 9;
+    if(!WriteConsoleInputA(g_presenter.console.input,&event,1U,&written) || written!=1U)return 9;
     if(!injected_key(VK_TAB,1U,&key,&pressed))return 10;
     mysmb_win32_shortcut(window,key,pressed);
     if(g_toggle_request)return 11;
     event.Event.KeyEvent.bKeyDown=FALSE;
-    WriteConsoleInputA(g_console.input,&event,1U,&written);
+    WriteConsoleInputA(g_presenter.console.input,&event,1U,&written);
     if(!injected_key(VK_TAB,0U,&key,&pressed))return 12;
     mysmb_win32_shortcut(window,key,pressed);
     event.Event.KeyEvent.bKeyDown=TRUE;
-    WriteConsoleInputA(g_console.input,&event,1U,&written);
+    WriteConsoleInputA(g_presenter.console.input,&event,1U,&written);
     if(!injected_key(VK_TAB,1U,&key,&pressed))return 13;
     mysmb_win32_shortcut(window,key,pressed);
     if(g_toggle_request!=MYSMB_IO_REQUEST_TOGGLE)return 14;
@@ -675,9 +675,9 @@ static int mysmb_fixture_run(HINSTANCE instance,HINSTANCE previous,LPSTR command
     mysmb_win32_shortcut(window,'P',0U);g_snapshot_requests=0U;
     mysmb_win32_shortcut(window,'O',1U);
     if(g_snapshot_requests!=MYSMB_IO_REQUEST_LOAD)return 16;
-    owned_console_window=g_console.window;
+    owned_console_window=g_presenter.console.window;
     g_toggle_request=0U;mysmb_win32_switch_presenter(window,0);owned_focus=window;
-    if(g_text_mode || g_console.opened || g_focus_pause.pending ||
+    if(g_presenter.text_mode || g_presenter.console.opened || g_focus_pause.pending ||
         memcmp(&saved_game,&g_game,sizeof(g_game)) ||
         memcmp(&saved_audio,&g_audio_output,sizeof(g_audio_output)) ||
         memcmp(saved_pixels,g_pixels,sizeof(g_pixels)))return 17;
@@ -686,35 +686,35 @@ static int mysmb_fixture_run(HINSTANCE instance,HINSTANCE previous,LPSTR command
     for(i=0U;i<20U && IsWindow(owned_console_window);++i)Sleep(10U);
     if(IsWindow(owned_console_window))return 134;
     mysmb_win32_switch_presenter(window,0);
-    if(!g_text_mode || !g_console.opened || g_console.borrowed)return 18;
+    if(!g_presenter.text_mode || !g_presenter.console.opened || g_presenter.console.borrowed)return 18;
     mysmb_win32_switch_presenter(window,0);
-    if(g_text_mode || g_console.opened)return 19;
+    if(g_presenter.text_mode || g_presenter.console.opened)return 19;
     mysmb_win32_switch_presenter(window,0);
-    if(!g_text_mode)return 20;
+    if(!g_presenter.text_mode)return 20;
     {
         char title[80];
         if(GetConsoleTitleA(title,sizeof(title))!=5U || strcmp(title,"MySMB"))return 52;
     }
-    ShowWindow(g_console.window,SW_HIDE);
+    ShowWindow(g_presenter.console.window,SW_HIDE);
     view.Left=view.Top=view.Right=view.Bottom=0;
     size.X=79;size.Y=(SHORT)(console_rows-1U);
-    if(!SetConsoleWindowInfo(g_console.output,TRUE,&view) ||
-        !SetConsoleScreenBufferSize(g_console.output,size))return 21;
+    if(!SetConsoleWindowInfo(g_presenter.console.output,TRUE,&view) ||
+        !SetConsoleScreenBufferSize(g_presenter.console.output,size))return 21;
     mysmb_win32_build_frame();
-    if(g_text_failed || !g_text_mode)return 22;
-    if(!GetConsoleScreenBufferInfo(g_console.output,&info))return 23;
-    if(g_console.vt_output) {
+    if(g_presenter.text_failed || !g_presenter.text_mode)return 22;
+    if(!GetConsoleScreenBufferInfo(g_presenter.console.output,&info))return 23;
+    if(g_presenter.console.vt_output) {
         if(info.dwSize.X<=0 || info.dwSize.Y<=0 ||
             info.srWindow.Right<info.srWindow.Left ||
             info.srWindow.Bottom<info.srWindow.Top)return 23;
     } else if(info.dwSize.X!=80 || info.dwSize.Y!=(SHORT)console_rows ||
         info.srWindow.Right!=79 || info.srWindow.Bottom!=(SHORT)(console_rows-1U))return 23;
-    input_only_step(window);if(!g_text_mode || g_text_failed)return 24;
+    input_only_step(window);if(!g_presenter.text_mode || g_presenter.text_failed)return 24;
     if(!FreeConsole())return 25;
     mysmb_win32_build_frame();
-    if(!g_text_failed)return 26;
+    if(!g_presenter.text_failed)return 26;
     mysmb_win32_switch_presenter(window,0);
-    if(g_text_mode || g_console.opened ||
+    if(g_presenter.text_mode || g_presenter.console.opened ||
         memcmp(&saved_game,&g_game,sizeof(g_game)) ||
         memcmp(&saved_audio,&g_audio_output,sizeof(g_audio_output)) ||
         memcmp(saved_pixels,g_pixels,sizeof(g_pixels)))return 27;
