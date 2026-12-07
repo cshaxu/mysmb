@@ -1287,3 +1287,22 @@ deliberately nonzero actual-child results and successful native setup
 checks. Six corrupt captures were rejected. Historical traces were not
 used. No configured test, product or ROM credit changed. Remaining
 baseline: 10 Python scripts.
+
+## S56 admission
+
+Migrate jumpspring, hammer and misc lifetime using the existing snapshot
+reader. Preserve original tables, one-way hammer control, scroll carry
+and process results in private synthetic comparisons. Zero ROM scope.
+
+### S56 P1 closure
+
+Use `node test/app-mario/core/verify_misc_actor_snapshots.js` with
+jumpspring, hammer-chain or misc-lifetime, followed by the former inputs.
+The three route cohorts retain exact tables, observed snapshot bytes,
+source branch outcomes, scroll carries, child counts and production
+differences per native width.
+
+Both implementations produced the same structured output and messages
+on 137 synthetic routes and rejected all three malformed captures.
+No old game execution, configured test or product changed. Remaining
+baseline: 7 Python scripts.

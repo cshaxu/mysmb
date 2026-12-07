@@ -2942,6 +2942,7 @@ claim the whole slice was completed. Future IDs are added here on admission.
 | M3 T48 S53 | 0 | 0 | dos16-isa-benchmark-migration; [record](../../docs/proposals/m3/script-toolchain-migration.md) |
 | M3 T48 S54 | 0 | 0 | dispatcher-and-scroll-verifier-migration; [record](../../docs/proposals/m3/script-toolchain-migration.md) |
 | M3 T48 S55 | 0 | 0 | collectible-snapshot-migration; [record](../../docs/proposals/m3/script-toolchain-migration.md) |
+| M3 T48 S56 | 0 | 0 | misc-object-snapshot-migration; [record](../../docs/proposals/m3/script-toolchain-migration.md) |
 | M3 T5 | 0 | - | [record](../../docs/history/M3-T4-vga-indexed-frame.md); [record](../../docs/history/M3-T5-dos16-composition-root.md); S not recorded |
 | M3 T6 | 0 | - | [record](../../docs/history/M3-T5-dos16-composition-root.md); [record](../../docs/history/M3-T6-opennt-mz-link.md); S not recorded |
 | M3 T7 | 0 | - | [record](../../docs/history/M3-T6-opennt-mz-link.md); [record](../../docs/history/M3-T7-dos-hardware-hooks.md); S not recorded |
@@ -4282,3 +4283,4 @@ are not reconstructed as historical promises. Exact scope arrays are in JSON.
 | M3 T48 S53 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/script-toolchain-migration.md) |
 | M3 T48 S54 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/script-toolchain-migration.md) |
 | M3 T48 S55 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/script-toolchain-migration.md) |
+| M3 T48 S56 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/script-toolchain-migration.md) |

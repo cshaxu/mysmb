@@ -597,7 +597,7 @@ and unobserved frame outputs are byte-identical; observed/coverage root snapshot
 also agree. Reproduce misc_lifetime_fixture.h cases 0-41, one frame, warmup one,
 zero buttons, --fixture=t36-misc=N, --misc-lifetime-snapshot and --control-children;
 repeat with --pc-coverage and without observers. Both modes of
-misc_lifetime_snapshot_check.c and verify_misc_lifetime_snapshots.py check
+misc_lifetime_snapshot_check.c and `node test/app-mario/core/verify_misc_actor_snapshots.js misc-lifetime` check
 the declared node/branch/child/carry contracts without masking differences.
 
 Independent native tests pass 13,825 cases per width: every byte state, all

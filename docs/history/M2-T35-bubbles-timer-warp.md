@@ -317,7 +317,7 @@ Reproduce jumpspring_core_fixture.h cases 0..31 using one frame, warmup one,
 --fixture=t35-jumpspring=N, --jumpspring-snapshot and --control-children.
 Serial input is 1 when (N / 5) bit zero is set, otherwise zero. Repeat with
 --pc-coverage and without observation. Compile jumpspring_snapshot_check.c
-with/without MYSMB_CALLER_CHECK and run verify_jumpspring_snapshots.py against
+with/without MYSMB_CALLER_CHECK and run `node test/app-mario/core/verify_misc_actor_snapshots.js jumpspring` against
 the contained batch and owner ROM. Original t30-spring fixtures are preserved.
 
 Independent focused tests pass 480 combinations per width, all six slots,

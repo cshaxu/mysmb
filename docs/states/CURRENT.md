@@ -1,16 +1,16 @@
 # Project Status
 
-## M3 T48 S55 Packet
+## M3 T48 S56 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T48 S55, implementation closed. |
+| Identifier Mode | Continuation M3 T48 S56, implementation closed. |
 | Admission And Approval | Owner directly commissions repository-wide script cleanup and migration. |
-| Objective | Migrate six collectible and score/HUD snapshot tools. |
+| Objective | Migrate jumpspring, hammer and misc lifetime snapshot verifiers. |
 | Non-goals | Preserve live tests, manual operating tools and applicable ROM evidence. |
-| Reference Baseline | bfe18e69. |
-| Candidate Proposal | [S55 admission](../proposals/m3/script-toolchain-migration.md#s55-admission). |
-| Files And ABI Surface | Vine setup and actor, coin allocation, score/HUD and power-up initialization and actor. |
+| Reference Baseline | 05fa10dd. |
+| Candidate Proposal | [S56 admission](../proposals/m3/script-toolchain-migration.md#s56-admission). |
+| Files And ABI Surface | Misc-object native diagnostics and scoped witnesses. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
 | Verification | Verify generated fixtures against the old tools and validate required recorder predicates. |
 | Expected Markers | Zero ROM scope and credit. Retained 1991/1992 nodes and 4260/4261 edges. |
