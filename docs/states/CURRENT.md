@@ -1,23 +1,23 @@
 # Project Status
 
-## M3 T48 S8 Packet
+## M3 T48 S9 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T48 S8, implementation closed. |
+| Identifier Mode | Continuation M3 T48 S9, implementation closed. |
 | Admission And Approval | Owner directly commissions repository-wide script cleanup and migration. |
-| Objective | Migrate the Mine OpenNT DOS and Windows driver to CMake. |
+| Objective | Consolidate the three reference recorder and probe build wrappers into one CMake project. |
 | Non-goals | Preserve live tests, manual operating tools and applicable ROM evidence. |
-| Reference Baseline | b2d99bd8. |
-| Candidate Proposal | [S8 admission](../proposals/m3/script-toolchain-migration.md#s8-admission). |
-| Files And ABI Surface | Mine16 driver and its documented invocation. |
+| Reference Baseline | bd7bf975. |
+| Candidate Proposal | [S9 admission](../proposals/m3/script-toolchain-migration.md#s9-admission). |
+| Files And ABI Surface | Reference build wrappers, their invariant target names and documented invocation. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
-| Verification | Actual compile and link for Mine DOS and Win16 and binary binding. |
+| Verification | Configure and build the three default probes against the local read-only MyNES source. |
 | Expected Markers | Zero ROM scope and credit. Retained 1991/1992 nodes and 4260/4261 edges. |
-| Asset Needs | Tracked sources and existing local configuration. No new ROM material. |
+| Asset Needs | Existing read-only MyNES sibling source; no ROM data or reference execution. |
 | Reporting Requirements | State each removed script, evidence of retirement, and exact remaining count. |
 | Stop Conditions | A live consumer or unique reproducible contract lacks a successor. |
-| Exit Criteria | Preserve source list, compiler flags, grouping, stub binding and failures. |
+| Exit Criteria | Preserve reference compile flags, library graph and optional custom probe target. |
 | Original Owner Request | Audit every PowerShell and Python script. Delete obsolete scripts first. For retained scripts prefer CMD, then CMake, then JavaScript. |
 | Similar-Issue Sweep | All tracked PowerShell and Python, CMake commands, imports, and current documentation. |
 

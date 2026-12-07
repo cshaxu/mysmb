@@ -64,12 +64,15 @@ not valid M2 gameplay output and cannot satisfy the snapshot contract.
 ## T9 Remaining Work
 
 1. Use `tools/reference_frame_recorder.c` through the isolated
-   `Build-ReferenceFrameRecorder.ps1` build to record reference frames at
+   `mysmb_reference_frame_recorder` target from `tools/reference-build` to
+   record reference frames at
    ROM `$8181`, immediately before the NMI `RTI`. Its `MSFR` v1 raw record is
    eight magic/version bytes and a 32-bit requested-frame count, followed by
    a 32-bit PPU frame sequence, 2048-byte CPU RAM, 2048-byte CIRAM, 32-byte
    palette, 256-byte OAM, PPU control/mask/name-table/scroll bytes, and a
    16-bit PPU address for each sample. This is 4,395 bytes per sample.
+   Configure with `cmake -S tools/reference-build -B build/reference -DNnesSourceDirectory=<checkout>`
+   and build with `cmake --build build/reference --target mysmb_reference_frame_recorder`.
 2. A recorder invocation is limited to 600 NMI-return samples (2,637,012
    bytes including header) and 131,072 exact instruction steps per requested
    sample. This is the same maximum instruction work as the former 512

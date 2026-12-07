@@ -247,3 +247,31 @@ documentation identifies the optional toolchain location. Both widths
 passed Mine's three configured tests and the MZ binder test. No game
 source or published product change. Remaining baseline: 136 scripts,
 20 PowerShell and 116 Python.
+
+## S9 admission
+
+Consolidate the three reference build wrappers into one CMake project
+with independent targets and an optional custom probe target. The local
+MyNES source remains read-only and build products remain under build.
+Verify ordinary target builds without loading ROMs or awarding any
+reference-equivalence credit.
+
+The local reference input is the MIT-licensed NXVM/MyNES revision
+`e8106c056`, which retains the driver and common build graph required
+by the existing probes. Export the required trees only under ignored
+`build/` for compilation. The current sibling branch uses a different
+driver layout. No sibling source is added to or published from MySMB.
+
+### S9 P1 closure
+
+One CMake project replaces the three overlapping PowerShell wrappers.
+It retains each target name, the reference library graph and an optional
+custom source/target. The recorder's 102 fixture includes now reach
+their current mirrored test owners; only include paths changed.
+
+Three default targets and one custom target linked successfully against
+the private local MyNES export. The custom probe matched its default
+equivalent byte for byte. All four rejected a missing-argument launch
+with code 64 without loading ROMs. No snapshots, native product changes
+or ROM conformance credit. Remaining baseline: 133 PowerShell/Python
+scripts (17 PowerShell, 116 Python).
