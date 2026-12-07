@@ -505,7 +505,7 @@ Reproduce with CMake mysmb_block_head_smoke, mysmb_block_head_snapshot_check,
 mysmb_block_head_caller_check and mysmb_block_head_child_check. Record
 `--fixture=t37-head=N` (0-71) with `--block-head-snapshot=...` and
 `--control-children=...`; run coverage separately using `--pc-coverage=...`.
-Run `python test/verify_block_head_snapshots.py <ignored-directory> <owner-rom>`.
+Run `node test/app-mario/core/blocks/verify_block_snapshots.js head <ignored-directory> <owner-rom>`.
 Raw snapshots remain ignored below build/m2-t37-s2, within the four-MB budget.
 The tracked record contains only neutral findings, addresses and artifact hashes.
 
@@ -661,7 +661,7 @@ Reproduction: build mysmb_block_bump_smoke, mysmb_block_bump_snapshot_check,
 mysmb_block_bump_caller_check and mysmb_block_bump_child_check. Record
 `--fixture=t37-bump=N` (0-59) with `--block-bump-snapshot=...` and
 `--control-children=...`; run coverage separately using `--pc-coverage=...`.
-Run `python test/verify_block_bump_snapshots.py <ignored-directory> <owner-rom>`.
+Run `node test/app-mario/core/blocks/verify_block_snapshots.js bump <ignored-directory> <owner-rom>`.
 Raw snapshots remain ignored below build/m2-t37-s3 within the four-MB budget.
 
 The three owner-authorized local test EXEs are refreshed with this P; they
@@ -800,7 +800,7 @@ Reproduce using mysmb_block_chunks_smoke and the snapshot/caller/child
 check targets. Record `--fixture=t37-chunks=N` (0-15),
 `--block-chunks-snapshot=...`, and `--control-children=...`; collect
 `--pc-coverage=...` separately. Run
-`python test/verify_block_chunks_snapshots.py <ignored-directory> <owner-rom>`.
+`node test/app-mario/core/blocks/verify_block_snapshots.js chunks <ignored-directory> <owner-rom>`.
 The verifier reports expanded failures rather than suppressing them. Final
 S2/S3 checkers consume the original retained head/bump snapshots. All raw
 research and build evidence stays below ignored build/m2-t37-s4.
@@ -920,7 +920,7 @@ Reproduce with mysmb_block_lifetime_smoke and the snapshot/caller/child
 check targets. Record `--fixture=t37-lifetime=N` (0-31),
 `--block-lifetime-snapshot=...`, `--control-children=...`; record
 `--pc-coverage=...` separately. Run
-`python test/verify_block_lifetime_snapshots.py <ignored-directory> <owner-rom>`.
+`node test/app-mario/core/blocks/verify_block_snapshots.js lifetime <ignored-directory> <owner-rom>`.
 The verifier retains actual failures and rejects non-OAM discrepancies.
 Raw evidence remains ignored below build/m2-t37-s5, within the four-MB budget.
 
@@ -1027,7 +1027,7 @@ Reproduce with mysmb_block_replacement_smoke and snapshot/caller/child check
 targets. Record `--fixture=t37-replacement=N` (0-31),
 `--block-replacement-snapshot=...` and `--control-children=...`; collect
 `--pc-coverage=...` separately. Run
-`python test/verify_block_replacement_snapshots.py <ignored-directory> <owner-rom>`.
+`node test/app-mario/core/blocks/verify_block_snapshots.js replacement <ignored-directory> <owner-rom>`.
 The verifier retains the actual-child failures and rejects other changed RAM.
 Raw research remains below ignored build/m2-t37-s6 within four MB.
 

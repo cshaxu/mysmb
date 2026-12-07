@@ -1035,3 +1035,26 @@ neutral synthetic data. Both rejected 12 mutations, including output
 and width differences and a wrong vector. No current-equivalence
 classifications, configured tests or product artifacts changed.
 Remaining baseline: 47 Python scripts.
+
+## S44 admission
+
+Migrate five block verifiers. Share opcode decoding, snapshot identity, branch
+counts and native process capture, keeping precise child or scratch failure
+semantics and diagnostic reports. Use private synthetic snapshots and probes. Zero ROM scope.
+
+### S44 P1 closure
+
+Five block snapshot scripts use `verify_block_snapshots.js` with mode
+`head`, `bump`, `chunks`, `lifetime` or `replacement`, followed by the
+same private directory and ROM arguments. Snapshot identity, admitted
+labels, original branch counters and native process status share one
+reader. Child and scratch/output differences remain explicit. Historic
+reproduction commands now use the new entry point.
+
+Both implementations agreed for 212 synthetic input cases, including
+native probes that emitted nonzero drawing, VRAM and scratch differences.
+Five injected caller failures were rejected. A synthetic lifetime branch
+also checks the source-unconditional BCS. The fixtures exercise the
+tool contracts and do not replace the old game recordings.
+No product, configured test or ROM conformance credit changed.
+Remaining baseline: 42 Python scripts.
