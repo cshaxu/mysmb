@@ -1,23 +1,23 @@
 # Project Status
 
-## M3 T48 S7 Packet
+## M3 T48 S8 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T48 S7, implementation closed. |
+| Identifier Mode | Continuation M3 T48 S8, implementation closed. |
 | Admission And Approval | Owner directly commissions repository-wide script cleanup and migration. |
-| Objective | Migrate the Mario OpenNT DOS16 compile and link driver to CMake. |
+| Objective | Migrate the Mine OpenNT DOS and Windows driver to CMake. |
 | Non-goals | Preserve live tests, manual operating tools and applicable ROM evidence. |
-| Reference Baseline | 86b9cf69. |
-| Candidate Proposal | [S7 admission](../proposals/m3/script-toolchain-migration.md#s7-admission). |
-| Files And ABI Surface | DOS16 driver, legacy build functions, and the product orchestration caller. |
+| Reference Baseline | b2d99bd8. |
+| Candidate Proposal | [S8 admission](../proposals/m3/script-toolchain-migration.md#s8-admission). |
+| Files And ABI Surface | Mine16 driver and its documented invocation. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
-| Verification | Actual compiler and linker, both ISA settings, compile-only outputs and both native suites. |
+| Verification | Actual compile and link for Mine DOS and Win16 and binary binding. |
 | Expected Markers | Zero ROM scope and credit. Retained 1991/1992 nodes and 4260/4261 edges. |
 | Asset Needs | Tracked sources and existing local configuration. No new ROM material. |
 | Reporting Requirements | State each removed script, evidence of retirement, and exact remaining count. |
 | Stop Conditions | A live consumer or unique reproducible contract lacks a successor. |
-| Exit Criteria | Preserve source order, compiler flags, OMF grouping, CRT checks and loader bounds. |
+| Exit Criteria | Preserve source list, compiler flags, grouping, stub binding and failures. |
 | Original Owner Request | Audit every PowerShell and Python script. Delete obsolete scripts first. For retained scripts prefer CMD, then CMake, then JavaScript. |
 | Similar-Issue Sweep | All tracked PowerShell and Python, CMake commands, imports, and current documentation. |
 

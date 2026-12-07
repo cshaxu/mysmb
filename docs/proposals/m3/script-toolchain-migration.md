@@ -228,3 +228,22 @@ group and response file without an EXE. Benchmark preparation succeeded.
 The alternate LINK 3.65 guest stage was not rerun. Both 321-test native
 suites passed. No game source or ROM conformance changed. Remaining baseline:
 137 PowerShell/Python scripts (21 PowerShell and 116 Python).
+
+## S8 admission
+
+Migrate the Mine 16-bit builder to CMake using the existing legacy
+compiler and MZ binding owners. Preserve the two-step default compile
+and explicit LinkOnly behavior, small-model runtime, ordered response
+files and local toolchain override. Verify actual DOS and Win16 output
+and leave published products intact. Zero ROM scope.
+
+### S8 P1 closure
+
+Mine's 16-bit compile and explicit link modes now run through CMake,
+with existing short-path compiler logic and the MZ binder. The actual
+DOS and Win16 binaries matched binaries freshly linked using the old
+PowerShell driver and repaired by the same binder. The invocation
+documentation identifies the optional toolchain location. Both widths
+passed Mine's three configured tests and the MZ binder test. No game
+source or published product change. Remaining baseline: 136 scripts,
+20 PowerShell and 116 Python.

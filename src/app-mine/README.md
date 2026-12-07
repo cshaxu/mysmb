@@ -5,9 +5,12 @@ shared KVM and DOS16/Win16/Win32 devices. No Mario or owner-ROM dependency.
 
 Configure the root with `MYGAMES_BUILD_MARIO=OFF` and `MYGAMES_BUILD_MINE=ON`.
 Use Ninja and the ccache compiler launcher. Each compiler width builds its own
-mine32.exe or mine64.exe. `tools/Build-Mine16.ps1` compiles with the qualified
-small-model DOS toolchain and an explicitly supplied Win16 SDK/CRT; its
-LinkOnly pass binds the DOS MZ and Windows NE entries into mine16.exe.
+mine32.exe or mine64.exe. To compile the 16-bit targets, run
+`cmake -P tools/Build-Mine16.cmake` with `-DSdkIncludeDirectory`,
+`-DWindowsLibrary`, `-DRuntimeLibrary` and `-DOutputDirectory` set before
+`-P`. The default small-model compiler location is `tools/dos16`;
+`-DToolchainDirectory` can select another local installation. Repeat with
+`-DLinkOnly=ON` to link and bind the DOS MZ and Windows NE entries.
 Local products live under assets/mine and are not tracked.
 
 Win32/x64 borrow a parent Console for text; graphical launch opens a window.
