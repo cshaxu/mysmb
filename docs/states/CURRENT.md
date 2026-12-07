@@ -1,25 +1,25 @@
 # Project Status
 
-## M3 T48 S1 Packet
+## M3 T48 S2 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | New M3 T48 S1, implementation closed. |
+| Identifier Mode | Continuation M3 T48 S2, implementation active. |
 | Admission And Approval | Owner directly commissions repository-wide script cleanup and migration. |
-| Objective | Inventory 150 scripts and migrate the direct legacy compilation and first CTest gates. |
-| Non-goals | Preserve product source, existing assertions and optional research boundaries. |
-| Reference Baseline | 5fc943cf. |
-| Candidate Proposal | [T48 script toolchain migration](../proposals/m3/script-toolchain-migration.md#s1-admission). |
-| Files And ABI Surface | Legacy compile wrapper, Win32 audio exit and shared dependency purity gates and their callers. |
+| Objective | Review the remaining 147 baseline scripts and remove confirmed obsolete entries. |
+| Non-goals | Preserve live tests, manual operating tools and applicable ROM evidence. |
+| Reference Baseline | 7dc4a4c9. |
+| Candidate Proposal | [S2 admission](../proposals/m3/script-toolchain-migration.md#s2-admission). |
+| Files And ABI Surface | Retirement candidates from tools and test, and their current documentation and callers. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
-| Verification | Legacy wrapper success and failure, owner-local CTest and negative gate checks. |
+| Verification | Compare source consumers, current operational alternatives, build and CTest registration. |
 | Expected Markers | Zero ROM scope and credit. Retained 1991/1992 nodes and 4260/4261 edges. |
-| Asset Needs | Existing local compiler and synthetic inputs only. |
-| Reporting Requirements | Report exact migrated paths, remaining count and validation. |
-| Stop Conditions | Changed production behavior or weakened gates. |
-| Exit Criteria | The three scoped scripts have audited replacements and active callers use them. |
+| Asset Needs | Tracked sources and existing local configuration. No new ROM material. |
+| Reporting Requirements | State each removed script, evidence of retirement, and exact remaining count. |
+| Stop Conditions | A live consumer or unique reproducible contract lacks a successor. |
+| Exit Criteria | Every deletion has a justified disposition. Verified remaining scripts are routed to their migration group. |
 | Original Owner Request | Audit every PowerShell and Python script. Delete obsolete scripts first. For retained scripts prefer CMD, then CMake, then JavaScript. |
-| Similar-Issue Sweep | Tracked script paths and scoped CMake, build and documentation references. |
+| Similar-Issue Sweep | All tracked PowerShell and Python, CMake commands, imports, and current documentation. |
 
 ## Current Technical Baseline
 

@@ -52,3 +52,25 @@ CMake script mode. Existing named tests passed on both widths. The dependency
 gate rejected three separately authored negative fixtures. No game source
 or native product changed, and no ROM scope or credit was added. Remaining
 baseline files: 147. The next admission is the deletion-first review.
+
+## S2 admission
+
+Apply the owner's deletion-first direction to the 147 remaining scripts.
+Check CMake and CTest, dependency imports, current docs, and unique manual
+workflows. Remove ownerless superseded entries with an explicit disposition.
+The initial candidate is the M1 title transfer wrapper, whose own receipt
+states it does not compare equal checkpoints. The current title oracle and
+bootstrap/demo checks remain assigned to their existing owners. The wider
+candidate scan includes historical ROM test runners and manual diagnostics,
+which require comparison with their documented successor before deletion.
+No ROM node or edge credit.
+
+### S2 retirement record
+
+Removed `tools/Run-TitleOracle.ps1`. Its M1 transfer-only checkpoint and
+reference output were expressly incomparable and the script had no tracked
+caller. The local title oracle and bootstrap tests retain the current title
+checks. Existing archived evidence is preserved.
+Both current title checks passed on x86 and x64 after removal. No tracked
+caller remains. There are 146 baseline PowerShell and Python files left
+after the three S1 migrations and this first S2 deletion.
