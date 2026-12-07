@@ -149,7 +149,7 @@ cases 18-33 use bit 1 of N-18 for held A and bit 2 for right; cases 34-36
 use left. Reverse these logical controller bytes into the recorder's serial
 bit order. The project-owned fixture documents the remaining RAM inputs.
 Build both modes of `player_movement_snapshot_check.c` and run
-`test/verify_player_movement_snapshots.py` on the contained recordings and
+`node test/app-mario/core/player/verify_player_motion_snapshots.js movement` on the contained recordings and
 owner-local ROM. It verifies branches, nodes, vector, observation invariance,
 caller comparisons and cross-width diagnostic equality.
 
@@ -247,7 +247,7 @@ byte for the recorder's serial input order. Record one frame with warmup one,
 `--fixture=t33-movement=N`, `--movement-state-snapshot=...` and
 `--control-children=...`; repeat with PC coverage and without observers.
 Build `player_climbing_snapshot_check.c` against the native game and run
-`test/verify_player_climbing_snapshots.py` against the contained recordings
+`node test/app-mario/core/player/verify_player_motion_snapshots.js climbing` against the contained recordings
 and owner-local ROM. Observed, coverage and unobserved frames are identical;
 raw evidence totals 2,962,992 bytes, below the admitted four-MB cap.
 
@@ -401,7 +401,7 @@ right, cases 173-178 cycle zero/up/down, and remaining cases use right.
 Reverse that byte into the recorder's serial bit order. Record with
 `--movement-state-snapshot=...` and `--control-children=...`, repeat with PC
 coverage and without observers. Run the native player_physics_snapshot_check
-on each child record and verify_player_physics_snapshots.py on the whole batch.
+on each child record and `node test/app-mario/core/player/verify_player_motion_snapshots.js physics` on the whole batch.
 All observed/coverage/unobserved frame outputs match. Raw evidence totals
 2,694,614 bytes below the four-MB batch limit.
 
@@ -498,7 +498,7 @@ The fixture varies absolute/signed speed, force, collision and facing at
 ordinary NMI entry. Record one frame with warmup one, movement snapshot and
 control-children options, repeat with PC coverage and without observation.
 Run player_animation_friction_snapshot_check against each original call file,
-then verify_player_animation_friction_snapshots.py over the batch. All three
+then `node test/app-mario/core/player/verify_player_motion_snapshots.js animation-friction` over the batch. All three
 frame outputs match; retained raw evidence is 3,196,780 bytes.
 
 Independent tests pass 524,288 fractional/clamp cases and 131,072 animation

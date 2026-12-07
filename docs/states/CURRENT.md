@@ -1,16 +1,16 @@
 # Project Status
 
-## M3 T48 S46 Packet
+## M3 T48 S47 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T48 S46, implementation closed. |
+| Identifier Mode | Continuation M3 T48 S47, implementation closed. |
 | Admission And Approval | Owner directly commissions repository-wide script cleanup and migration. |
-| Objective | Migrate four player state-machine snapshot tools. |
+| Objective | Migrate four player movement-chain snapshot tools. |
 | Non-goals | Preserve live tests, manual operating tools and applicable ROM evidence. |
-| Reference Baseline | 5c26d3a1. |
-| Candidate Proposal | [S46 admission](../proposals/m3/script-toolchain-migration.md#s46-admission). |
-| Files And ABI Surface | Player control, transition, modes, end-level and shared native-check harness. |
+| Reference Baseline | fddef32c. |
+| Candidate Proposal | [S47 admission](../proposals/m3/script-toolchain-migration.md#s47-admission). |
+| Files And ABI Surface | Movement dispatch, climbing, physics, animation and friction snapshots. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
 | Verification | Verify generated fixtures against the old tools and validate required recorder predicates. |
 | Expected Markers | Zero ROM scope and credit. Retained 1991/1992 nodes and 4260/4261 edges. |

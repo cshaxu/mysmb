@@ -1102,3 +1102,25 @@ Four corrupt observed snapshots were rejected by both tools. The
 fixtures cover the migrated verifier contract; the historical game
 recordings were unavailable. No configured test, product or ROM credit
 changed. Remaining baseline: 34 Python scripts.
+
+## S47 admission
+
+Migrate the four tools sharing the movement record family. Preserve original
+ROM table binding, impossible branch fallthrough, width identity, climbing
+side witnesses and precise caller versus entry/return semantics. Zero ROM scope.
+
+### S47 P1 closure
+
+The four movement snapshot verifiers now run through
+`node test/app-mario/core/player/verify_player_motion_snapshots.js`
+with `movement`, `climbing`, `physics` or `animation-friction`, then
+the same directory and ROM arguments. The verifier keeps ROM vector and
+table checks, signed slide witnesses, exact native-width diagnostics,
+and both source-constrained fallthrough exclusions.
+
+The old and new reports and output messages matched on all 246 synthetic
+cases. Four inconsistent observed snapshots were rejected by both tools.
+The physics and friction fixtures exercised the one-way branch predicates,
+and climbing exercised all four side indices. Historical game traces
+were unavailable. No executable or ROM credit changed. Remaining
+baseline: 30 Python scripts.
