@@ -1832,3 +1832,57 @@ packaging passed. The four legacy products reused the byte-equivalent
 S26 inputs because this change builds solely in the Win32 library.
 No game source, ROM node or ROM control edge changed. Q08 review and
 the observed ordering defect are resolved. Q02 VT capability stays open.
+
+## S28 admission - Console capability evidence
+
+Review the unresolved Q02 host selection rule with an authored Console
+probe on both native widths. Compare what a client can observe with what a
+classic window, indexed screen capture, and actual pseudoconsole stream
+can carry. Microsoft API documentation and the local NTVDM64 sibling
+are read-only research references; no sibling code or ROM inputs enter
+this audit. The local probe uses synthetic RGB and neutral characters.
+No change to runtime policy without evidence of a supported distinction.
+Zero ROM scope.
+
+### S28 P1 closure
+
+An isolated desktop and a real CreatePseudoConsole host ran the neutral
+probe at x86 and x64. The probe wrote adjacent X and Y with RGB
+(18,52,86) and (19,53,87) using WriteConsole after enabling VT. It then
+read both cells and the palette through the documented legacy API.
+Both widths produced the same result:
+
+| Host | Visible Console HWND | Font | Initial output mode | VT set | Cell RGB projection |
+| --- | --- | --- | --- | --- | --- |
+| Classic | Yes | 7x16 | 0x03 | Success | Both palette slot 0 |
+| Hidden classic | No | 7x16 | 0x03 | Success | Both palette slot 0 |
+| Hidden classic with carrier font | No | 2x4 | 0x03 | Success | Both palette slot 0 |
+| ConPTY | No | 0x16 | 0x07 | Success | Both palette slot 0 |
+
+The actual ConPTY pipe retained both original SGR RGB sequences. That
+makes the ReadConsoleOutputW projection unsuitable for deciding if the
+final presenter receives RGB. HWND visibility overlaps, font is mutable
+geometry, and the observed mode defaults have no transport guarantee.
+The public [VT mode contract](https://learn.microsoft.com/en-us/windows/console/console-virtual-terminal-sequences)
+covers parsing, the [window contract](https://learn.microsoft.com/en-us/windows/console/getconsolewindow)
+permits a nonvisible notification HWND, and
+[CHAR_INFO](https://learn.microsoft.com/en-us/windows/console/char-info-str)
+exposes palette attribute bits.
+
+The read-only NTVDM64 sweep found NTVWM's hidden geometry configuration
+and its ReadConsoleOutputW plus ColorTable capture, which sends indexed
+cells downstream. No host-to-client color transport capability is
+declared at that boundary. This is source evidence for the relay's
+reported format. The synthetic carrier probe did not execute run16 or
+inspect Terminal pixels. No application attaches by process name, queries
+the terminal through the game input stream, or changes host settings
+in this audit.
+
+Q02 attachment remains resolved by S10. The color selector retains the
+2x4 compatibility heuristic. Replacing it safely requires a documented
+host-provided indexed-capture capability, with ownership and lifetime
+tied to the actual attachment and validated using native, carrier and
+ConPTY joins. A full RGB relay would also have to preserve RGB across
+capture and the frame protocol instead of relying on client detection.
+The follow-up is recorded in TODO. No product change, binary rebuild,
+or ROM node or control-edge credit.

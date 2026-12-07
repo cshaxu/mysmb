@@ -13,6 +13,15 @@
 
 ## Host diagnostics
 
+- [ ] **WIN32-CONSOLE-COLOR-CAPABILITY:** T47 S28 demonstrated that VT
+  enablement, hidden HWNDs and legacy cell readback cannot certify the
+  downstream color transport. Keep the current carrier compatibility
+  rule until the relay supplies an explicit capability tied to the
+  actual console attachment. A future admission must prove both
+  native RGB and relayed indexed output across attach/resume.
+  [Q02 evidence](../proposals/m3/nesticle-forensic-performance-audit.md#s28-p1-closure).
+
+
 - [ ] **WIN16-ADDITIONAL-HOST-QUALIFICATION:** T44 S11-S13 provides variable
   graphics, window text, mouse/cancel and menu commands. Real DOS-prompt
   handoff remains out of scope. Standard Win3.1 VGA16 colours approximate

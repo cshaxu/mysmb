@@ -1,25 +1,25 @@
 # Project Status
 
-## M3 T47 S27 Packet
+## M3 T47 S28 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T47 S27, implementation closed. |
+| Identifier Mode | Continuation M3 T47 S28, audit closed. |
 | Admission And Approval | Owner delegates S5 remediation. |
-| Objective | Review Q08 audio ownership and preserve strict Win32 PCM playback order. |
-| Non-goals | Preserve device queues, game APU batches, and platform-specific synthesis. |
-| Reference Baseline | 5c8831b5. |
-| Candidate Proposal | [S27 admission](../proposals/m3/nesticle-forensic-performance-audit.md#s27-admission---pcm-queue-ordering). |
-| Files And ABI Surface | Win32 PCM session and its owner-local test. No public ABI change. |
+| Objective | Determine whether client-visible Console APIs can replace the Q02 carrier fingerprint. |
+| Non-goals | Preserve both display routes, input ownership, and host system settings. |
+| Reference Baseline | c736c520. |
+| Candidate Proposal | [S28 admission](../proposals/m3/nesticle-forensic-performance-audit.md#s28-admission---console-capability-evidence). |
+| Files And ABI Surface | Shared Win32 console capability and external indexed-capture boundary; audit only. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
-| Verification | PCM queue saturation, ordering, reset and release. Native suites and six Mario profiles. |
+| Verification | Synthetic Win32 buffers under classic, hidden classic, and real API pseudoconsole transport on both widths. |
 | Expected Markers | Zero ROM scope and additions. Retained 1991/1992 nodes and 4260/4261 edges. |
-| Asset Needs | Existing local build inputs only. |
-| Reporting Requirements | Report source delta, queue semantics, test scope and product receipts. |
-| Stop Conditions | Lost PCM generation fence, driver-owned slot reuse or unresolved build failure. |
-| Exit Criteria | Ordered next-block submission and post-reset playback pass on both widths. |
+| Asset Needs | Microsoft Console API contracts, read-only sibling host source, and an authored neutral probe under build. No ROM or distribution. |
+| Reporting Requirements | Record observed cells, mode responses, and public API limits separately. |
+| Stop Conditions | No foreground access, system setting changes, terminal queries, or real game assets. |
+| Exit Criteria | Identify a supported distinguishing contract or record the external capability prerequisite and retained compatibility. |
 | Original Owner Request | Set an implementation goal and apply audit fixes. |
-| Similar-Issue Sweep | Compare synchronous APU delivery and Win32, Win16 and DOS16 PCM owners. |
+| Similar-Issue Sweep | Console geometry, mode setup, output conversion, capture and transport in both apps and relay. |
 
 ## Current Technical Baseline
 
@@ -29,12 +29,6 @@ alternatives stay in DOS adapters. Win16 now publishes after a slow tick batch
 instead of waiting indefinitely for debt to vanish. Research stays unadmitted.
 Historical1992/1992;retained local1991/1992nodes and4260/4261feasible controls
 unchanged,not an end-to-end certificate.
-
-## S20 Closure
-
-Win32 uses one indexed attribute lookup per palette. Both native suites
-and private-desktop joins passed. Six Mario profiles and Mine32/64 were
-refreshed locally.
 
 ## S21 Closure
 
@@ -73,3 +67,10 @@ write traces matched the baseline on both widths.
 The Win32 PCM worker submits blocks in publication order and resumes
 after the reset fence. Both native suites and all six local product
 checks passed. Q02 host capability remains open.
+
+## S28 Closure
+
+Classic and pseudoconsole probes agreed on VT enablement and legacy
+cell projection. Only the observed pseudoconsole stream retained both
+RGB values. Q02 keeps its compatibility rule pending an explicit
+downstream capability. No source or product change.
