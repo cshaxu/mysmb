@@ -11,7 +11,7 @@ $output=[IO.Path]::GetFullPath($OutputDirectory)
 if(!$output.StartsWith((Join-Path $repository 'build')+'\',[StringComparison]::OrdinalIgnoreCase)){throw 'Mine intermediates must remain below build.'}
 $compiler=Join-Path $repository 'tools/dos16/cl16.exe'
 $linker=Join-Path $repository 'tools/dos16/link16.exe'
-$python=(Get-Command python).Source
+$node=(Get-Command node -ErrorAction Stop).Source
 $SdkIncludeDirectory=(Resolve-Path $SdkIncludeDirectory).Path
 $WindowsLibrary=(Resolve-Path $WindowsLibrary).Path
 $RuntimeLibrary=(Resolve-Path $RuntimeLibrary).Path
@@ -51,7 +51,7 @@ try {
                 }
                 if($LASTEXITCODE){throw "Mine $target link failed."}
                 if($target -eq 'windows'){
-                    & $python (Join-Path $PSScriptRoot 'bind_win16_mz.py') --stub mine-dos.exe --hybrid mine16.exe --repair
+                    & $node (Join-Path $PSScriptRoot 'bind_win16_mz.mjs') --stub mine-dos.exe --hybrid mine16.exe --repair
                     if($LASTEXITCODE){throw 'Mine NE/MZ verification failed.'}
                 }
             }

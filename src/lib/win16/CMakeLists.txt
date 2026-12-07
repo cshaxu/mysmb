@@ -8,9 +8,9 @@ set_target_properties(mygames_win16_contract_smoke PROPERTIES
     C_STANDARD 90 C_STANDARD_REQUIRED ON C_EXTENSIONS OFF)
 add_test(NAME mygames.win16-application-contract COMMAND mygames_win16_contract_smoke)
 
-find_package(Python3 COMPONENTS Interpreter REQUIRED)
-add_test(NAME mygames.win16-mz-binding COMMAND ${Python3_EXECUTABLE}
-    ${CMAKE_SOURCE_DIR}/test/lib/win16/test_mz_binding.py)
+find_program(MYGAMES_NODE_EXECUTABLE NAMES node REQUIRED)
+add_test(NAME mygames.win16-mz-binding COMMAND "${MYGAMES_NODE_EXECUTABLE}"
+    --test "${CMAKE_SOURCE_DIR}/test/lib/win16/test_mz_binding.mjs")
 
 add_library(mygames_win16_dib STATIC dib.c)
 target_include_directories(mygames_win16_dib PUBLIC "${CMAKE_SOURCE_DIR}/src/lib")

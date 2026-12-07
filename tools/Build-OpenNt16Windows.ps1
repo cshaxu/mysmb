@@ -35,6 +35,7 @@ $RomPath=(Resolve-Path -LiteralPath $RomPath).Path
 New-Item -ItemType Directory -Force -Path $output | Out-Null
 $environment=$null
 $python=(Get-Command python -ErrorAction Stop).Source
+$node=(Get-Command node -ErrorAction Stop).Source
 Push-Location $output
 try {
     $environment=Enter-Legacy16Environment $Compiler $repository
@@ -97,7 +98,7 @@ try {
     if(!$CompileOnly) {
         & $Linker /nologo /NOE /NOD /MAP /ALIGN:16 /SEGMENTS:2048 '@mysmb-win16.rsp'
         if($LASTEXITCODE){throw 'Win16 link failed'}
-        & $python (Join-Path $PSScriptRoot 'bind_win16_mz.py') --stub dos-stub.exe --hybrid mysmb16.exe --repair
+        & $node (Join-Path $PSScriptRoot 'bind_win16_mz.mjs') --stub dos-stub.exe --hybrid mysmb16.exe --repair
         if($LASTEXITCODE){throw 'Win16 MZ preservation failed'}
     }
 } finally {

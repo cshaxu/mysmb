@@ -19,7 +19,8 @@ MySMB does not distribute Nintendo ROM bytes, graphics, music, derived C/data, o
 
 ## Local builds
 
-All normal CMake builds use Ninja and ccache. Build output, generated program
+All normal CMake builds use Ninja and ccache. Node.js 20 or newer runs the
+Win16 executable binding checks. Build output, generated program
 data, diagnostics and test files remain below the ignored `build/` directory.
 The cache is developer-local and is not a repository artifact.
 

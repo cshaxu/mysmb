@@ -154,3 +154,29 @@ headers and receipts, a non-directory destination, and a real Windows lock
 on the last product followed by exact rollback. Actual local publication
 preserved the prior SHA-256 of each of the six products. No game source or
 ROM conformance changed. Remaining baseline: 142 PowerShell/Python scripts.
+
+## S5 admission
+
+Migrate the required MZ/NE binder and its independent synthetic fixtures.
+CMD cannot address binary fields. CMake can read hex, but cannot reliably
+write an arbitrary binary word including NUL in script mode; use native
+Node buffers for the shared verification and repair contract. Update the
+Mario and Mine build and publishing callers plus CTest. Validate old/new
+receipts on the existing product pairs and preserve rejection behavior.
+No ROM equivalence scope.
+
+### S5 P1 closure
+
+The MZ/NE binder and its owner fixtures now use Node buffers. The
+publication script and both Win16 builders use the new entry. No npm
+dependency is required. The four synthetic groups cover repair, resident
+bounds, image/relocation/entry changes and malformed headers.
+
+The existing accelerated and 8086 product pairs produced identical
+old/new receipts and identical repaired bytes after an injected allocation
+word error; verification rejected the unrepaired inputs. An actual Mario
+accelerated Win16 LinkOnly run called the new binder and passed a second
+verification. The existing Mine stub/hybrid pair also verified; no fresh
+Mine link was performed. Both native package and binding tests passed.
+No game source or ROM conformance changed. Remaining baseline: 140
+PowerShell/Python scripts (24 PowerShell, 116 Python).

@@ -1,23 +1,23 @@
 # Project Status
 
-## M3 T48 S4 Packet
+## M3 T48 S5 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T48 S4, implementation closed. |
+| Identifier Mode | Continuation M3 T48 S5, implementation closed. |
 | Admission And Approval | Owner directly commissions repository-wide script cleanup and migration. |
-| Objective | Migrate the six-product publication transaction and its owning test contract. |
+| Objective | Migrate the Win16 MZ and NE binding verifier and synthetic tests. |
 | Non-goals | Preserve live tests, manual operating tools and applicable ROM evidence. |
-| Reference Baseline | 98473672. |
-| Candidate Proposal | [S4 admission](../proposals/m3/script-toolchain-migration.md#s4-admission). |
-| Files And ABI Surface | Package-MySMB, its existing fixtures and the active CMake callers. |
+| Reference Baseline | 741480d5. |
+| Candidate Proposal | [S5 admission](../proposals/m3/script-toolchain-migration.md#s5-admission). |
+| Files And ABI Surface | MZ binder, focused owner tests, and the two legacy builders and publication callers. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
-| Verification | Synthetic package fixtures, rollback and installed product hash checks. |
+| Verification | Synthetic binary fixtures, actual MZ/NE parity and package tests. |
 | Expected Markers | Zero ROM scope and credit. Retained 1991/1992 nodes and 4260/4261 edges. |
 | Asset Needs | Tracked sources and existing local configuration. No new ROM material. |
 | Reporting Requirements | State each removed script, evidence of retirement, and exact remaining count. |
 | Stop Conditions | A live consumer or unique reproducible contract lacks a successor. |
-| Exit Criteria | Preserve staging, locks, DOS and PE validation, ISA receipts, rollback and recovery state. |
+| Exit Criteria | Preserve binary verification, exact repair, JSON receipts, and caller failures. |
 | Original Owner Request | Audit every PowerShell and Python script. Delete obsolete scripts first. For retained scripts prefer CMD, then CMake, then JavaScript. |
 | Similar-Issue Sweep | All tracked PowerShell and Python, CMake commands, imports, and current documentation. |
 
