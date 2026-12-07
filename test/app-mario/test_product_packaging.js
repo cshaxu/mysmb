@@ -6,7 +6,7 @@ const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const { createHash } = require('node:crypto');
 const repository = path.resolve(__dirname, '../..');
-const [requested, cmake, lockHelper] = process.argv.slice(2);
+const [requested, cmake] = process.argv.slice(2);
 const build = fs.realpathSync(path.join(repository, 'build'));
 const output = path.resolve(requested);
 const relative = path.relative(build, output);
@@ -56,11 +56,12 @@ function invoke(expected, { defaults, destination = products, lock, ...replaceme
     const settings = { ...(defaults ? { BuildRoot: defaults } : paths), ...replacements, OutputDirectory: destination };
     const args = Object.entries(settings).map(([name, value]) => '-D' + name + '=' + value);
     args.push('-P', path.join(repository, 'tools/Package-MySMB.cmake'));
-    // These fixed fixture paths cannot contain quotes on Windows. None end in a backslash.
-    const command = [cmake, ...args].map(value => '"' + value + '"').join(' ');
-    const result = lock
-        ? spawnSync(lockHelper, [lock, command], { encoding: 'utf8', timeout: 22000, windowsHide: true })
-        : spawnSync(cmake, args, { encoding: 'utf8', timeout: 20000, windowsHide: true });
+    const invocation = lock ? [
+        `-DTarget=${lock}`,
+        `-DPublishArguments=${args.map(value => value.replaceAll(';', '\\;')).join(';')}`,
+        '-P', path.join(__dirname, 'hold_packaging_target.cmake'),
+    ] : args;
+    const result = spawnSync(cmake, invocation, { encoding: 'utf8', timeout: 20000, windowsHide: true });
     if (result.error) throw result.error;
     assert.equal(result.status === 0, expected, result.stdout + result.stderr);
     return result;

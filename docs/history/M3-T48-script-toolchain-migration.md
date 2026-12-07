@@ -1658,9 +1658,41 @@ case setup share one JavaScript command and one bounded native runner. All
 both full RAM blocks. Missing arguments, short requests and missing ROMs
 were rejected. The all-fixture compile and the custom target passed; the
 custom terrain probe ran 12,288 cases. One MSFR frame matched the baseline.
+The S61 dispositions for CheckUnderEnemy, HammerBroBGColl and
+PlayerEnemyDiff were updated in execution after those three were shown
+to fit the same shared runner and record encoder.
 
 KillEnemyAboveBlock returned 66 both before and after relocation and wrote
 identical partial evidence, so it retains its original C fixture. This
 change does not certify that route under the selected MyNES/ROM inputs.
 Historical command names remain in the original evidence. No game code,
 product publication or ROM conformance credit changed.
+
+## S63 admission
+
+Measure CMake file-lock behavior against the actual Windows rename used
+by the six-product publisher. Migrate the packaging helper only if the real
+last-file sharing denial and rollback remain observable. Run both native
+builds and suites plus the applicable named Windows host joins. The local
+ROM is used only by those Mario host joins and stays below ignored build.
+
+### S63 P1 and corrective T48 closure
+
+CMake now holds the real Windows sharing restriction through a read-only
+`execute_process(INPUT_FILE)` handle. `file(LOCK)` altered the target in
+the preliminary check and was unsuitable. The input handle denied the
+same rename while retaining the original target bytes, and permitted
+replacement after child exit. The six-profile test passed with normal,
+space-containing and semicolon-containing staging paths. It checked the
+sixth-file failure, rollback of the first five, preserved old bytes and
+normal publication after release. The C helper was removed.
+
+The final standalone reference build linked all 41 native test fixtures.
+The two native builds and 288 CTests per width passed. The Mario startup
+matrix, three independent Console cycles and the three Mine launch routes
+passed on each width in local resource builds. `tools/` contains no C
+sources and the repository has no tracked Python or PowerShell scripts.
+The six-product check uses neutral artifacts. No product source changed,
+no executables were published, and no ROM conformance credit was added.
+S61–S63 are closed. The KillEnemyAboveBlock limitation remains recorded
+in S62. No new dependency on a third-party process runner was needed.
