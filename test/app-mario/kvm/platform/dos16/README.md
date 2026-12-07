@@ -48,7 +48,7 @@ publication as the product. D and its full-screen implementation are removed.
 The named mysmb_dos16_cache_matrix_integration target uses the same host
 configuration variables above. Equivalent manual commands are
 Build-Dos16CacheProbe.cmake with -DProbe=Benchmark, then -DProbe=Benchmark -DLinkOnly=ON, followed by
-MeasureDos16CacheMatrix.py --probe <diagnostic-exe> --dosbox <installed-exe>
+node tools/MeasureDos16CacheMatrix.js --probe <diagnostic-exe> --dosbox <installed-exe>
 --configuration <owner-config> --output <ignored-build-directory>.
 The diagnostic and matrix tools never publish product executables.
 
@@ -63,7 +63,7 @@ an end-to-end playable-frame-rate measurement.
 
 Clock reads have measurable cost. Reports retain both raw and calibrated
 totals; every live profile uses the same band submission/timer boundaries.
-test_cache_matrix.py owns the valid-pair universe, signed marginal arithmetic,
+test_cache_matrix.js owns the valid-pair universe, signed marginal arithmetic,
 paired-repeat aggregation and neutral labels; it uses invented timing records.
 
 slot_copy_probe.c owns the actual DOS copy contract using invented byte patterns:

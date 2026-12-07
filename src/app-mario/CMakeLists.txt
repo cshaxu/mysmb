@@ -30,8 +30,8 @@ set(MYSMB_DOSBOX_CONFIG "" CACHE FILEPATH "Unmodified owner DOSBox configuration
 find_program(MYGAMES_NODE_EXECUTABLE NAMES node REQUIRED)
 add_test(NAME mysmb.dos16-cache-receipt COMMAND "${MYGAMES_NODE_EXECUTABLE}" --test
     "${CMAKE_SOURCE_DIR}/test/app-mario/kvm/platform/dos16/test_cache_receipt.js")
-add_test(NAME mysmb.dos16-cache-matrix COMMAND ${Python3_EXECUTABLE}
-    "${CMAKE_SOURCE_DIR}/test/app-mario/kvm/platform/dos16/test_cache_matrix.py")
+add_test(NAME mysmb.dos16-cache-matrix COMMAND "${MYGAMES_NODE_EXECUTABLE}" --test
+    "${CMAKE_SOURCE_DIR}/test/app-mario/kvm/platform/dos16/test_cache_matrix.js")
 if(WIN32)
     add_custom_target(mysmb_dos16_cache_integration
         COMMAND "${CMAKE_COMMAND}"
@@ -63,7 +63,7 @@ if(WIN32)
             "-DOutputDirectory=${CMAKE_BINARY_DIR}/dos16-cache-matrix-probe" -DProbe=Benchmark -DLinkOnly=ON
             "-DToolchainDirectory=${MYSMB_DOS_TOOLCHAIN_DIR}"
             -P "${CMAKE_SOURCE_DIR}/tools/Build-Dos16CacheProbe.cmake"
-        COMMAND ${Python3_EXECUTABLE} "${CMAKE_SOURCE_DIR}/tools/MeasureDos16CacheMatrix.py"
+        COMMAND "${MYGAMES_NODE_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tools/MeasureDos16CacheMatrix.js"
             --probe "${CMAKE_BINARY_DIR}/dos16-cache-matrix-probe/mysmb-dos16.exe"
             --dosbox "${MYSMB_DOSBOX_EXECUTABLE}"
             --configuration "${MYSMB_DOSBOX_CONFIG}"

@@ -1,23 +1,23 @@
 # Project Status
 
-## M3 T48 S27 Packet
+## M3 T48 S28 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T48 S27, implementation closed. |
+| Identifier Mode | Continuation M3 T48 S28, implementation closed. |
 | Admission And Approval | Owner directly commissions repository-wide script cleanup and migration. |
-| Objective | Migrate cache allocation receipt parser and its failure fixtures. |
+| Objective | Migrate the DOS cache matrix timing and its statistical fixtures. |
 | Non-goals | Preserve live tests, manual operating tools and applicable ROM evidence. |
-| Reference Baseline | 68e40435. |
-| Candidate Proposal | [S27 admission](../proposals/m3/script-toolchain-migration.md#s27-admission). |
-| Files And ABI Surface | DOS allocation witness, CTest, Ninja cache integration and reproducer docs. |
+| Reference Baseline | b359a160. |
+| Candidate Proposal | [S28 admission](../proposals/m3/script-toolchain-migration.md#s28-admission). |
+| Files And ABI Surface | Cache matrix runner, paired summaries, report and owning CTest. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
-| Verification | Compare natural and pressure receipts and run the registered tests at both widths. |
+| Verification | Compare captured timing and synthetic matrix summaries, then execute a bounded matched DOSBox pair. |
 | Expected Markers | Zero ROM scope and credit. Retained 1991/1992 nodes and 4260/4261 edges. |
-| Asset Needs | Neutral test cases and existing DOSBox allocation receipts below build. |
+| Asset Needs | Existing private probe, installed DOSBox and bounded diagnostics below build. |
 | Reporting Requirements | State each removed script, evidence of retirement, and exact remaining count. |
 | Stop Conditions | A live consumer or unique reproducible contract lacks a successor. |
-| Exit Criteria | Preserve seven injected cache cases, the pressure route and the receipt schema. |
+| Exit Criteria | Preserve phase parsing, signed paired margins, exact output and configuration bounds. |
 | Original Owner Request | Audit every PowerShell and Python script. Delete obsolete scripts first. For retained scripts prefer CMD, then CMake, then JavaScript. |
 | Similar-Issue Sweep | All tracked PowerShell and Python, CMake commands, imports, and current documentation. |
 

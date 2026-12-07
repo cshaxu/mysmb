@@ -678,3 +678,25 @@ ran DOSBox with the supplied unchanged configuration, and passed the
 new verifier on all seven allocation cases. No product or ROM credit.
 Remaining original baseline: 94 Python scripts and one transitional
 reader.
+
+## S28 admission
+
+Migrate the DOS cache timing matrix and owner tests to JavaScript.
+Retain all six profile routes, the three-repeat qualification contract,
+signed paired statistics and byte-for-byte output comparison. Verify
+through neutral fixtures, prior receipts and a live AB/ABC pair. Zero ROM scope.
+
+### S28 P1 closure
+
+The DOS cache timing matrix and registered test now use JavaScript.
+Separate preparation, composition and publication measures, paired
+margins and the six-profile final completeness check are retained.
+The tool rejects duplicate profile requests.
+
+Existing timing and margin values matched the original calculations
+within 1e-13 ms and the generated Markdown matched exactly. A live
+AB/ABC DOSBox pair produced 32 byte-identical output records. The
+18-run finalization and its mismatch paths passed a neutral synthetic
+fixture, and the CTest passed on x86 and x64. No full 18-run performance
+claim, product change or ROM credit. Remaining original baseline:
+92 Python scripts plus one transitional reader.
