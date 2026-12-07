@@ -857,3 +857,24 @@ pointer table. Both rejected truncated records, missing entry witnesses,
 and mutations in compared RAM. The historical replay packages were not
 available for this check. x64 passed all 288 CTests. On x86 the other 287 passed and packaging passed in isolation after contending with x64 for the publication lock. No product code, binaries, or ROM conformance
 credit changed. Remaining baseline: 74 Python scripts.
+
+## S36 admission
+
+Migrate block address, row/column, jumpspring creation and cannon parser
+checks, then retire the Python two-frame reader. Reuse the JavaScript reader.
+Compare all reports and scoped negative cases using neutral frames. Zero ROM scope.
+
+### S36 P1 closure
+
+The shared JavaScript frame reader now serves block addresses, block
+rows and columns, jumpspring creation and cannon parser checks. Use
+`node test/app-mario/core/area/verify_area_object_routes.js` with
+`block-address`, `row-column`, `jumpspring` or `cannon` and the recorder
+directory. The last four Python consumers and transitional reader are gone.
+
+All 166 receipt entries from neutral synthetic frames matched the Python
+predecessors. Both versions rejected each of 12 test mutations (truncated
+frames, scoped RAM mismatches, and missing original entry witnesses).
+Original replay packages were unavailable. These tools are standalone
+verifiers outside CTest and no configured test command changed.
+No product or ROM conformance change. Remaining baseline: 70 Python scripts.
