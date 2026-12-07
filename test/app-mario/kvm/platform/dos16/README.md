@@ -75,9 +75,9 @@ remain non-overlapping and within their64KiB segments.
 
 The named mysmb_dos16_slot_copy_integration target uses the same configuration
 variables and Build-Dos16CacheProbe.cmake with -DProbe=SlotCopy, followed by -DProbe=SlotCopy -DLinkOnly=ON
-and RunDos16SlotCopyProbe.py. The runner uses an unchanged owner configuration,
+and Run-Dos16SlotCopyProbe.cmake. The runner uses an unchanged owner configuration,
 a private hidden DOSBox process,180second timeout and only neutral receipts.
-Its --expect-span-rejection option demonstrates the old16-row limit using the
+Its `-DExpectSpanRejection=ON` option demonstrates the old16-row limit using the
 old product object: the first17-row test must be rejected. Run the fixed object
 without that option; all valid and invalid decisions must pass. The executable
 is named SPAN.EXE to avoid DOSBox's internal COPY command name.

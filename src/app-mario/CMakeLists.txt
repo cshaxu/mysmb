@@ -79,11 +79,12 @@ if(WIN32)
             "-DOutputDirectory=${CMAKE_BINARY_DIR}/dos16-slot-copy" -DProbe=SlotCopy -DLinkOnly=ON
             "-DToolchainDirectory=${MYSMB_DOS_TOOLCHAIN_DIR}"
             -P "${CMAKE_SOURCE_DIR}/tools/Build-Dos16CacheProbe.cmake"
-        COMMAND ${Python3_EXECUTABLE} "${CMAKE_SOURCE_DIR}/tools/RunDos16SlotCopyProbe.py"
-            --probe "${CMAKE_BINARY_DIR}/dos16-slot-copy/mysmb-dos16.exe"
-            --dosbox "${MYSMB_DOSBOX_EXECUTABLE}"
-            --configuration "${MYSMB_DOSBOX_CONFIG}"
-            --output "${CMAKE_BINARY_DIR}/dos16-slot-copy-run"
+        COMMAND "${CMAKE_COMMAND}"
+            "-DProbe=${CMAKE_BINARY_DIR}/dos16-slot-copy/mysmb-dos16.exe"
+            "-DDosBoxExecutable=${MYSMB_DOSBOX_EXECUTABLE}"
+            "-DDosBoxConfiguration=${MYSMB_DOSBOX_CONFIG}"
+            "-DOutputDirectory=${CMAKE_BINARY_DIR}/dos16-slot-copy-run"
+            -P "${CMAKE_SOURCE_DIR}/tools/Run-Dos16SlotCopyProbe.cmake"
         USES_TERMINAL VERBATIM)
 endif()
 

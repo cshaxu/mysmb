@@ -1,23 +1,23 @@
 # Project Status
 
-## M3 T48 S25 Packet
+## M3 T48 S26 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T48 S25, implementation closed. |
+| Identifier Mode | Continuation M3 T48 S26, implementation closed. |
 | Admission And Approval | Owner directly commissions repository-wide script cleanup and migration. |
-| Objective | Consolidate the four DOSBox output receipts into one JavaScript tool. |
+| Objective | Migrate DOS copy runner and isolated 8086 timing preparation to CMake. |
 | Non-goals | Preserve live tests, manual operating tools and applicable ROM evidence. |
-| Reference Baseline | 49db948d. |
-| Candidate Proposal | [S25 admission](../proposals/m3/script-toolchain-migration.md#s25-admission). |
-| Files And ABI Surface | Play, text, snapshot and historical cold-start receipts plus the live CMake caller. |
+| Reference Baseline | 675672d6. |
+| Candidate Proposal | [S26 admission](../proposals/m3/script-toolchain-migration.md#s26-admission). |
+| Files And ABI Surface | Slot-copy host target, DOSBox runner and private 8086 benchmark build setup. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
-| Verification | Compare existing private receipts and malformed controls against the original validators. |
+| Verification | Compare generated probes, compile/link the isolated candidate and run the copy checks. |
 | Expected Markers | Zero ROM scope and credit. Retained 1991/1992 nodes and 4260/4261 edges. |
-| Asset Needs | Private S18 DOSBox fixture captures and neutral generated BMP/save controls. |
+| Asset Needs | Existing installed DOSBox and legacy tools, private build products and synthetic input. |
 | Reporting Requirements | State each removed script, evidence of retirement, and exact remaining count. |
 | Stop Conditions | A live consumer or unique reproducible contract lacks a successor. |
-| Exit Criteria | Preserve distinct receipt schemas, bounds, sprite observation and save checks. |
+| Exit Criteria | Preserve private fixture output, original settings and the 8086 timing/source scope. |
 | Original Owner Request | Audit every PowerShell and Python script. Delete obsolete scripts first. For retained scripts prefer CMD, then CMake, then JavaScript. |
 | Similar-Issue Sweep | All tracked PowerShell and Python, CMake commands, imports, and current documentation. |
 

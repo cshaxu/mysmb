@@ -632,3 +632,28 @@ pause and an exceeded capture budget. A fresh DOSBox run passed the
 text route through the new CMake-to-Node call. No product change or
 ROM credit. Remaining baseline: 98 Python files and one transitional
 reader.
+
+## S26 admission
+
+Migrate the DOS slot-copy runner and private 8086 diagnostic setup
+to CMake. Reuse the existing DOSBox transport and test target, and
+retain the timing fixture and independent build inputs. Evidence
+uses local installed tools and privately generated synthetic outputs.
+Physical DOS measurements and timing conclusions remain separate. Zero ROM scope.
+
+### S26 P1 closure
+
+Migrated the DOS slot-copy launcher and 8086 timing fixture
+preparation to CMake. `tools/Prepare-Dos16I86Benchmark.cmake` takes
+-DOutputDirectory, preserves the original timing hooks, and stages
+only the files consumed by the private candidate build. The slot-copy
+entry retains its exact result and optional historical rejection gate.
+
+The generated probe and build scripts matched the old staged outputs
+after normalizing the output path. The isolated 8086 candidate and
+timed probe built. Direct execution and the named Ninja integration
+passed all 36 valid, nine invalid and one optional-source cases. The
+historical rejection mode correctly rejects a successful modern probe;
+no obsolete executable was run. DOSBox configuration was unchanged.
+No product change or ROM credit. Remaining original baseline: 96
+Python scripts plus one transitional reader.
