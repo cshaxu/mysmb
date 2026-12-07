@@ -52,5 +52,6 @@ set_target_properties(mygames_dos16_pcm_hardware_smoke PROPERTIES C_STANDARD 90 
 add_test(NAME mygames.dos16-pcm-hardware COMMAND mygames_dos16_pcm_hardware_smoke)
 
 # Neutral executable fixtures; no DOSBox, ROM or legacy toolchain required.
+find_program(MYGAMES_NODE_EXECUTABLE NAMES node REQUIRED)
 add_test(NAME mygames.dos16-isa-inventory
-    COMMAND ${Python3_EXECUTABLE} -B ${CMAKE_SOURCE_DIR}/test/lib/dos16/test_isa_audit.py)
+    COMMAND "${MYGAMES_NODE_EXECUTABLE}" --test "${CMAKE_SOURCE_DIR}/test/lib/dos16/test_isa_audit.js")

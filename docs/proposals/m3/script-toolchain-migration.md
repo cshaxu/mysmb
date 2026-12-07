@@ -399,3 +399,23 @@ accelerated synthetic DOS products built using the migrated checks.
 The benchmark preparation selected the migrated validators. No real
 product release or ROM credit. Remaining baseline: 122 scripts,
 10 PowerShell and 112 Python.
+
+## S16 admission
+
+Migrate the DOS and Win16 8086 code inventory and owner test to
+JavaScript while retaining the installed objdump and SHA-bound report
+contract. Compare both real local executable profiles and neutral
+fixtures without publishing binaries. Zero ROM scope.
+
+### S16 P1 closure
+
+The 8086 instruction auditor and four owned fixtures now use
+JavaScript. The shared legacy product driver and the named CTest
+call the migrated owners. GNU objdump remains the decoder.
+
+Full reports matched the previous auditor on the existing 86c and
+86w products, including 102,417 and 105,793 decoded instructions
+respectively, proven data spans and zero candidates in both.
+The migrated CTest passed on both x86 and x64. No binaries were
+refreshed and no ROM conformance credit was added. Remaining
+baseline: 120 scripts, 10 PowerShell and 110 Python.

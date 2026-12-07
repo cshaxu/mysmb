@@ -23,7 +23,6 @@ foreach(tool cl16.exe link16.exe)
         message(FATAL_ERROR "Missing legacy compiler tool: ${ToolchainDirectory}/${tool}")
     endif()
 endforeach()
-find_program(python python REQUIRED)
 
 function(run_mario_step label)
     execute_process(COMMAND ${ARGN} WORKING_DIRECTORY "${repository}"
@@ -50,7 +49,8 @@ function(build_mario_legacy suffix dos_isa windows_isa)
         "-DOutputDirectory=${windows}" "-DInstructionSet=${windows_isa}"
         -P "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/Build-OpenNt16Windows.cmake")
     if(dos_isa STREQUAL "8086")
-        set(audit "${python}" -B "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/Audit-Dos16Isa.py")
+        find_program(node NAMES node REQUIRED)
+        set(audit "${node}" "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/Audit-Dos16Isa.js")
         run_mario_step("8086 DOS inventory" ${audit} --directory "${dos}" --output "${dos}/isa.json")
         run_mario_step("8086 Win16 inventory" ${audit} --ne "${windows}/mysmb16.exe"
             --output "${windows}/isa.json")

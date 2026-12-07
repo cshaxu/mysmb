@@ -1,23 +1,23 @@
 # Project Status
 
-## M3 T48 S15 Packet
+## M3 T48 S16 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T48 S15, implementation closed. |
+| Identifier Mode | Continuation M3 T48 S16, implementation closed. |
 | Admission And Approval | Owner directly commissions repository-wide script cleanup and migration. |
-| Objective | Migrate DOS MZ memory and OMF external-symbol checks and their memory fixture. |
+| Objective | Migrate the 8086 instruction auditor and its owner tests. |
 | Non-goals | Preserve live tests, manual operating tools and applicable ROM evidence. |
-| Reference Baseline | 66ff8cd5. |
-| Candidate Proposal | [S15 admission](../proposals/m3/script-toolchain-migration.md#s15-admission). |
-| Files And ABI Surface | Two tools, synthetic memory fixture, and DOS product/cache benchmark callers. |
+| Reference Baseline | 2e5fcd73. |
+| Candidate Proposal | [S16 admission](../proposals/m3/script-toolchain-migration.md#s16-admission). |
+| Files And ABI Surface | DOS/Win16 ISA auditor, owned fixture test and both legacy product profile calls. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
-| Verification | Compare neutral fixtures and actual existing legacy build inputs with the prior tools. |
+| Verification | Compare the old and new DOS and Win16 reports and run the migrated owner tests. |
 | Expected Markers | Zero ROM scope and credit. Retained 1991/1992 nodes and 4260/4261 edges. |
-| Asset Needs | Synthetic MZ/OMF inputs and existing private link/map output under build. |
+| Asset Needs | Synthetic fixtures and private already-built MZ/NE artifacts under build. |
 | Reporting Requirements | State each removed script, evidence of retirement, and exact remaining count. |
 | Stop Conditions | A live consumer or unique reproducible contract lacks a successor. |
-| Exit Criteria | Preserve OMF bounds, MZ loader-cap mutation and receipt schema. |
+| Exit Criteria | Preserve objdump ranges, proven table/data exclusions and the SHA-bound report format. |
 | Original Owner Request | Audit every PowerShell and Python script. Delete obsolete scripts first. For retained scripts prefer CMD, then CMake, then JavaScript. |
 | Similar-Issue Sweep | All tracked PowerShell and Python, CMake commands, imports, and current documentation. |
 
