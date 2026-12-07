@@ -2856,35 +2856,36 @@ claim the whole slice was completed. Future IDs are added here on admission.
 | M3 T46 S3 | 0 | 0 | dos16-full-span-copy-repair; [record](../../docs/history/M3-T46-dos16-ram-presenter-memory-tiers.md) |
 | M3 T46 S4 | 0 | 0 | current-cache-ranked-matrix; [record](../../docs/history/M3-T46-dos16-ram-presenter-memory-tiers.md) |
 | M3 T46 S5 | 0 | 0 | dos16-remove-d-ram-screen; [record](../../docs/history/M3-T46-dos16-ram-presenter-memory-tiers.md) |
-| M3 T47 | 0 | - | [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S1 | 0 | 0 | nesticle-artifact-execution-path-audit; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S2 | 0 | 0 | dos-turbo-option-and-synchronized-pacing; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S3 | 0 | 0 | isolated-8086-isa-performance-audit; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S4 | 0 | 0 | 8086-product-delivery; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S5 | 0 | 0 | repository-quality-audit; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S6 | 0 | 0 | publication-transaction; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S7 | 0 | 0 | mine-timer; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S8 | 0 | 0 | dos-presenter-ownership; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S9 | 0 | 0 | dos-direct-device-binding; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S10 | 0 | 0 | win32-console-acquisition; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S11 | 0 | 0 | mine-pointer-routing; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S12 | 0 | 0 | win16-menu-short-circuit; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S13 | 0 | 0 | win32-console-input-dispatch; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S14 | 0 | 0 | win32-console-acquisition; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S15 | 0 | 0 | legacy-build-driver; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S16 | 0 | 0 | mario-product-publication; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S17 | 0 | 0 | mario-cmake-test-ownership; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S18 | 0 | 0 | win32-vt-encoding-reuse; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S19 | 0 | 0 | indexed-ppu-cache-evaluation; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S20 | 0 | 0 | win32-indexed-attributes; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S21 | 0 | 0 | dos-palette-row-composition; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S22 | 0 | 0 | win32-presenter-ownership; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S23 | 0 | 0 | ppu-cache-ownership; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S24 | 0 | 0 | area-output-ownership; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S25 | 0 | 0 | area-object-ownership; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S26 | 0 | 0 | audio-source-ownership; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S27 | 0 | 0 | pcm-queue-ordering; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S28 | 0 | 0 | console-capability-evidence; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
+| M3 T47 | 0 | - | [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S1 | 0 | 0 | nesticle-artifact-execution-path-audit; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S2 | 0 | 0 | dos-turbo-option-and-synchronized-pacing; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S3 | 0 | 0 | isolated-8086-isa-performance-audit; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S4 | 0 | 0 | 8086-product-delivery; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S5 | 0 | 0 | repository-quality-audit; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S6 | 0 | 0 | publication-transaction; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S7 | 0 | 0 | mine-timer; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S8 | 0 | 0 | dos-presenter-ownership; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S9 | 0 | 0 | dos-direct-device-binding; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S10 | 0 | 0 | win32-console-acquisition; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S11 | 0 | 0 | mine-pointer-routing; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S12 | 0 | 0 | win16-menu-short-circuit; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S13 | 0 | 0 | win32-console-input-dispatch; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S14 | 0 | 0 | win32-console-acquisition; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S15 | 0 | 0 | legacy-build-driver; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S16 | 0 | 0 | mario-product-publication; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S17 | 0 | 0 | mario-cmake-test-ownership; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S18 | 0 | 0 | win32-vt-encoding-reuse; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S19 | 0 | 0 | indexed-ppu-cache-evaluation; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S20 | 0 | 0 | win32-indexed-attributes; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S21 | 0 | 0 | dos-palette-row-composition; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S22 | 0 | 0 | win32-presenter-ownership; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S23 | 0 | 0 | ppu-cache-ownership; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S24 | 0 | 0 | area-output-ownership; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S25 | 0 | 0 | area-object-ownership; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S26 | 0 | 0 | audio-source-ownership; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S27 | 0 | 0 | pcm-queue-ordering; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S28 | 0 | 0 | console-capability-evidence; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S29 | 0 | 0 | integrated-quality-review; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
 | M3 T5 | 0 | - | [record](../../docs/history/M3-T4-vga-indexed-frame.md); [record](../../docs/history/M3-T5-dos16-composition-root.md); S not recorded |
 | M3 T6 | 0 | - | [record](../../docs/history/M3-T5-dos16-composition-root.md); [record](../../docs/history/M3-T6-opennt-mz-link.md); S not recorded |
 | M3 T7 | 0 | - | [record](../../docs/history/M3-T6-opennt-mz-link.md); [record](../../docs/history/M3-T7-dos-hardware-hooks.md); S not recorded |
@@ -4141,31 +4142,32 @@ are not reconstructed as historical promises. Exact scope arrays are in JSON.
 | M3 T46 S3 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/history/M3-T46-dos16-ram-presenter-memory-tiers.md) |
 | M3 T46 S4 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/history/M3-T46-dos16-ram-presenter-memory-tiers.md) |
 | M3 T46 S5 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/history/M3-T46-dos16-ram-presenter-memory-tiers.md) |
-| M3 T47 S1 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S2 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S3 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S4 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S5 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S6 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S7 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S8 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S9 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S10 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S11 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S12 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S13 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S14 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S15 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S16 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S17 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S18 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S19 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S20 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S21 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S22 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S23 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S24 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S25 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S26 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S27 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
-| M3 T47 S28 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/nesticle-forensic-performance-audit.md) |
+| M3 T47 S1 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S2 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S3 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S4 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S5 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S6 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S7 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S8 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S9 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S10 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S11 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S12 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S13 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S14 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S15 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S16 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S17 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S18 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S19 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S20 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S21 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S22 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S23 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S24 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S25 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S26 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S27 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S28 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |
+| M3 T47 S29 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/history/M3-T47-nesticle-forensic-performance-audit.md) |

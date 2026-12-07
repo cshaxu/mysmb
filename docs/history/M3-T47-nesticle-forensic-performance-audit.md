@@ -119,7 +119,7 @@ AB-required/C-optional RAM-band composition/publication, not the older retained
 or full-screen presenter. S1 confirms the exact local input identities and
 existing evidence before any new executable/source observation.
 
-Reuse [T46 evidence](../../history/M3-T46-dos16-ram-presenter-memory-tiers.md):
+Reuse [T46 evidence](M3-T46-dos16-ram-presenter-memory-tiers.md):
 seven current allocation/lifetime joins, accepted source-pixel equivalence,
 S4 complete historical ranking and S5 removal/space account. Current ABC
 finite diagnostic route measured24.285ms calibrated/26.914ms raw rendering;
@@ -1886,3 +1886,46 @@ ConPTY joins. A full RGB relay would also have to preserve RGB across
 capture and the frame protocol instead of relying on client detection.
 The follow-up is recorded in TODO. No product change, binary rebuild,
 or ROM node or control-edge credit.
+
+## S29 admission - Integrated quality review
+
+Review and reconcile all Q01-Q13 findings against main, run the two native
+suites sequentially and verify the private desktop joins and current six
+Mario product inputs. Preserve explicitly scoped evidence and record the
+host-dependent Q02 follow-up. Audit only. Zero ROM scope.
+
+### S29 P1 and T47 closure
+
+The scoped S5 findings were reviewed against the admitted S receipts and the
+integrated mainline. The dispositions below are limited to the original
+quality audit and its admitted repairs.
+
+| Finding | Final disposition and evidence |
+| --- | --- |
+| Q01 | S8 and S21 retired the unreachable DOS render paths and left one palette-row production path. |
+| Q02 | S10 centralized console attachment. S28 measured the client API limits. Keep the current color compatibility rule until the indexed relay supplies a declared capability. The remaining follow-up is in [TODO](../states/TODO.md#host-diagnostics). |
+| Q03 | S6 verified transactional publication and rollback, including a locked last destination, and explicit optimized-Python acceptance failures. It does not promise crash-atomic updates across all files. |
+| Q04 | S9 connected production DOS gating and clock reset directly. S21 removed duplicate presentation paths and retained the replaceable synchronous producer contracts. |
+| Q05 | S11 centralized Mine pointer routing while retaining separate rendering owners. |
+| Q06 | S13 dispatches each Win32 console record through a bounded synchronous sink. The OS input queue retains its separate owner. |
+| Q07 | S14 shares one in-flight asynchronous console acquire result with explicit teardown and direct resume in both apps. S22 separates Mario's presenter. |
+| Q08 | S27 preserves device queues and repairs Win32 publication order and reset fencing. DOS DMA and Win16 waveOut keep their own lifetime contracts. |
+| Q09 | S12 avoids repeated Win16 menu writes when the applied and requested states agree. |
+| Q10 | S7 saturates Mine's elapsed-time delta in the core with session-owned clock bookkeeping. |
+| Q11 | S18 reuses VT encoding and S20 uses the indexed lookup. S19 retains PPU byte and row comparisons under the current mutable-input contract. Every eligible host submission remains explicit. |
+| Q12 | S22-S26 split the Win32 presenter, PPU cache, area output and handlers, and audio owners. Public game boundaries and ordered side effects retained their scoped evidence. |
+| Q13 | S15-S17 share the legacy build environment, centralize the publication schema and move the scoped tests to their owners. Broader resource-test migration remains optional maintenance. |
+
+Each of the 321 configured tests passed on both native widths with the
+two suites run sequentially. Both named private-desktop product targets
+passed on both widths, with 15 Mario/shared routes and three Mine routes
+per width. Both Windows self-tests and six-profile packaging passed. The
+four legacy profiles retain the S26 source-compatible binaries and ISA
+receipts. No new interactive legacy hardware or RDP qualification was
+performed. The Q02 probe did not qualify real run16 rendering. The open
+external prerequisite is recorded in TODO; the queue order is unchanged.
+
+No ROM labels were in scope, promoted or transferred in S29.
+Historical 1992/1992, retained local 1991/1992 nodes and 4260/4261 feasible
+edges. These receipts do not extend the pending final whole-game
+certification. S1-S29 are closed and the proposal is retained as history.

@@ -1,25 +1,6 @@
 # Project Status
 
-## M3 T47 S28 Packet
-
-| Field | Required record |
-| --- | --- |
-| Identifier Mode | Continuation M3 T47 S28, audit closed. |
-| Admission And Approval | Owner delegates S5 remediation. |
-| Objective | Determine whether client-visible Console APIs can replace the Q02 carrier fingerprint. |
-| Non-goals | Preserve both display routes, input ownership, and host system settings. |
-| Reference Baseline | c736c520. |
-| Candidate Proposal | [S28 admission](../proposals/m3/nesticle-forensic-performance-audit.md#s28-admission---console-capability-evidence). |
-| Files And ABI Surface | Shared Win32 console capability and external indexed-capture boundary; audit only. |
-| Applicable Rules | Execution, architecture, coding and documentation rules. |
-| Verification | Synthetic Win32 buffers under classic, hidden classic, and real API pseudoconsole transport on both widths. |
-| Expected Markers | Zero ROM scope and additions. Retained 1991/1992 nodes and 4260/4261 edges. |
-| Asset Needs | Microsoft Console API contracts, read-only sibling host source, and an authored neutral probe under build. No ROM or distribution. |
-| Reporting Requirements | Record observed cells, mode responses, and public API limits separately. |
-| Stop Conditions | No foreground access, system setting changes, terminal queries, or real game assets. |
-| Exit Criteria | Identify a supported distinguishing contract or record the external capability prerequisite and retained compatibility. |
-| Original Owner Request | Set an implementation goal and apply audit fixes. |
-| Similar-Issue Sweep | Console geometry, mode setup, output conversion, capture and transport in both apps and relay. |
+**Idle.**
 
 ## Current Technical Baseline
 
@@ -29,11 +10,6 @@ alternatives stay in DOS adapters. Win16 now publishes after a slow tick batch
 instead of waiting indefinitely for debt to vanish. Research stays unadmitted.
 Historical1992/1992;retained local1991/1992nodes and4260/4261feasible controls
 unchanged,not an end-to-end certificate.
-
-## S21 Closure
-
-DOS products use their palette-row graphics path exclusively. Both native
-suites and focused snapshot joins passed. Six profiles were refreshed.
 
 ## S22 Closure
 
@@ -74,3 +50,10 @@ Classic and pseudoconsole probes agreed on VT enablement and legacy
 cell projection. Only the observed pseudoconsole stream retained both
 RGB values. Q02 keeps its compatibility rule pending an explicit
 downstream capability. No source or product change.
+
+## T47 Closure
+
+The quality audit and admitted repairs are complete. Both native suites,
+both private-desktop product joins on both widths, and the six Mario
+product checks passed. The remaining console color capability has an
+external host prerequisite. [T47 history](../history/M3-T47-nesticle-forensic-performance-audit.md#s29-p1-and-t47-closure).

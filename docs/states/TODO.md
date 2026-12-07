@@ -19,7 +19,7 @@
   rule until the relay supplies an explicit capability tied to the
   actual console attachment. A future admission must prove both
   native RGB and relayed indexed output across attach/resume.
-  [Q02 evidence](../proposals/m3/nesticle-forensic-performance-audit.md#s28-p1-closure).
+  [Q02 evidence](../history/M3-T47-nesticle-forensic-performance-audit.md#s28-p1-closure).
 
 
 - [ ] **WIN16-ADDITIONAL-HOST-QUALIFICATION:** T44 S11-S13 provides variable
