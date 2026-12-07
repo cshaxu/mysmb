@@ -238,8 +238,8 @@ if(AdmissionPath)
     string(JSON result SET "${result}" MaximumComplete "${maximum}")
     string(JSON result SET "${result}" Incoming "${incoming}")
     if(EXISTS "${root}/docs/states/NODE_TASK_LEDGER.json")
-        find_program(python NAMES python python3 REQUIRED)
-        execute_process(COMMAND "${python}" -B "${root}/tools/node_task_ledger.py" --root "${root}"
+        find_program(node NAMES node REQUIRED)
+        execute_process(COMMAND "${node}" "${root}/tools/node_task_ledger.js" --root "${root}"
             --admission "${AdmissionPath}" COMMAND_ERROR_IS_FATAL ANY)
     endif()
 endif()

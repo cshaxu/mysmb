@@ -4,12 +4,13 @@ The [execution policy](../../rules/EXECUTION.md#node-to-s-responsibility-and-tra
 owns the rule. The [ledger view](../../states/NODE_TASK_LEDGER.md) is generated
 from JSON and provides both node-to-S and S-to-node lookup. These commands
 read neutral metadata only and never repair gameplay or run ROM material.
+The ledger and the CMake governance gate require Node.js 20 or newer.
 
 ## Find the exact current and historical scope
 
 ```powershell
-python tools/node_task_ledger.py --subtask "M2 T19 S3"
-python tools/node_task_ledger.py
+node tools/node_task_ledger.js --subtask "M2 T19 S3"
+node tools/node_task_ledger.js
 ```
 
 `received` is the current primary responsibility. `historical` is the exact
@@ -62,7 +63,7 @@ The example does not register or admit T25. The real receiver and evidence
 must exist first. A sender cannot invent the receiver's acceptance.
 
 ```powershell
-python tools/node_task_ledger.py --transfer build/<task>/transfer.json
+node tools/node_task_ledger.js --transfer build/<task>/transfer.json
 ```
 
 After validation, append the event to JSON and update the listed node receivers.
@@ -70,7 +71,7 @@ Clear `futurePackage` only when actual implementation responsibility is
 accepted. Keep all previous events and historical relations. Then run:
 
 ```powershell
-python tools/node_task_ledger.py --write
+node tools/node_task_ledger.js --write
 cmake "-DAdmissionPath=build/<task>/node-admission.json" -P tools/Verify-NodeProgress.cmake
 ```
 
@@ -86,7 +87,7 @@ Update individual inventory evidence before claiming a new match. Record the
 exact newly completed names in the run's actualMatches; do not include names
 already complete at admission. Transfer every unfinished retained node to an
 accepted successor. Save a closure file with taskId, actualMatches, complete,
-total and evidence, then run `python tools/node_task_ledger.py --closure
+total and evidence, then run `node tools/node_task_ledger.js --closure
 build/<task>/closure.json`. A completed metadata deliverable with unfinished
 custody keeps its S open until transfer; it is not a reason to drop nodes.
 

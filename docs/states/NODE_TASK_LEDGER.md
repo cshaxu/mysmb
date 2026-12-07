@@ -1,7 +1,7 @@
 # Node-to-task responsibility ledger
 
 Generated from [NODE_TASK_LEDGER.json](NODE_TASK_LEDGER.json) by
-`python tools/node_task_ledger.py --write`. JSON owns responsibility/history;
+`node tools/node_task_ledger.js --write`. JSON owns responsibility/history;
 the [inventory](../etc/architecture/smb1-rom-migration-inventory.md) alone owns
 conformance. This view must not be edited independently.
 
@@ -2898,6 +2898,7 @@ claim the whole slice was completed. Future IDs are added here on admission.
 | M3 T48 S9 | 0 | 0 | reference-build-migration; [record](../../docs/proposals/m3/script-toolchain-migration.md) |
 | M3 T48 S10 | 0 | 0 | documentation-gate-migration; [record](../../docs/proposals/m3/script-toolchain-migration.md) |
 | M3 T48 S11 | 0 | 0 | node-progress-gate-migration; [record](../../docs/proposals/m3/script-toolchain-migration.md) |
+| M3 T48 S12 | 0 | 0 | node-task-ledger-migration; [record](../../docs/proposals/m3/script-toolchain-migration.md) |
 | M3 T5 | 0 | - | [record](../../docs/history/M3-T4-vga-indexed-frame.md); [record](../../docs/history/M3-T5-dos16-composition-root.md); S not recorded |
 | M3 T6 | 0 | - | [record](../../docs/history/M3-T5-dos16-composition-root.md); [record](../../docs/history/M3-T6-opennt-mz-link.md); S not recorded |
 | M3 T7 | 0 | - | [record](../../docs/history/M3-T6-opennt-mz-link.md); [record](../../docs/history/M3-T7-dos-hardware-hooks.md); S not recorded |
@@ -4194,3 +4195,4 @@ are not reconstructed as historical promises. Exact scope arrays are in JSON.
 | M3 T48 S9 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/script-toolchain-migration.md) |
 | M3 T48 S10 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/script-toolchain-migration.md) |
 | M3 T48 S11 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/script-toolchain-migration.md) |
+| M3 T48 S12 | 0 | 1992 | none / 0 | none / 0 | closed; [record](../../docs/proposals/m3/script-toolchain-migration.md) |

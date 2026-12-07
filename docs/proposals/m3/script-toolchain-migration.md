@@ -310,3 +310,22 @@ Old and new output agreed for the real repository and a synthetic
 mixed-status inventory with nonempty scope. Both rejected 16 controlled
 defects in inventory, progress, census and forecast. No ROM or product
 changes. Remaining baseline: 131 scripts, 15 PowerShell and 116 Python.
+
+## S12 admission
+
+Migrate the node task ledger to dependency-free JavaScript. The ledger
+replays ownership events, checks structured forecasts and renders a stable
+view from a large JSON file; use native JSON and set operations. Verify
+both outputs and rejection cases against the previous tool. Zero ROM scope.
+
+### S12 P1 closure
+
+The node task ledger now uses dependency-free JavaScript with native
+JSON, maps and sets. Both CMake gates call it. Generated Markdown agrees
+with the previous renderer except for the executable invocation.
+
+The old and new tools agreed on summary, admission, closure, accepted
+transfer and S query results and rejected 17 negative cases. The
+leaving and entering Markdown generators also rejected the other's
+stale invocation. No ROM or product changes. Remaining baseline:
+130 scripts, 15 PowerShell and 115 Python.

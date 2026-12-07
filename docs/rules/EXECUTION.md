@@ -184,7 +184,7 @@ estimate and ownership contract. Empty scope is explicit for infrastructure S.
 
 Ownership transfers are append-only events with a unique ID, exact labels,
 current sender, registered receiver, acceptance attribution and reviewable
-evidence. Validate a proposed event with `python tools/node_task_ledger.py
+evidence. Validate a proposed event with `node tools/node_task_ledger.js
 --transfer build/<task>/transfer.json`; then append it, update each node's
 receiver, and regenerate with `--write`. The validator replays all events and
 rejects missing or duplicate receivers, a wrong sender, unaccepted transfers,

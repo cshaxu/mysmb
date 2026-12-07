@@ -77,10 +77,10 @@ foreach(link IN LISTS links)
     endif()
 endforeach()
 
-find_program(python NAMES python python3 REQUIRED)
+find_program(node NAMES node REQUIRED)
 execute_process(COMMAND "${CMAKE_COMMAND}" "-DRepositoryRoot=${root}" -P
     "${root}/tools/Verify-NodeProgress.cmake" COMMAND_ERROR_IS_FATAL ANY)
-execute_process(COMMAND "${python}" -B "${root}/tools/node_task_ledger.py" --root "${root}"
+execute_process(COMMAND "${node}" "${root}/tools/node_task_ledger.js" --root "${root}"
     COMMAND_ERROR_IS_FATAL ANY)
 execute_process(COMMAND git -c core.quotePath=false -C "${root}" ls-files --cached --others --exclude-standard -- "*.md"
     OUTPUT_VARIABLE markdown OUTPUT_STRIP_TRAILING_WHITESPACE COMMAND_ERROR_IS_FATAL ANY)
