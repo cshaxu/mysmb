@@ -1,23 +1,23 @@
 # Project Status
 
-## M3 T48 S26 Packet
+## M3 T48 S27 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T48 S26, implementation closed. |
+| Identifier Mode | Continuation M3 T48 S27, implementation closed. |
 | Admission And Approval | Owner directly commissions repository-wide script cleanup and migration. |
-| Objective | Migrate DOS copy runner and isolated 8086 timing preparation to CMake. |
+| Objective | Migrate cache allocation receipt parser and its failure fixtures. |
 | Non-goals | Preserve live tests, manual operating tools and applicable ROM evidence. |
-| Reference Baseline | 675672d6. |
-| Candidate Proposal | [S26 admission](../proposals/m3/script-toolchain-migration.md#s26-admission). |
-| Files And ABI Surface | Slot-copy host target, DOSBox runner and private 8086 benchmark build setup. |
+| Reference Baseline | 68e40435. |
+| Candidate Proposal | [S27 admission](../proposals/m3/script-toolchain-migration.md#s27-admission). |
+| Files And ABI Surface | DOS allocation witness, CTest, Ninja cache integration and reproducer docs. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
-| Verification | Compare generated probes, compile/link the isolated candidate and run the copy checks. |
+| Verification | Compare natural and pressure receipts and run the registered tests at both widths. |
 | Expected Markers | Zero ROM scope and credit. Retained 1991/1992 nodes and 4260/4261 edges. |
-| Asset Needs | Existing installed DOSBox and legacy tools, private build products and synthetic input. |
+| Asset Needs | Neutral test cases and existing DOSBox allocation receipts below build. |
 | Reporting Requirements | State each removed script, evidence of retirement, and exact remaining count. |
 | Stop Conditions | A live consumer or unique reproducible contract lacks a successor. |
-| Exit Criteria | Preserve private fixture output, original settings and the 8086 timing/source scope. |
+| Exit Criteria | Preserve seven injected cache cases, the pressure route and the receipt schema. |
 | Original Owner Request | Audit every PowerShell and Python script. Delete obsolete scripts first. For retained scripts prefer CMD, then CMake, then JavaScript. |
 | Similar-Issue Sweep | All tracked PowerShell and Python, CMake commands, imports, and current documentation. |
 

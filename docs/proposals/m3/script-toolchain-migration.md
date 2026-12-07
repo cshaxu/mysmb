@@ -657,3 +657,24 @@ historical rejection mode correctly rejects a successful modern probe;
 no obsolete executable was run. DOSBox configuration was unchanged.
 No product change or ROM credit. Remaining original baseline: 96
 Python scripts plus one transitional reader.
+
+## S27 admission
+
+Migrate the DOS cache allocation receipts and neutral parser fixture
+to JavaScript. Preserve the selected AB/C tier, allocator accounting,
+MCB census and separate pressure contract. Rebind the actual Ninja
+integration and compare both receipt modes. Zero ROM scope.
+
+### S27 P1 closure
+
+The cache allocation verifier and its owner test now use JavaScript.
+Both the natural mode and the 64 KiB pressure mode emitted the same
+structured reports as the original tool on existing DOSBox output.
+
+The neutral fixture covers tier/accounting contradictions and both
+valid optional-C outcomes under pressure. The named CTest passed on
+both widths. The standard Ninja target also compiled/linked the probe,
+ran DOSBox with the supplied unchanged configuration, and passed the
+new verifier on all seven allocation cases. No product or ROM credit.
+Remaining original baseline: 94 Python scripts and one transitional
+reader.

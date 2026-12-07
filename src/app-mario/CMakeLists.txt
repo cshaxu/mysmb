@@ -27,8 +27,9 @@ set(MYSMB_DOS_TOOLCHAIN_DIR "${CMAKE_SOURCE_DIR}/tools/dos16" CACHE PATH "Instal
 set(MYSMB_CACHE_PRODUCT_DIR "" CACHE PATH "Existing optimized DOS16 product objects for cache qualification")
 set(MYSMB_DOSBOX_EXECUTABLE "" CACHE FILEPATH "Installed DOSBox for explicit host qualification")
 set(MYSMB_DOSBOX_CONFIG "" CACHE FILEPATH "Unmodified owner DOSBox configuration")
-add_test(NAME mysmb.dos16-cache-receipt COMMAND ${Python3_EXECUTABLE}
-    "${CMAKE_SOURCE_DIR}/test/app-mario/kvm/platform/dos16/test_cache_receipt.py")
+find_program(MYGAMES_NODE_EXECUTABLE NAMES node REQUIRED)
+add_test(NAME mysmb.dos16-cache-receipt COMMAND "${MYGAMES_NODE_EXECUTABLE}" --test
+    "${CMAKE_SOURCE_DIR}/test/app-mario/kvm/platform/dos16/test_cache_receipt.js")
 add_test(NAME mysmb.dos16-cache-matrix COMMAND ${Python3_EXECUTABLE}
     "${CMAKE_SOURCE_DIR}/test/app-mario/kvm/platform/dos16/test_cache_matrix.py")
 if(WIN32)
@@ -48,7 +49,7 @@ if(WIN32)
             "-DDosBoxExecutable=${MYSMB_DOSBOX_EXECUTABLE}"
             "-DDosBoxConfiguration=${MYSMB_DOSBOX_CONFIG}"
             -P "${CMAKE_SOURCE_DIR}/tools/Invoke-Dos16CacheProbe.cmake"
-        COMMAND ${Python3_EXECUTABLE} "${CMAKE_SOURCE_DIR}/tools/VerifyDos16CacheReceipt.py"
+        COMMAND "${MYGAMES_NODE_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tools/VerifyDos16CacheReceipt.js"
             "${CMAKE_BINARY_DIR}/dos16-cache-probe"
         USES_TERMINAL VERBATIM)
     add_custom_target(mysmb_dos16_cache_matrix_integration

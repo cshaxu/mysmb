@@ -28,11 +28,11 @@ Invoke-Dos16CacheProbe.cmake additionally supports `-DConventionalPressureKiB=64
 It creates a local, project-authored DOS COM helper, frees that helper's copied
 environment and retains64KiB including its PSP (plus the DOS MCB). Run the same
 probe without allocation denial; an actual smaller largest-free block must
-leave at least AB running; C may still fit. VerifyDos16CacheReceipt.py --pressure verifies this route.
+leave at least AB running; C may still fit. `node tools/VerifyDos16CacheReceipt.js <run-directory> --pressure` verifies this route.
 The helper disappears with that private DOSBox process. No TSR is installed
 on the user's system and no emulator CPU/memory/device option is changed.
 
-test_cache_receipt.py owns malformed/incomplete/contradictory receipt rejection
+test_cache_receipt.js owns malformed/incomplete/contradictory receipt rejection
 using invented neutral records. The real matrix owns allocator fallback,
 required-cache exit, optional-cache retention, and cleanup boundaries. Neither
 proves ROM semantics, exact PPU pixels or performance; those have separate
