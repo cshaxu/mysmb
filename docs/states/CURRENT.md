@@ -1,6 +1,25 @@
 # Project Status
 
-**Idle.**
+## M3 T48 S61 Packet
+
+| Field | Required record |
+| --- | --- |
+| Identifier Mode | Corrective M3 T48 S61, implementation closed. |
+| Admission And Approval | Owner reopens T48 and approves three consecutive S tasks. |
+| Objective | Reconcile all 46 MyNES C probes and prove the test fixture boundary. |
+| Non-goals | Preserve product code and existing ROM certification scope. |
+| Reference Baseline | f53524fa. |
+| Candidate Proposal | [S61 admission](../history/M3-T48-script-toolchain-migration.md#s61-admission). |
+| Files And ABI Surface | Reference recorder sources, CMake project, reference usage records. |
+| Applicable Rules | Execution, architecture, coding, documentation and source policy. |
+| Verification | Audit references and formats; build and exercise one default and one optional reference target. |
+| Expected Markers | No new game logic or ROM conformance credit. |
+| Asset Needs | Read-only sibling NXVM/MyNES MIT-licensed source at e8106c056, exported below ignored build for fixture comparison. Owner-supplied Nintendo ROM is nonredistributable and may be used locally below build for focused recorder parity only. No upstream code or protected data enters Git. |
+| Reporting Requirements | Give each probe an explicit disposition and give test scope and remaining count. |
+| Stop Conditions | Evidence lineage, observable behavior or native-reference ABI is lost. |
+| Exit Criteria | Inventory reconciled and default/custom reference target boundary tested. |
+| Original Owner Request | Follow win16style and move C tooling to CMD, CMake or JavaScript where equivalent. |
+| Similar-Issue Sweep | All 46 tools C sources, project and optional entry points, documented and recorded evidence. |
 
 ## Current Technical Baseline
 

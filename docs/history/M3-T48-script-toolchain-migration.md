@@ -1555,3 +1555,85 @@ There is no new actual Win3.1 host run. The M2 audit registry retains the
 pre-existing stale source fingerprint reported by S51. Archived replays
 that were unavailable during migration retain their previous evidence scope.
 No game code, product publication or ROM conformance credit in S60.
+
+## S61 admission
+
+Reopen T48 at the owner's request. Audit the 46 C sources in tools and
+their two headers. Retire a route only after its current caller and
+validation evidence are accounted for. Test the reference boundary against
+an ignored export of sibling MIT-licensed NXVM/MyNES at `e8106c056`.
+The owner-supplied Nintendo ROM may be read for local parity only, with
+every trace and compiled fixture below ignored build.
+
+S62 separates reference orchestration and binary record handling from
+MyNES machine control. S63 tests an equivalent Windows sharing conflict
+and runs the integrated verification. Source and test ownership take
+precedence over making an interpreter reimplement a native API.
+
+### S61 probe dispositions
+
+The table indexes every tracked C input at the baseline. The named route or
+source-introduction commit provides the lineage for its independent evidence.
+Default and optional routes are retained where they provide distinct execution
+inputs, observation points, or record formats.
+
+| Baseline source | Source introduction | Disposition |
+| --- | --- | --- |
+| `tools/reference_block_query_integration_probe.c` | `65cab611` | Keep independently invocable native reference route |
+| `tools/reference_bloober_integration_probe.c` | `bc495b0b` | Keep independently invocable native reference route |
+| `tools/reference_bounding_box_clip_probe.c` | `e99c1b12` | Keep independently invocable native reference route |
+| `tools/reference_bounding_box_core_probe.c` | `d617f0fa` | Keep independently invocable native reference route |
+| `tools/reference_bowser_half_integration_probe.c` | `0c651cb8` | Keep independently invocable native reference route |
+| `tools/reference_bowser_integration_probe.c` | `18899267` | Keep independently invocable native reference route |
+| `tools/reference_bridge_integration_probe.c` | `48982f1b` | Keep independently invocable native reference route |
+| `tools/reference_bump_probe.c` | `f89d409d` | Keep default recording route |
+| `tools/reference_chk_under_enemy_probe.c` | `438011d6` | Keep independently invocable native reference route |
+| `tools/reference_coin_output_probe.c` | `e421e775` | Keep independently invocable native reference route |
+| `tools/reference_end_level_integration_probe.c` | `43564e53` | Keep independently invocable native reference route |
+| `tools/reference_enemy_graphics_output_probe.c` | `b84acdb4` | Keep independently invocable native reference route |
+| `tools/reference_enemy_jump_probe.c` | `21348f42` | Move case preparation and record encoding to JavaScript |
+| `tools/reference_enemy_landing_probe.c` | `281b141e` | Move case preparation and record encoding to JavaScript |
+| `tools/reference_enemy_movement_integration_probe.c` | `3ae135e3` | Keep independently invocable native reference route |
+| `tools/reference_enemy_terrain_integration_probe.c` | `8dfd61ab` | Keep independently invocable native reference route |
+| `tools/reference_fireball_background_probe.c` | `54d95093` | Move case preparation and record encoding to JavaScript |
+| `tools/reference_fireball_hit_integration_probe.c` | `2eb6972c` | Keep independently invocable native reference route |
+| `tools/reference_firebar_integration_probe.c` | `6690a95d` | Keep independently invocable native reference route |
+| `tools/reference_fireworks_integration_probe.c` | `a67481ab` | Keep independently invocable native reference route |
+| `tools/reference_flagpole_output_probe.c` | `850645f4` | Keep independently invocable native reference route |
+| `tools/reference_flame_integration_probe.c` | `a56692a9` | Keep independently invocable native reference route |
+| `tools/reference_flying_cheep_integration_probe.c` | `d2dfd175` | Keep independently invocable native reference route |
+| `tools/reference_frame_recorder.c` | `56bc2264` | Keep default recording route |
+| `tools/reference_geometry_core_probe.c` | `7da7ffd1` | Keep independently invocable native reference route |
+| `tools/reference_hammer_bg_probe.c` | `7c27143a` | Keep independently invocable native reference route |
+| `tools/reference_hammer_bro_integration_probe.c` | `0fba3d5c` | Keep independently invocable native reference route |
+| `tools/reference_hammer_output_probe.c` | `9b0cbf9b` | Keep independently invocable native reference route |
+| `tools/reference_jump_hammer_integration_probe.c` | `ec90c1ee` | Keep independently invocable native reference route |
+| `tools/reference_kill_enemy_above_block_probe.c` | `af2ab904` | Keep independently invocable native reference route |
+| `tools/reference_lakitu_integration_probe.c` | `0e512e7e` | Keep independently invocable native reference route |
+| `tools/reference_large_platform_output_probe.c` | `618e3051` | Keep independently invocable native reference route |
+| `tools/reference_non_solids_probe.c` | `07f581b3` | Keep independently invocable native reference route |
+| `tools/reference_oam_helper_probe.c` | `a93e90e2` | Keep independently invocable native reference route |
+| `tools/reference_object_box_probe.c` | `7610a37b` | Keep independently invocable native reference route |
+| `tools/reference_piranha_integration_probe.c` | `1c2c5453` | Keep independently invocable native reference route |
+| `tools/reference_platform_integration_probe.c` | `c279b2c3` | Keep independently invocable native reference route |
+| `tools/reference_platform_movement_integration_probe.c` | `5c362b88` | Keep independently invocable native reference route |
+| `tools/reference_player_difference_probe.c` | `d11fcd93` | Keep default recording route |
+| `tools/reference_podoboo_integration_probe.c` | `7e84772a` | Keep independently invocable native reference route |
+| `tools/reference_power_up_output_probe.c` | `b7983c44` | Keep independently invocable native reference route |
+| `tools/reference_powerup_integration_probe.c` | `0490db60` | Keep independently invocable native reference route |
+| `tools/reference_sound_command_probe.c` | `e651c57e` | Keep independently invocable native reference route |
+| `tools/reference_terrain_connection_probe.c` | `8d89e79d` | Keep independently invocable native reference route |
+| `tools/reference_vine_output_probe.c` | `1a6b3682` | Keep independently invocable native reference route |
+| `tools/reference_x_counter_integration_probe.c` | `a69085a4` | Keep independently invocable native reference route |
+
+### S61 P1 closure
+
+All 46 probes have a named disposition. The modern MyNES interactive CLI
+exposes register reads, memory access, stepping and breakpoints. Its public
+commands do not expose CPU register writes or the full observer contract
+used by these fixtures. No route was proven redundant. A clean export of
+the legacy driver built the default frame recorder and optional EnemyJump
+probe. Both rejected missing arguments with status 64. With the local ROM
+they produced a 4,421-byte frame record and four 4,112-byte EnemyJump
+records plus their header. These are migration baselines, with zero ROM
+conformance credit.
