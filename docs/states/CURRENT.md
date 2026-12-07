@@ -1,25 +1,25 @@
 # Project Status
 
-## M3 T47 S22 Packet
+## M3 T47 S23 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T47 S22, implementation closed. |
+| Identifier Mode | Continuation M3 T47 S23, implementation closed. |
 | Admission And Approval | Owner delegates S5 remediation. |
-| Objective | Move Mario Win32 presenter ownership and device transitions out of the game loop. |
-| Non-goals | Preserve input semantics, timing and device transition order. |
-| Reference Baseline | e25d4159. |
-| Candidate Proposal | [S22 admission](../proposals/m3/nesticle-forensic-performance-audit.md#s22-admission---win32-presenter-ownership). |
-| Files And ABI Surface | Mario Win32 presenter module, entry point and integration check bindings. |
+| Objective | Separate PPU cache preparation from composition. |
+| Non-goals | Preserve frame pixels, cache dependencies, public ABI and cache lifetimes. |
+| Reference Baseline | 1e655b27. |
+| Candidate Proposal | [S23 admission](../proposals/m3/nesticle-forensic-performance-audit.md#s23-admission---ppu-cache-ownership). |
+| Files And ABI Surface | Mario PPU cache/frame sources and compiler source lists. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
-| Verification | Native suites, real Win32 host paths both widths and six local products. |
+| Verification | Pixel and damage fixtures, native suites, legacy builds and six local products. |
 | Expected Markers | Zero ROM scope and additions. Retained 1991/1992 nodes and 4260/4261 edges. |
 | Asset Needs | Previously admitted local build inputs and archive tools. |
-| Reporting Requirements | Report ownership and regressions. |
-| Stop Conditions | Lost visibility, input, borrowed console identity or exit cleanup. |
-| Exit Criteria | Both widths and local products pass their applicable checks. |
+| Reporting Requirements | Report moved owners and parity evidence. |
+| Stop Conditions | Correctness drift, new render-loop dispatch or a legacy product failure. |
+| Exit Criteria | Pixel and damage checks pass and all six products validate. |
 | Original Owner Request | Set an implementation goal and apply audit fixes. |
-| Similar-Issue Sweep | Startup, Tab, fallback and teardown in the Mario Win32 root. |
+| Similar-Issue Sweep | All cache bind and prepare calls, source lists and DOS optimization settings. |
 
 ## Current Technical Baseline
 
@@ -29,12 +29,6 @@ alternatives stay in DOS adapters. Win16 now publishes after a slow tick batch
 instead of waiting indefinitely for debt to vanish. Research stays unadmitted.
 Historical1992/1992;retained local1991/1992nodes and4260/4261feasible controls
 unchanged,not an end-to-end certificate.
-
-## S15 Closure
-
-DOS and Win16 Mario builders share the OpenNT environment and path handling.
-All four legacy products rebuilt byte-for-byte. The generated 8086 benchmark
-builder compiled successfully. No game sources changed.
 
 ## S16 Closure
 
@@ -75,3 +69,8 @@ suites and focused snapshot joins passed. Six profiles were refreshed.
 Mario Win32 presenter transitions have a dedicated owner. Both native
 suites and both private-desktop joins passed. Six profiles were packaged
 locally.
+
+## S23 Closure
+
+PPU cache preparation has a separate source owner. Native suites and both
+synthetic DOS video probes passed. Six products were packaged locally.

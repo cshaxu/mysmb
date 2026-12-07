@@ -1666,3 +1666,31 @@ Tab, focus handling, recovery, snapshots, and interactive CMD exit. The
 native product self-tests, both 8086 inventories and six-profile local
 packaging also passed. No fresh RDP or legacy interactive test was run.
 Zero ROM scope or new matches. Other Q12 module boundaries remain open.
+
+## S23 admission - PPU cache ownership
+
+Implement the PPU portion of Q12. Move cache preparation and binding to a
+dedicated owner. Keep composition, view lifetime and the public PPU
+interface in place. Compare existing pixel and damage fixtures across
+supported build paths. Zero ROM scope.
+
+### S23 P1 closure
+
+Frame cache binding, CHR preparation, and palette-slot/damage calculation
+now reside in frame_cache.c. Frame composition and borrowed view lifetime
+remain in frame.c. Both owners use the same private pattern-byte accessor.
+Four existing prepare sites still run CHR before palette slots. Cache field
+layout, invalidation comparisons and pixel-path calls are preserved.
+
+The sweep covered every preparation entry, native product link, both
+OpenNT builders and the DOS device probe object owner. Legacy safe render
+flags are applied to both units. Each native width passed 289/289,
+including row, palette slot, damage and sprite-pixel fixtures. Both DOS
+device probes linked with the split objects and each passed 61440
+synthetic buffered/direct pixel comparisons with zero mismatches, plus
+two graphics/text round trips. The DOSBox configuration hash was unchanged.
+
+All six profiles built and passed local packaging. Both 8086 ISA scans
+reported zero newer instruction candidates. No new full-game DOS/Win16
+interactive run or rendering performance measurement. No ROM node or
+edge matches changed. Q12 area and audio source ownership remain open.

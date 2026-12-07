@@ -24,7 +24,7 @@ $kvmIncludeDirectory = Join-Path (Split-Path -Parent (Split-Path -Parent $Source
 $dos16Root = Join-Path (Split-Path -Parent (Split-Path -Parent $SourceRoot)) 'src/lib/dos16'
 $dos16IncludeDirectory = $kvmIncludeDirectory
 $pythonExecutable = (Get-Command python -ErrorAction Stop).Source
-$safeRenderSources = @('kvm/ppu/frame.c','kvm/io/planar_frame.c','kvm/io/palette_pairs.c','kvm/io/palette_expand.c',
+$safeRenderSources = @('kvm/ppu/frame.c','kvm/ppu/frame_cache.c','kvm/io/planar_frame.c','kvm/io/palette_pairs.c','kvm/io/palette_expand.c',
     'kvm/platform/dos16/palette_expand.c','kvm/platform/dos16/nibble_expand.c','kvm/platform/dos16/slot_copy.c','kvm/platform/dos16/planar_row.c')
 $sources = @(
     'core/whirlpool.c',
@@ -82,7 +82,7 @@ $sources = @(
     'core/oam/bloober_gfx.c', 'core/oam/podoboo_gfx.c', 'core/oam/normal_enemy_gfx.c',
     'core/oam/spiny_gfx.c', 'core/oam/hammer_bro_gfx.c', 'core/oam/bowser_gfx.c', 'core/oam/bowser_flame_gfx.c', 'core/endgame_objects.c', 'core/oam/flagpole_gfx.c',
     'core/oam/small_platform_gfx.c',
-    'kvm/ppu/frame.c', 'core/status.c',
+    'kvm/ppu/frame.c','kvm/ppu/frame_cache.c', 'core/status.c',
     'core/observation.c',
     'kvm/text/observer_snapshot.c',
     'kvm/text/elements.c', 'kvm/text/compact_elements.c', 'kvm/text/layout.c', 'kvm/text/actor_scene.c',
