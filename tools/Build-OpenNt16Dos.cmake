@@ -55,12 +55,13 @@ foreach(path "${runtime}" "${stack}" "${runtime_include}" "${lib}")
     endif()
 endforeach()
 file(MAKE_DIRECTORY "${output}")
-find_program(python NAMES python REQUIRED)
+find_program(node NAMES node REQUIRED)
 set(compile_flags /nologo /AL ${isa} /Gs)
 set(dos_defines /D MYSMB_DOS16_TARGET /D MYGAMES_DOS16_TARGET)
 set(shared_includes /I "${lib}" /I "${runtime_include}")
 set(app_includes /I "${IncludeDirectory}" /I "${IncludeDirectory}/kvm" ${shared_includes})
 if(RomPath)
+    find_program(python NAMES python REQUIRED)
     file(REAL_PATH "${RomPath}" rom)
     set(generated "${output}/local-rom")
     foreach(generator smb_rom_codegen smb_title_codegen)
@@ -120,7 +121,7 @@ if(NOT entry_source MATCHES "(^|\n)[ \t]*int[ \t]+main[ \t]*\\([ \t]*void[ \t]*\
 endif()
 legacy_compile("Compile DOS startup" ${compile_flags} /c /Fomysmb-startup.obj /I
     "${runtime_include}" "${SourceRoot}/kvm/platform/dos16/process_startup.c")
-legacy_run("DOS CRT consumers" "${python}" -B "${CMAKE_CURRENT_LIST_DIR}/VerifyDos16StartupConsumers.py"
+legacy_run("DOS CRT consumers" "${node}" "${CMAKE_CURRENT_LIST_DIR}/VerifyDos16StartupConsumers.js"
     ${objects} mysmb-startup.obj)
 list(REMOVE_ITEM objects "${entry}")
 legacy_group_objects(smbgrp groups ${objects})
@@ -134,6 +135,6 @@ if(NOT CompileOnly)
     if(NOT result STREQUAL "0")
         message(FATAL_ERROR "DOS link failed (${result})")
     endif()
-    legacy_run("DOS memory receipt" "${python}" -B "${CMAKE_CURRENT_LIST_DIR}/VerifyDos16Memory.py"
+    legacy_run("DOS memory receipt" "${node}" "${CMAKE_CURRENT_LIST_DIR}/VerifyDos16Memory.js"
         "${output}" --limit-loader-allocation "--near-heap-reserve=${NearHeapReserveBytes}")
 endif()

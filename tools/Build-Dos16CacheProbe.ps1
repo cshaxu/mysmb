@@ -16,7 +16,7 @@ if(!$output.StartsWith($build,[StringComparison]::OrdinalIgnoreCase) -or
 $compiler=Join-Path $repository 'tools/dos16/cl16.exe'
 $linker=Join-Path $repository 'tools/dos16/link16.exe'
 $include=Join-Path $repository 'tools/dos16/runtime/INC'
-$python=(Get-Command python).Source
+$node=(Get-Command node).Source
 New-Item -ItemType Directory -Force $output | Out-Null
 $oldPath=$env:PATH;$oldTemp=$env:TEMP;$oldTmp=$env:TMP
 $env:PATH=(Split-Path $compiler)+';'+(Join-Path $env:SystemRoot 'System32')
@@ -37,7 +37,7 @@ try {
                 Copy-Item -LiteralPath (Join-Path $product $member) -Destination $member -Force
             }
             Copy-Item -LiteralPath (Join-Path $repository 'tools/dos16/runtime/LIB/LLIBCE.LIB') -Destination RT.LIB -Force
-            & $python (Join-Path $repository 'tools/VerifyDos16StartupConsumers.py') probe.obj slot.obj
+            & $node (Join-Path $repository 'tools/VerifyDos16StartupConsumers.js') probe.obj slot.obj
             if($LASTEXITCODE){throw 'Unsupported copy-probe startup consumer.'}
             @("mysmb-startup.obj+`nprobe.obj+`nslot.obj+`nmysmb-stack.obj",'mysmb-dos16.exe','mysmb-dos16.map','RT.LIB;') | Set-Content -Encoding ascii probe.rsp
             return
@@ -64,7 +64,7 @@ try {
         if($Benchmark) {
             & $compiler @flags /D MYSMB_LOCAL_TITLE /I (Join-Path $product 'local-rom') /c /Foprobe.obj (Join-Path $repository 'test/app-mario/kvm/platform/dos16/cache_factorial_probe.c')
             if($LASTEXITCODE){throw 'Factorial benchmark compilation failed.'}
-            & $python (Join-Path $repository 'tools/VerifyDos16StartupConsumers.py') probe.obj
+            & $node (Join-Path $repository 'tools/VerifyDos16StartupConsumers.js') probe.obj
             if($LASTEXITCODE){throw 'Unsupported benchmark startup consumer.'}
             $replacement='probe.obj+'
         } else {
@@ -74,7 +74,7 @@ try {
         if($LASTEXITCODE){throw 'Observed product entry compilation failed.'}
         & $compiler @flags /D _fmalloc=cache_fmalloc /D _nmalloc=cache_nmalloc /D _ffree=cache_ffree /D _nfree=cache_nfree /D intdos=cache_intdos /c /Foroot.obj (Join-Path $repository 'src/app-mario/kvm/platform/dos16/dos16_root.c')
         if($LASTEXITCODE){throw 'Observed root compilation failed.'}
-        & $python (Join-Path $repository 'tools/VerifyDos16StartupConsumers.py') probe.obj entry.obj root.obj
+        & $node (Join-Path $repository 'tools/VerifyDos16StartupConsumers.js') probe.obj entry.obj root.obj
         if($LASTEXITCODE){throw 'Probe introduced an unsupported startup vector consumer.'}
         $replacement="probe.obj+`nentry.obj+`nroot.obj+"
         }
@@ -84,7 +84,7 @@ try {
     } else {
         & $linker /nologo /NOE /NOD /SEGMENTS:2048 '@probe.rsp'
         if($LASTEXITCODE){throw 'Probe link failed.'}
-        & $python (Join-Path $repository 'tools/VerifyDos16Memory.py') $output --limit-loader-allocation --near-heap-reserve=4096
+        & $node (Join-Path $repository 'tools/VerifyDos16Memory.js') $output --limit-loader-allocation --near-heap-reserve=4096
         if($LASTEXITCODE){throw 'Probe loader bound failed.'}
     }
 } finally {Pop-Location;$env:PATH=$oldPath;$env:TEMP=$oldTemp;$env:TMP=$oldTmp}

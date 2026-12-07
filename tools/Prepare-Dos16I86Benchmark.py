@@ -15,14 +15,16 @@ def main():
     for owner in ('src/app-mario', 'src/lib', 'test/app-mario/kvm/io'):
         shutil.copytree(repository / owner, tree / owner, dirs_exist_ok=True)
     (tree / 'tools').mkdir(parents=True, exist_ok=True)
-    for script in (repository / 'tools').glob('*.py'):
+    for script in sorted((repository / 'tools').iterdir()):
+        if script.suffix not in ('.py', '.js'):
+            continue
         shutil.copyfile(script, tree / 'tools' / script.name)
     builder = (repository / 'tools/Build-OpenNt16Dos.cmake').read_text()
     builder = builder.replace('set(InstructionSet Accelerated)', 'set(InstructionSet 8086)')
     builder = builder.replace('get_filename_component(repository "${CMAKE_CURRENT_LIST_DIR}/.." ABSOLUTE)',
         f'set(repository [=[{repository.as_posix()}]=])')
-    builder = builder.replace('${CMAKE_CURRENT_LIST_DIR}/VerifyDos16Memory.py',
-        '${repository}/tools/VerifyDos16Memory.py')
+    builder = builder.replace('${CMAKE_CURRENT_LIST_DIR}/VerifyDos16Memory.js',
+        '${repository}/tools/VerifyDos16Memory.js')
     (tree / 'tools/Build-OpenNt16Dos.cmake').write_text(builder)
     for script in ('Legacy16Build.cmake', 'OpenNt16DosSources.cmake'):
         shutil.copyfile(repository / 'tools' / script, tree / 'tools' / script)

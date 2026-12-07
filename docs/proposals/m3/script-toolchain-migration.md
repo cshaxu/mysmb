@@ -376,3 +376,26 @@ The NativeVideo guest run compared all 61,440 pixels with zero
 mismatches on both output paths, switched twice, and restored mode 3.
 No interactive input qualification, product change, or ROM conformance
 credit. Remaining baseline: 125 scripts, 10 PowerShell and 115 Python.
+
+## S15 admission
+
+Migrate the OMF CRT consumer audit and MZ memory receipt to
+JavaScript buffers. Port the existing synthetic MZ fixture and rebind
+the product/cache probe and benchmark input owners. Existing local DOS
+objects and link artifacts remain below build. ISA disassembly has
+separate dependencies and remains a separate receiving S. Zero ROM scope.
+
+### S15 P1 closure
+
+JavaScript now owns the DOS MZ memory and OMF startup checks
+and the existing synthetic memory fixture. Product, cache probe and
+isolated benchmark preparation call the migrated owners.
+
+The new fixture passed 19 cases and idempotence. Both versions agreed
+on a real local linker map, the capped executable bytes, and existing
+OMF objects. Eight synthetic OMF checks covered non-consumer records,
+flagged symbols, and invalid or truncated records. Both 8086 and
+accelerated synthetic DOS products built using the migrated checks.
+The benchmark preparation selected the migrated validators. No real
+product release or ROM credit. Remaining baseline: 122 scripts,
+10 PowerShell and 112 Python.
