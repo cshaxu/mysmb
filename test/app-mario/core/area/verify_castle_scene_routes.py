@@ -10,8 +10,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(_REPOSITORY / "tools"))
-from smb_asm_index_bridge import index_listing
-from smb_enemy_data_audit import check_literal_span
+from smb_asm_index_bridge import check_literal_span, index_listing
 from smb_nrom import read_nrom
 
 SIZE = 4409

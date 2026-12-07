@@ -787,3 +787,24 @@ widths ran the actual Ninja symbol target and passed index and enemy
 binding unit tests. The historical reviewed listing remains unavailable.
 No product change or ROM credit. Remaining original baseline: 85
 Python scripts, plus the transitional NROM reader and index bridge.
+
+## S33 admission
+
+Migrate the manual enemy stream binding audit and its owned
+synthetic tests. Reuse the new listing indexer and its iNES reader,
+retain the sole Python area-scene caller through a bounded adapter,
+and compare the complete synthetic binding receipt. Zero ROM scope.
+
+### S33 P1 closure
+
+The enemy stream binding auditor uses the shared JavaScript
+listing index and NROM read. Its original test name runs the three
+JavaScript test groups. The Python listing bridge and literal checker
+remain for the single area-scene caller.
+
+All 34 stream receipts, pointer bindings and the synthetic shared
+terminator matched the previous tool. All 14 original rejection
+cases are retained. Both host widths passed the registered test.
+No original listing route was replayed, no product changes or ROM
+credit. Remaining original baseline: 83 Python scripts plus two
+temporary helpers.
