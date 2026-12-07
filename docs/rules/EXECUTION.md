@@ -48,7 +48,7 @@ allocating a new number. CURRENT contains only the replacement active packet.
 
 ## Documentation Governance Gate
 
-Every closure runs `powershell -NoProfile -ExecutionPolicy Bypass -File tools/Verify-DocumentationGovernance.ps1 -RepositoryRoot .`. The gate checks topology, required authorities, links, active-packet fields, and absence of local paths in tracked Markdown. Passing it does not replace a semantic review.
+Every closure runs `cmake -DRepositoryRoot=. -P tools/Verify-DocumentationGovernance.cmake`. The gate checks topology, required authorities, links, active-packet fields, and absence of local paths in tracked Markdown. Passing it does not replace a semantic review.
 
 ## Milestone Closure Evidence
 

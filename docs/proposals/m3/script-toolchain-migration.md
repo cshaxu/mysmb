@@ -275,3 +275,21 @@ equivalent byte for byte. All four rejected a missing-argument launch
 with code 64 without loading ROMs. No snapshots, native product changes
 or ROM conformance credit. Remaining baseline: 133 PowerShell/Python
 scripts (17 PowerShell, 116 Python).
+
+## S10 admission
+
+Migrate the mandatory documentation gate to CMake script mode. Preserve
+authority, packet and queue validation, tracked and unignored Markdown
+checks, and both downstream ledger validators. Zero ROM scope.
+
+### S10 P1 closure
+
+CMake now owns the mandatory documentation gate. It validates the
+repository authorities, active packet, queue and local paths, then
+runs the existing node progress and task ledger validators.
+
+The old and new gates both accepted the baseline and rejected five
+controlled defects covering packet fields, missing queue links,
+completed tasks in the queue, local paths and malformed text.
+No Mario product code or ROM evidence changed. Remaining baseline:
+132 scripts, 16 PowerShell and 116 Python.

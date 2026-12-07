@@ -1,23 +1,23 @@
 # Project Status
 
-## M3 T48 S9 Packet
+## M3 T48 S10 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T48 S9, implementation closed. |
+| Identifier Mode | Continuation M3 T48 S10, implementation closed. |
 | Admission And Approval | Owner directly commissions repository-wide script cleanup and migration. |
-| Objective | Consolidate the three reference recorder and probe build wrappers into one CMake project. |
+| Objective | Migrate the documentation governance gate to CMake. |
 | Non-goals | Preserve live tests, manual operating tools and applicable ROM evidence. |
-| Reference Baseline | bd7bf975. |
-| Candidate Proposal | [S9 admission](../proposals/m3/script-toolchain-migration.md#s9-admission). |
-| Files And ABI Surface | Reference build wrappers, their invariant target names and documented invocation. |
+| Reference Baseline | 3dbd5e6f. |
+| Candidate Proposal | [S10 admission](../proposals/m3/script-toolchain-migration.md#s10-admission). |
+| Files And ABI Surface | Documentation gate and its mandatory invocation in the execution policy. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
-| Verification | Configure and build the three default probes against the local read-only MyNES source. |
+| Verification | Run both gates on the repository and exercise synthetic rejection cases. |
 | Expected Markers | Zero ROM scope and credit. Retained 1991/1992 nodes and 4260/4261 edges. |
-| Asset Needs | Existing read-only MyNES sibling source; no ROM data or reference execution. |
+| Asset Needs | Repository Markdown and existing governance tools only. |
 | Reporting Requirements | State each removed script, evidence of retirement, and exact remaining count. |
 | Stop Conditions | A live consumer or unique reproducible contract lacks a successor. |
-| Exit Criteria | Preserve reference compile flags, library graph and optional custom probe target. |
+| Exit Criteria | Preserve required authorities, packet, queue and local-path validation and downstream ledger checks. |
 | Original Owner Request | Audit every PowerShell and Python script. Delete obsolete scripts first. For retained scripts prefer CMD, then CMake, then JavaScript. |
 | Similar-Issue Sweep | All tracked PowerShell and Python, CMake commands, imports, and current documentation. |
 
