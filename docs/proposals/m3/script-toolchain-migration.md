@@ -1327,3 +1327,20 @@ accounting and compared 180 explicit child differences. Three corrupt
 fixtures were rejected. The synthetic loop receipt had no archived
 product rows; archive bytes were unavailable for exercising that path.
 No product code or ROM credit changed. Remaining baseline: 4 Python scripts.
+
+## S58 admission
+
+Remove the historical presentation profiler after verifying its only
+references are history, its original source instrumentation and Make
+response files are unavailable in Ninja, and the current measured
+performance CTest remains live. Zero ROM scope.
+
+### S58 P1 closure
+
+Removed the legacy manual presentation profiler. Its only references
+are historical and the runner requires Make-only objects1.rsp,
+includes_C.rsp and linkLibs.rsp files and former Win32 source anchors.
+The active x64 presentation-performance CTest passed; it retains the
+current measured presentation regression checks. Historical performance
+receipts remain as evidence with their original scope.
+Remaining baseline: 3 Python scripts.

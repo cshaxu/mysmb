@@ -1,16 +1,16 @@
 # Project Status
 
-## M3 T48 S57 Packet
+## M3 T48 S58 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T48 S57, implementation closed. |
+| Identifier Mode | Continuation M3 T48 S58, implementation closed. |
 | Admission And Approval | Owner directly commissions repository-wide script cleanup and migration. |
-| Objective | Migrate the final three enemy snapshot tools. |
+| Objective | Retire the historical Win32 CPU profiler tied to an obsolete build tree. |
 | Non-goals | Preserve live tests, manual operating tools and applicable ROM evidence. |
-| Reference Baseline | ef257617. |
-| Candidate Proposal | [S57 admission](../proposals/m3/script-toolchain-migration.md#s57-admission). |
-| Files And ABI Surface | Normal enemy movement, terrain and historical enemy loop replay. |
+| Reference Baseline | ccf9bed0. |
+| Candidate Proposal | [S58 admission](../proposals/m3/script-toolchain-migration.md#s58-admission). |
+| Files And ABI Surface | Profile-Win32Presentation.py, historical note and active native performance test. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
 | Verification | Verify generated fixtures against the old tools and validate required recorder predicates. |
 | Expected Markers | Zero ROM scope and credit. Retained 1991/1992 nodes and 4260/4261 edges. |
