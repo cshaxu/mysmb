@@ -3,7 +3,7 @@
 `mygames_dos16` depends on `mygames_kvm`. Its portable decoder, PIT phase
 conversion and text-cell conversion build in the native contract-test matrix.
 The real-mode `host.c` and `video_mode.c` use the DOS large-model ABI and are
-compiled by `tools/Build-OpenNt16Dos.ps1`; a DOS CMake system also selects them.
+compiled by `tools/Build-OpenNt16Dos.cmake`; a DOS CMake system also selects them.
 
 Applications own their composition root, input bindings, presentation choice,
 game state and artwork. The library provides these services:

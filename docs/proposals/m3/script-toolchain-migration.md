@@ -204,3 +204,27 @@ Both resulting hybrids matched the prior PowerShell-built EXEs byte for
 byte, and the MZ binder accepted them. No game source or ROM conformance
 changed. Remaining baseline: 139 PowerShell/Python scripts (23 PowerShell,
 116 Python).
+
+## S7 admission
+
+Migrate the DOS16 OpenNT compile and link driver to CMake and rebind the
+product, Ninja, LINK 3.65 and timing-preparation callers. Preserve source
+and object order, optimized-render and ISA flags, CRT symbol checking,
+compile-only artifacts and memory limits. Use existing owner-local tools
+and resources exclusively below build. Compare both actual DOS products
+against the prior driver. No ROM equivalence scope.
+
+### S7 P1 closure
+
+The Mario DOS16 OpenNT driver now uses CMake and the existing Win16 short
+compiler and OMF functions. Ordering and unusual legacy object names remain
+stable. Removed the superseded PowerShell helper. Rebound the primary and
+Ninja builds, the alternate LINK 3.65 compile-stage caller and the benchmark
+preparation tool.
+
+Actual OpenNT accelerated and 8086 builds reproduced the prior EXEs byte
+for byte. Compile-only produced the startup object, direct entry, final
+group and response file without an EXE. Benchmark preparation succeeded.
+The alternate LINK 3.65 guest stage was not rerun. Both 321-test native
+suites passed. No game source or ROM conformance changed. Remaining baseline:
+137 PowerShell/Python scripts (21 PowerShell and 116 Python).

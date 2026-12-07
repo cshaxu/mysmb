@@ -919,15 +919,12 @@ if(MYSMB_OPENNT_CL16)
         get_filename_component(MYSMB_OPENNT_LINK16 "${MYSMB_OPENNT_CL16}" DIRECTORY)
         set(MYSMB_OPENNT_LINK16 "${MYSMB_OPENNT_LINK16}/link16.exe")
         add_custom_target(mysmb_opennt16_dos
-            COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-                "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Dos.ps1"
-                -Compiler "${MYSMB_OPENNT_CL16}"
-                -Linker "${MYSMB_OPENNT_LINK16}"
-                -IncludeDirectory "${CMAKE_CURRENT_SOURCE_DIR}"
-                -OutputDirectory "${MYSMB_OPENNT_OUTPUT_DIR}/dos"
-                -RuntimeDirectory "${MYSMB_DOS_RUNTIME_DIR}"
-                -SourceRoot "${CMAKE_CURRENT_SOURCE_DIR}"
-                -RomPath "${MYSMB_ROM_PATH}"
+            COMMAND "${CMAKE_COMMAND}" "-DCompiler=${MYSMB_OPENNT_CL16}"
+                "-DLinker=${MYSMB_OPENNT_LINK16}" "-DIncludeDirectory=${CMAKE_CURRENT_SOURCE_DIR}"
+                "-DOutputDirectory=${MYSMB_OPENNT_OUTPUT_DIR}/dos"
+                "-DRuntimeDirectory=${MYSMB_DOS_RUNTIME_DIR}"
+                "-DSourceRoot=${CMAKE_CURRENT_SOURCE_DIR}" "-DRomPath=${MYSMB_ROM_PATH}"
+                -P "${CMAKE_SOURCE_DIR}/tools/Build-OpenNt16Dos.cmake"
             VERBATIM
         )
     endif()

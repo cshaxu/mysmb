@@ -22,33 +22,11 @@ if (!(Test-Path -LiteralPath $DosLinker) -or !(Test-Path -LiteralPath (Join-Path
     throw 'The supplied DOS linker or DOSBox directory is unavailable.'
 }
 $primaryLinker = Join-Path (Split-Path -Parent $Compiler) 'link16.exe'
-$pythonExecutable = (Get-Command $Python -ErrorAction Stop).Source
-$originalPath = $env:PATH
-$originalTemp = $env:TEMP
-$originalTmp = $env:TMP
-try {
-    # OpenNT's compiler launches sibling optimizer passes by name.  This
-    # process-local PATH keeps that legacy lookup deterministic.
-    $env:PATH = (Split-Path -Parent $Compiler) + ';' +
-        (Join-Path $env:SystemRoot 'System32') + ';' + (Split-Path -Parent $pythonExecutable)
-    # The legacy optimizer also has a short temporary-path limit.  Keep its
-    # private scratch below the repository build tree rather than nesting it
-    # beneath a caller-selected output directory.
-    $compileTemp = Join-Path (Join-Path (Split-Path -Parent $PSScriptRoot) 'build') 'tmp16'
-    New-Item -ItemType Directory -Force -Path $compileTemp | Out-Null
-    $env:TEMP = $compileTemp
-    $env:TMP = $compileTemp
-    & (Join-Path $PSScriptRoot 'Build-OpenNt16Dos.ps1') `
-        -Compiler $Compiler -Linker $primaryLinker -IncludeDirectory $IncludeDirectory `
-        -SourceRoot $SourceRoot -OutputDirectory $output -RuntimeDirectory $RuntimeDirectory `
-        -RomPath $RomPath -CompileOnly
-    if ($LASTEXITCODE -ne 0) { throw 'OpenNT object compilation failed.' }
-}
-finally {
-    $env:PATH = $originalPath
-    $env:TEMP = $originalTemp
-    $env:TMP = $originalTmp
-}
+$cmake = (Get-Command cmake -ErrorAction Stop).Source
+& $cmake "-DCompiler=$Compiler" "-DLinker=$primaryLinker" "-DIncludeDirectory=$IncludeDirectory" `
+    "-DSourceRoot=$SourceRoot" "-DOutputDirectory=$output" "-DRuntimeDirectory=$RuntimeDirectory" `
+    "-DRomPath=$RomPath" -DCompileOnly=ON -P (Join-Path $PSScriptRoot 'Build-OpenNt16Dos.cmake')
+if ($LASTEXITCODE -ne 0) { throw 'OpenNT object compilation failed.' }
 & $Python (Join-Path $PSScriptRoot 'PrepareDosLink365Omf.py') `
     --input $output --output $stage --stack 'mysmb-stack.obj' `
     --direct 'mysmb-startup.obj' --direct 'kvm_platform_dos16_main_dos16.c'

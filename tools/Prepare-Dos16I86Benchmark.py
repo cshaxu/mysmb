@@ -17,15 +17,15 @@ def main():
     (tree / 'tools').mkdir(parents=True, exist_ok=True)
     for script in (repository / 'tools').glob('*.py'):
         shutil.copyfile(script, tree / 'tools' / script.name)
-    builder = (repository / 'tools/Build-OpenNt16Dos.ps1').read_text()
-    builder = builder.replace("$InstructionSet = 'Accelerated'", "$InstructionSet = '8086'")
-    shutil.copyfile(repository / 'tools/Legacy16Build.ps1', tree / 'tools/Legacy16Build.ps1')
-    escaped_repository = str(repository).replace("'", "''")
-    builder = builder.replace('Enter-Legacy16Environment $Compiler (Split-Path -Parent $PSScriptRoot)',
-        f"Enter-Legacy16Environment $Compiler '{escaped_repository}'")
-    builder = builder.replace("$memoryTool = Join-Path $PSScriptRoot 'VerifyDos16Memory.py'",
-        "$memoryTool = '" + str(repository / 'tools/VerifyDos16Memory.py') + "'")
-    (tree / 'tools/Build-OpenNt16Dos.ps1').write_text(builder)
+    builder = (repository / 'tools/Build-OpenNt16Dos.cmake').read_text()
+    builder = builder.replace('set(InstructionSet Accelerated)', 'set(InstructionSet 8086)')
+    builder = builder.replace('get_filename_component(repository "${CMAKE_CURRENT_LIST_DIR}/.." ABSOLUTE)',
+        f'set(repository [=[{repository.as_posix()}]=])')
+    builder = builder.replace('${CMAKE_CURRENT_LIST_DIR}/VerifyDos16Memory.py',
+        '${repository}/tools/VerifyDos16Memory.py')
+    (tree / 'tools/Build-OpenNt16Dos.cmake').write_text(builder)
+    for script in ('Legacy16Build.cmake', 'OpenNt16DosSources.cmake'):
+        shutil.copyfile(repository / 'tools' / script, tree / 'tools' / script)
 
     probe = (repository / 'test/app-mario/kvm/platform/dos16/cache_factorial_probe.c').read_text()
     probe = probe.replace('static unsigned long overhead,', 'static unsigned long logic,raw_logic,whole_start,whole_raw;\nstatic unsigned long overhead,')

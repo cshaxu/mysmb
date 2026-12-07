@@ -23,7 +23,6 @@ foreach(tool cl16.exe link16.exe)
         message(FATAL_ERROR "Missing legacy compiler tool: ${ToolchainDirectory}/${tool}")
     endif()
 endforeach()
-find_program(powershell powershell.exe REQUIRED)
 find_program(python python REQUIRED)
 
 function(run_mario_step label)
@@ -37,16 +36,12 @@ endfunction()
 function(build_mario_legacy suffix dos_isa windows_isa)
     set(dos "${repository}/build/${suffix}c")
     set(windows "${repository}/build/${suffix}w")
-    set(legacy "${powershell}" -NoProfile -ExecutionPolicy Bypass -File)
-    set(compiler
-        -Compiler "${ToolchainDirectory}/cl16.exe"
-        -Linker "${ToolchainDirectory}/link16.exe")
     run_mario_step("${suffix} DOS build"
-        ${legacy} "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/Build-OpenNt16Dos.ps1"
-        ${compiler} -IncludeDirectory "${repository}/src/app-mario"
-        -SourceRoot "${repository}/src/app-mario"
-        -RuntimeDirectory "${ToolchainDirectory}/runtime/LIB"
-        -OutputDirectory "${dos}" -RomPath "${RomPath}" -InstructionSet "${dos_isa}")
+        "${CMAKE_COMMAND}" "-DCompiler=${ToolchainDirectory}/cl16.exe"
+        "-DLinker=${ToolchainDirectory}/link16.exe" "-DIncludeDirectory=${repository}/src/app-mario"
+        "-DSourceRoot=${repository}/src/app-mario" "-DRuntimeDirectory=${ToolchainDirectory}/runtime/LIB"
+        "-DOutputDirectory=${dos}" "-DRomPath=${RomPath}" "-DInstructionSet=${dos_isa}"
+        -P "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/Build-OpenNt16Dos.cmake")
     run_mario_step("${suffix} Win16 build"
         "${CMAKE_COMMAND}" "-DCompiler=${ToolchainDirectory}/cl16.exe"
         "-DLinker=${ToolchainDirectory}/link16.exe" "-DSdkIncludeDirectory=${SdkIncludeDirectory}"
