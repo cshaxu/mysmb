@@ -6,7 +6,6 @@ are copied byte-for-byte apart from their enclosing OMF record checksums.
 """
 import argparse
 import json
-import re
 import shutil
 from pathlib import Path
 
@@ -17,7 +16,7 @@ def checksum(record_type, length, payload):
 
 def object_for_source(source):
     normalized = source.replace("\\", "/")
-    if "/local-rom/" in normalized:
+    if normalized.startswith("local-rom/") or "/local-rom/" in normalized:
         return Path(normalized).with_suffix(".obj").name
     if "/src/lib/kvm/" in normalized:
         return "kvm_" + Path(normalized).with_suffix(".obj").name
@@ -27,17 +26,37 @@ def object_for_source(source):
 
 
 def library_members(library):
-    text = library.read_bytes().decode("latin1", "ignore")
-    # OpenNT records each source path in the librarian member metadata.  The
-    # drive and checkout root are deliberately not part of the contract: a
-    # checked-out repository may live anywhere.  We only need the stable tail
-    # below src/ or the generated build/ local-ROM directory.
-    pattern = r"[A-Za-z]:\\[^\x00\r\n]*?\\(?:src|build)\\[A-Za-z0-9_.\\-]+\.c"
+    data = library.read_bytes()
+    if len(data) < 3 or data[0] != 0xf0:
+        raise ValueError("expected OMF library: " + str(library))
+    page_size = int.from_bytes(data[1:3], "little") + 3
     result = []
-    for source in re.findall(pattern, text, re.IGNORECASE):
-        source = source.replace("\\", "/")
-        if source not in result:
-            result.append(source)
+    position = page_size
+    # Modules begin on LIBHDR-sized pages. Read THEADR records rather than
+    # searching arbitrary object bytes for an absolute compiler input path.
+    while position < len(data) and data[position] != 0xf1:
+        if data[position] not in (0x80, 0x82):
+            raise ValueError("expected OMF module header: " + str(library))
+        first = position + 3
+        if first >= len(data):
+            raise ValueError("truncated OMF module header: " + str(library))
+        size = data[first]
+        header_length = int.from_bytes(data[position + 1:first], "little")
+        if size + 2 != header_length or first + header_length > len(data):
+            raise ValueError("invalid OMF module name extent: " + str(library))
+        source = data[first + 1:first + 1 + size].decode("latin1")
+        result.append(source)
+        while True:
+            if position + 3 > len(data):
+                raise ValueError("truncated OMF library record: " + str(library))
+            kind = data[position]
+            length = int.from_bytes(data[position + 1:position + 3], "little")
+            position += 3 + length
+            if length < 1 or position > len(data):
+                raise ValueError("invalid OMF library record bounds: " + str(library))
+            if kind in (0x8a, 0x8b):
+                break
+        position = ((position + page_size - 1) // page_size) * page_size
     if not result:
         raise ValueError("no source members found in " + str(library))
     return result
@@ -89,6 +108,9 @@ def main():
     args = parser.parse_args()
     input_dir = args.input.resolve()
     output_dir = args.output.resolve()
+    build = (Path(__file__).resolve().parents[1] / "build").resolve()
+    if not output_dir.is_relative_to(build) or output_dir == build or output_dir.parent != input_dir:
+        raise ValueError("OMF stage must be a child of its build input directory")
     if output_dir.exists():
         shutil.rmtree(output_dir)
     objects_dir = output_dir / "obj"

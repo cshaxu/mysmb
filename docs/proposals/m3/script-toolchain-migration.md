@@ -491,3 +491,28 @@ default and 4-byte far pointers, the large probe 4 bytes for both.
 The two Win16 products were checked as NE artifacts. Win3.x runtime
 was outside this build migration's scope. No product change or ROM
 credit. Remaining baseline: 114 scripts, 4 PowerShell and 110 Python.
+
+## S20 admission
+
+Migrate the alternate DOS LINK 3.65 driver and physical qualification
+packager to CMake. Use the existing local OpenNT compiler, installed
+DOSBox and the owner ROM in the approved local input directory. Keep
+OMF and DOSLink output private below build. Use neutral input for
+package format comparisons, without claiming physical qualification. Zero ROM scope.
+
+### S20 P1 closure
+
+The alternate LINK driver now uses CMake and the shared DOSBox
+guest LINK owner. The OMF preparation tool reads module headers to
+support relative names emitted by the migrated compiler entry and
+rejects staging outside its private build input directory. It preserved
+12 library groups, 187 members and both direct objects. The migrated
+and previous frontends produced identical MZ executables with the
+corrected common OMF helper and installed LINK 3.65.
+
+`tools/Build-DosLink365.cmake` accepts the prior named inputs as -D
+arguments. `tools/Prepare-DosQualification.cmake` accepts Executable,
+Map and OutputDirectory. On a synthetic build all four qualification
+outputs matched byte for byte and a non-MZ input was rejected. No
+physical testing, ROM credit or product publication. Remaining
+baseline: 112 scripts, 2 PowerShell and 110 Python.
