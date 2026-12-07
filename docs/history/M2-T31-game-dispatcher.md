@@ -1139,7 +1139,7 @@ transfer or S/T closure occurs. Production game code is unchanged from P4;
 the new work supplies missing original evidence for the already integrated
 shared movement owner, not a replacement gameplay implementation.
 
-[The reproducible verifier](../../test/verify_normal_movement_snapshots.py)
+[The reproducible verifier](../../test/app-mario/core/enemy/verify_enemy_snapshots.js) (`movement`)
 checks 36 naturally reached original entry/return snapshots against both
 native widths, validates both source speed tables, and checks all feasible
 movement conditional outcomes. The post-BEQ BNE at $caad cannot fall through
@@ -1298,7 +1298,7 @@ preserves the status-bar return, $eb direction counter, probe indices,
 empty/non-solid branches, loop and bump handoff. Walking, hammer and bump
 child interiors are not newly certified by those handoffs.
 
-[The reproducible verifier](../../test/verify_enemy_background_snapshots.py)
+[The reproducible verifier](../../test/app-mario/core/enemy/verify_enemy_snapshots.js) (`background`)
 checks 33 original NMI-reached boundaries and 66 native comparisons over
 1,782 persistent bytes, including OAM and graphics workspace. All fourteen
 labels execute. Every feasible conditional outcome in the admitted entry,

@@ -257,7 +257,7 @@ OLDNAMES warning; resource binding/playability/486 performance remain unproven.
 Of forty selected regressions, thirty-eight pass and the two existing Bowser
 exit-four failures persist. Platform purity and diff checks pass.
 Recheck the original/native evidence and delivered hashes with
-`python -X utf8 -B test/verify_enemy_loop_snapshots.py build/m2-t38-s1 <owner-rom>`.
+`node test/app-mario/core/enemy/verify_enemy_snapshots.js loop build/m2-t38-s1 <owner-rom>`.
 Raw traces stay beneath the admitted ignored build directory within its
 four-MB budget. The three owner-authorized local artifacts are refreshed;
 these are test deliveries, not certification of full game fidelity.

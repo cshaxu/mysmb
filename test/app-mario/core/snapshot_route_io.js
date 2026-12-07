@@ -51,8 +51,8 @@ function checkScope(directory, names) {
     check(actual.size === names.length && names.every(name => actual.has(name)), 'Wrong admitted node scope');
 }
 
-function nativeCheck(exe, args, accepted) {
-    const result = spawnSync(exe, args, { encoding: 'utf8', timeout: 10000, windowsHide: true });
+function nativeCheck(exe, args, accepted, timeout = 10000) {
+    const result = spawnSync(exe, args, { encoding: 'utf8', timeout, windowsHide: true });
     if (result.error) throw result.error;
     check(result.status !== null && (!accepted || accepted.includes(result.status)), path.basename(exe) + ' exited with ' + result.status + ': ' + result.stderr);
     return { exit: result.status, differences: result.stdout.replace(/\r\n?/g, '\n') };

@@ -1,16 +1,16 @@
 # Project Status
 
-## M3 T48 S56 Packet
+## M3 T48 S57 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T48 S56, implementation closed. |
+| Identifier Mode | Continuation M3 T48 S57, implementation closed. |
 | Admission And Approval | Owner directly commissions repository-wide script cleanup and migration. |
-| Objective | Migrate jumpspring, hammer and misc lifetime snapshot verifiers. |
+| Objective | Migrate the final three enemy snapshot tools. |
 | Non-goals | Preserve live tests, manual operating tools and applicable ROM evidence. |
-| Reference Baseline | 05fa10dd. |
-| Candidate Proposal | [S56 admission](../proposals/m3/script-toolchain-migration.md#s56-admission). |
-| Files And ABI Surface | Misc-object native diagnostics and scoped witnesses. |
+| Reference Baseline | ef257617. |
+| Candidate Proposal | [S57 admission](../proposals/m3/script-toolchain-migration.md#s57-admission). |
+| Files And ABI Surface | Normal enemy movement, terrain and historical enemy loop replay. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
 | Verification | Verify generated fixtures against the old tools and validate required recorder predicates. |
 | Expected Markers | Zero ROM scope and credit. Retained 1991/1992 nodes and 4260/4261 edges. |

@@ -1306,3 +1306,24 @@ Both implementations produced the same structured output and messages
 on 137 synthetic routes and rejected all three malformed captures.
 No old game execution, configured test or product changed. Remaining
 baseline: 7 Python scripts.
+
+## S57 admission
+
+Migrate the remaining enemy snapshot checks. Keep historic frame identity,
+reached source and child diagnostics, and bind archived products by explicit
+local paths while retaining the current assets/mario default. Zero ROM scope.
+
+### S57 P1 closure
+
+The final three game-specific Python verifiers now use
+`verify_enemy_snapshots.js` with movement, background or loop.
+Boundary traces, prior frame identity, ROM tables and original
+branch witnesses remain checkable. The loop command defaults to the current
+assets/mario layout and also takes an explicit archived product directory.
+
+Reports matched on 36 normal-movement, 33 terrain and 96 enemy-loop
+synthetic cases. The loop kept the 188/192 caller and 12/192 actual
+accounting and compared 180 explicit child differences. Three corrupt
+fixtures were rejected. The synthetic loop receipt had no archived
+product rows; archive bytes were unavailable for exercising that path.
+No product code or ROM credit changed. Remaining baseline: 4 Python scripts.
