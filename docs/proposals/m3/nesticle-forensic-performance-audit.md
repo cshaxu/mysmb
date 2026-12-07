@@ -1728,3 +1728,30 @@ source path entries mentioning these symbols include 53 nodes, 36 controls,
 and 21 material receipts. Reconciliation must account for any mixed
 parser/output dependencies alongside that existing backlog. This S
 does not rebind ROM proofs or certify that backlog.
+
+## S25 admission - Area object ownership
+
+Implement the object-handler portion of Q12. Group the existing object
+attribute helpers, handlers and their dispatcher away from initialization
+and parser scheduling. Preserve function bodies and direct call order.
+Zero ROM scope.
+
+### S25 P1 closure
+
+The contiguous object-handling block from GetLrgObjAttrib through
+mysmb_area_apply_parser_object and its empty-enemy-slot helper now live
+in core/area/object_dispatch.c. A body comparison confirmed all 44 moved
+functions and symbolic offset values. The private object dispatch entry
+changes C linkage so the parser calls it directly. All other moved
+function bodies and the initialization and parser bodies match the
+previous checkout. Existing public declarations are preserved.
+
+The sweep covered native targets, the DOS source manifest, Win16 recursive
+source discovery and the direct OpenNT compile target. Both native widths
+passed 289/289, including pipe, staircase, item blocks and parser
+boundaries. Both owner-local area and parser data test pairs passed.
+All six products were packaged locally, both Win32 self-tests passed,
+and both 8086 scans found zero newer candidates. No fresh legacy
+interactive execution. No ROM credit. For M2 source relocation, the moved
+block and helper are the new source path; parser uses of area.c remain.
+The prior fixed snapshot and its pending reconciliation are retained.

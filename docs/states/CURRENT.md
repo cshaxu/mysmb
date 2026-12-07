@@ -1,25 +1,25 @@
 # Project Status
 
-## M3 T47 S24 Packet
+## M3 T47 S25 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T47 S24, implementation closed. |
+| Identifier Mode | Continuation M3 T47 S25, implementation closed. |
 | Admission And Approval | Owner delegates S5 remediation. |
-| Objective | Separate area command and status output from parsing. |
+| Objective | Separate area object handlers from parser scheduling. |
 | Non-goals | Preserve state writes, data identities and all call ordering. |
-| Reference Baseline | 31f3b7e9. |
-| Candidate Proposal | [S24 admission](../proposals/m3/nesticle-forensic-performance-audit.md#s24-admission---area-output-ownership). |
-| Files And ABI Surface | Area output source and native and legacy build lists. |
+| Reference Baseline | ab2a0ca3. |
+| Candidate Proposal | [S25 admission](../proposals/m3/nesticle-forensic-performance-audit.md#s24-admission---area-object-ownership). |
+| Files And ABI Surface | Area object source and native and legacy build lists. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
-| Verification | Moved body equality, native suites, local output tests and six-product packaging. |
+| Verification | Moved body equality, native suites, local object tests and six-product packaging. |
 | Expected Markers | Zero ROM scope and additions. Retained 1991/1992 nodes and 4260/4261 edges. |
 | Asset Needs | Previously admitted local build inputs and archive tools. |
 | Reporting Requirements | Report moved owners, checks and remaining area boundaries. |
 | Stop Conditions | Changed output, ABI, test ownership or a legacy link failure. |
-| Exit Criteria | Output tests and all build profiles pass. |
+| Exit Criteria | Object tests and all build profiles pass. |
 | Original Owner Request | Set an implementation goal and apply audit fixes. |
-| Similar-Issue Sweep | Area commands, existing status owner, and all build source lists. |
+| Similar-Issue Sweep | Area object handlers, dispatch entry, and all build source lists. |
 
 ## Current Technical Baseline
 
@@ -29,12 +29,6 @@ alternatives stay in DOS adapters. Win16 now publishes after a slow tick batch
 instead of waiting indefinitely for debt to vanish. Research stays unadmitted.
 Historical1992/1992;retained local1991/1992nodes and4260/4261feasible controls
 unchanged,not an end-to-end certificate.
-
-## S17 Closure
-
-Packaging, core tooling and Win32 platform tests have owner-local CMake
-files. Four native manifests and product command lists matched before and
-after. Both resource-free suites passed 289/289.
 
 ## S18 Closure
 
@@ -74,3 +68,8 @@ synthetic DOS video probes passed. Six products were packaged locally.
 
 Area palette, HUD and message commands have a separate source owner.
 Both native suites, focused area output and the six local products passed.
+
+## S25 Closure
+
+Area object dispatch has a source owner separate from parser scheduling
+and output. Both native suites and six local profiles passed.
