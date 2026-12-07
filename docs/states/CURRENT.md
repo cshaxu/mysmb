@@ -1,16 +1,16 @@
 # Project Status
 
-## M3 T48 S36 Packet
+## M3 T48 S37 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T48 S36, implementation closed. |
+| Identifier Mode | Continuation M3 T48 S37, implementation closed. |
 | Admission And Approval | Owner directly commissions repository-wide script cleanup and migration. |
-| Objective | Migrate the four remaining consumers of the legacy two-frame Python reader. |
+| Objective | Restore the three documented cross-chain replay entry points and consolidate their runner. |
 | Non-goals | Preserve live tests, manual operating tools and applicable ROM evidence. |
-| Reference Baseline | a7097f3d. |
-| Candidate Proposal | [S36 admission](../proposals/m3/script-toolchain-migration.md#s36-admission). |
-| Files And ABI Surface | Block address, block row/column, jumpspring creation and cannon parser route verifiers. |
+| Reference Baseline | d822b022. |
+| Candidate Proposal | [S37 admission](../proposals/m3/script-toolchain-migration.md#s37-admission). |
+| Files And ABI Surface | Standalone area, dispatch and player replay tools and their history links. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
 | Verification | Verify generated fixtures against the old tools and validate required recorder predicates. |
 | Expected Markers | Zero ROM scope and credit. Retained 1991/1992 nodes and 4260/4261 edges. |

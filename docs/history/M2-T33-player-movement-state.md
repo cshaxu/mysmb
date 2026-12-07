@@ -531,7 +531,7 @@ output differences; this remains the existing player-OAM/swimming-animation
 custody (T16 S4), not a physics-match claim. No masked byte or shifted frame
 is used. Integrated raw evidence is 1,641,526 bytes in its own ignored batch.
 
-Run verify_player_mode_chain_regression.py with the reference and both native
+Run `node test/app-mario/core/verify_cross_chain_regression.js player` with the reference and both native
 recorders built from the final unchanged game objects. This matrix does not
 certify full gameplay. All four T33 chains now have scoped proof; final node
 registration accepts 12/12 expected matches: every S4 row above is complete,

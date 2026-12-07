@@ -1660,7 +1660,7 @@ must demonstrate the dispatcher/engine and selected scroll/entrance joins.
 
 ## T31 cross-chain results
 
-The [matrix runner](../../test/verify_dispatch_chain_regression.py) accepts
+The [matrix runner](../../test/app-mario/core/verify_cross_chain_regression.js) (mode `dispatch`) accepts
 the ignored evidence directory and owner ROM as its two arguments. It reuses
 the final native recorders and original reference recorder. Thirteen routes
 run four complete frames each; x86 and x64 files are identical on all routes.

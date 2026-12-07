@@ -1750,7 +1750,7 @@ uses the same ordinary cold-start baseline as the original recorder instead
 of applying precomputed title commands before the fixture. Fixtures seed
 source RAM only; no PC, stack, return-address or ROM patch is used.
 The reproducible checker is
-[verify_castle_scene_routes.py](../../test/verify_castle_scene_routes.py).
+[verify_castle_scene_routes.py](../../test/app-mario/core/area/verify_area_routes.js).
 
 Independent operational evidence: 54 focused native executions pass across
 x86/x64, including complete castle traversals and 2,304 loop-command cases
@@ -1895,7 +1895,7 @@ The two failed route calibrations above remain fixture limits, not game fixes.
 The source-shaped fixture and independent native traversal test are
 [ground_scene_fixture.h](../../test/ground_scene_fixture.h) and
 [ground_scene_stream_smoke.c](../../test/ground_scene_stream_smoke.c).
-The existing [scene verifier](../../test/verify_castle_scene_routes.py)
+The existing [scene verifier](../../test/app-mario/core/area/verify_area_routes.js)
 accepts --family ground and retains its castle mode; all seven prior castle
 routes revalidate successfully after that harness extension.
 
@@ -1997,7 +1997,7 @@ checks all three end cursors, terminal bytes, final page and underground
 area type on x86 and x64. Twelve focused executions pass: underground,
 ground and castle traversals plus parser-data, parser-boundary and special
 object smokes on both widths. The generalized
-[scene verifier](../../test/verify_castle_scene_routes.py) adds
+[scene verifier](../../test/app-mario/core/area/verify_area_routes.js) adds
 --family underground; its existing castle and ground modes revalidate all
 30 prior routes. Platform-purity passes and no production game/platform
 code changes in this P.
@@ -2097,7 +2097,7 @@ checks all three end cursors, terminal bytes, final page and water
 area type on x86 and x64. Fourteen focused executions pass: water,
 ground, underground and castle traversals plus parser-data, parser-boundary and special
 object smokes on both widths. The generalized
-[scene verifier](../../test/verify_castle_scene_routes.py) adds
+[scene verifier](../../test/app-mario/core/area/verify_area_routes.js) adds
 --family water; its existing castle, ground and underground modes revalidate all
 33 prior routes. Platform-purity passes and no production game/platform
 code changes in this P.
@@ -2347,7 +2347,7 @@ receive zero T30 runtime-equivalence credit.
 | S18 underground scenes | Three routes, 387 samples, 465 consumed bytes | Fresh x86/x64 traces and all three terminal cursors |
 | S19 water scenes | Three routes, 387 samples, 213 consumed bytes; trailing padding excluded | Fresh x86/x64 traces and all three terminal cursors |
 
-The reproducible [integrated checker](../../test/verify_area_chain_regression.py)
+The reproducible [integrated checker](../../test/app-mario/core/verify_cross_chain_regression.js) (mode `area`)
 runs current native executables against the retained immutable original
 recordings with exactly their source-RAM fixtures. Reference hashes and the
 recorder identity are recorded locally. All 36 scene routes compare 1,782

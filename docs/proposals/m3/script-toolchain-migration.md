@@ -878,3 +878,28 @@ frames, scoped RAM mismatches, and missing original entry witnesses).
 Original replay packages were unavailable. These tools are standalone
 verifiers outside CTest and no configured test command changed.
 No product or ROM conformance change. Remaining baseline: 70 Python scripts.
+
+## S37 admission
+
+Restore three standalone cross-chain matrix runners. Share the frame reader
+and native process/diff loop. Rebind the scene tool to its current owner.
+Keep the report schemas, input fingerprints and size limits. Zero ROM scope.
+
+### S37 P1 closure
+
+One matrix runner replaces the area, dispatcher and player cross-chain
+orchestrators. Use `node test/app-mario/core/verify_cross_chain_regression.js`
+with mode `area`, `dispatch` or `player`. The area scene subprocess calls
+the current verifier. Historical links to the three runners now resolve.
+The runner retains native-width identity, recorded deltas, evidence limits,
+reference fingerprints and the scope exclusions of each former script.
+
+Original and migrated orchestration produced identical reports for
+13 dispatch, 24 player, 36 area-scene and 71 area-pointer fixture
+routes. The area baseline used the restored scene tool link. Synthetic
+child programs emitted neutral records; reported differences were nonzero
+in the dispatch/player checks. Both width matrices propagated child
+failures and the player matrix rejected missing join coverage. This
+checks the shell integration and reports without claiming the original
+game ran. No configured test command or product changed. Remaining
+baseline: 67 Python scripts.

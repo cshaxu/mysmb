@@ -84,4 +84,4 @@ function recorderDirectory(input) {
     return directory;
 }
 
-module.exports = { ranges, excluded, check, hex, counts, route, compareRam, residuals, requireHits, recorderDirectory };
+module.exports = { ranges, excluded, check, hex, counts, readFrames, route, compareRam, residuals, requireHits, recorderDirectory };

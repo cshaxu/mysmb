@@ -613,7 +613,7 @@ Reusing accepted per-node evidence avoids rerunning all branch fixtures.
 
 ## T32 S4 P2 integrated results
 
-The [matrix runner](../../test/verify_player_mode_chain_regression.py)
+The [matrix runner](../../test/app-mario/core/verify_cross_chain_regression.js) (now mode `player`)
 completed all nineteen routes for four frames on the original and both native
 widths. Every x86/x64 recorded file is identical. Original PC coverage reaches
 all twelve recorded joins, including GameRoutines, control, vine/pipe, size,
