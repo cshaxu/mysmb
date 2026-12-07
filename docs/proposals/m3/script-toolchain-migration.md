@@ -835,3 +835,25 @@ and --help check, including four previously outside the area path.
 Original recorder packages were unavailable. No product change or
 ROM credit. Remaining original baseline: 78 Python scripts plus
 two temporary helpers.
+
+## S35 admission
+
+Migrate the remaining four shared-reader area scripts. Reuse the
+area frame, hit and RAM comparison services in related owners.
+Keep trace predicates and original per-case summaries intact. Use
+local neutral fixtures to preserve the former test contracts. Zero ROM scope.
+
+### S35 P1 closure
+
+One shared area recorder reader now serves both JavaScript commands.
+Area helper, pointer/header, hole/UnderPart and item-block verifiers
+are available through `node test/app-mario/core/area/verify_area_detail_routes.js`
+with `helper`, `pointer`, `hole` and `item` respectively. Provide the
+recorder directory and, for `pointer`, the ROM path.
+
+The four Python predecessors and successors agreed on 331 structured
+receipt entries using generated recorder packages and a synthetic iNES
+pointer table. Both rejected truncated records, missing entry witnesses,
+and mutations in compared RAM. The historical replay packages were not
+available for this check. x64 passed all 288 CTests. On x86 the other 287 passed and packaging passed in isolation after contending with x64 for the publication lock. No product code, binaries, or ROM conformance
+credit changed. Remaining baseline: 74 Python scripts.

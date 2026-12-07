@@ -1,23 +1,23 @@
 # Project Status
 
-## M3 T48 S34 Packet
+## M3 T48 S35 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T48 S34, implementation closed. |
+| Identifier Mode | Continuation M3 T48 S35, implementation closed. |
 | Admission And Approval | Owner directly commissions repository-wide script cleanup and migration. |
-| Objective | Consolidate five area route verifiers and their shared frame handling. |
+| Objective | Migrate the remaining four shared-reader area route verifiers. |
 | Non-goals | Preserve live tests, manual operating tools and applicable ROM evidence. |
-| Reference Baseline | 10ee9705. |
-| Candidate Proposal | [S34 admission](../proposals/m3/script-toolchain-migration.md#s34-admission). |
-| Files And ABI Surface | Area scene, castle column, pipe, boundary and staircase diagnostics. |
+| Reference Baseline | 69ba02cc. |
+| Candidate Proposal | [S35 admission](../proposals/m3/script-toolchain-migration.md#s35-admission). |
+| Files And ABI Surface | Area helper, pointer/header, item and hole route modules. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
-| Verification | Compare old and new validators on synthetic packages and targeted predicate defects. |
+| Verification | Verify generated fixtures against the old tools and validate required recorder predicates. |
 | Expected Markers | Zero ROM scope and credit. Retained 1991/1992 nodes and 4260/4261 edges. |
-| Asset Needs | Project-authored synthetic trace packages under build only. |
+| Asset Needs | Private neutral fixture packages generated below build. |
 | Reporting Requirements | State each removed script, evidence of retirement, and exact remaining count. |
 | Stop Conditions | A live consumer or unique reproducible contract lacks a successor. |
-| Exit Criteria | Preserve binary extent checks, per-route witnesses, residual outputs and PC/read coverage. |
+| Exit Criteria | Preserve route witnesses, scope-specific exclusions and exact per-case summaries. |
 | Original Owner Request | Audit every PowerShell and Python script. Delete obsolete scripts first. For retained scripts prefer CMD, then CMake, then JavaScript. |
 | Similar-Issue Sweep | All tracked PowerShell and Python, CMake commands, imports, and current documentation. |
 
