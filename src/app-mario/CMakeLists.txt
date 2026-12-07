@@ -1216,28 +1216,6 @@ if(MYSMB_ROM_PATH)
     add_dependencies(mysmb_local_rom_data mysmb_local_rom)
     target_include_directories(mysmb_local_rom_data PRIVATE "${MYSMB_LOCAL_ROM_DIR}")
 
-    set(MYSMB_STATIC_BOOT_DIR "${MYSMB_LOCAL_ROM_DIR}/static")
-    add_custom_command(
-        OUTPUT
-            "${MYSMB_STATIC_BOOT_DIR}/smb1_static_boot.h"
-            "${MYSMB_STATIC_BOOT_DIR}/smb1_static_boot.c"
-        COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tools/smb_boot_codegen.py
-            --rom "${MYSMB_ROM_PATH}" --output "${MYSMB_STATIC_BOOT_DIR}"
-        DEPENDS ${CMAKE_SOURCE_DIR}/tools/smb_boot_codegen.py
-                ${CMAKE_SOURCE_DIR}/tools/smb_nrom.py
-                "${MYSMB_ROM_PATH}"
-        VERBATIM
-    )
-    add_custom_target(mysmb_static_boot DEPENDS
-        "${MYSMB_STATIC_BOOT_DIR}/smb1_static_boot.h"
-        "${MYSMB_STATIC_BOOT_DIR}/smb1_static_boot.c"
-    )
-    add_library(mysmb_static_boot_data OBJECT
-        "${MYSMB_STATIC_BOOT_DIR}/smb1_static_boot.c"
-    )
-    add_dependencies(mysmb_static_boot_data mysmb_static_boot)
-    target_include_directories(mysmb_static_boot_data PRIVATE "${MYSMB_STATIC_BOOT_DIR}")
-
     set(MYSMB_LOCAL_TITLE_DIR "${MYSMB_LOCAL_ROM_DIR}/title")
     add_custom_command(
         OUTPUT

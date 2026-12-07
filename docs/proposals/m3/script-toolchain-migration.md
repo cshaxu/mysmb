@@ -563,3 +563,26 @@ count and mapper were rejected without output. No native publication or
 ROM conformance credit. Remaining original baseline: 106 scripts,
 all Python. There are 107 tracked Python scripts including the
 transitional reader.
+
+## S23 admission
+
+Remove the historical reset-to-C bootstrap prototype, the compile-only
+target with no consumer, and its self-test. The native reset owner
+and boot/NMI and title fixtures provide current checks. The independent
+title demo ASM-vs-C table check has a separate evidence obligation and
+is retained for migration. Zero ROM scope.
+
+### S23 P1 closure
+
+Removed the obsolete M1 standalone reset generator, the unconsumed
+generated OBJECT library, and the fixture that only tested the
+prototype output. The startup route uses the shared native reset
+implementation in core/boot.c. No live target referenced the two
+generated files, object library or old generator. The independent
+ASM-vs-C title demo table check retains unique evidence and is kept
+for migration.
+
+The boot/NMI boundary and title demo smoke tests both built and passed
+on x86 and x64, with the deleted probe absent from the graph. No
+product or ROM credit. Remaining original baseline: 104 Python
+scripts, plus one transitional reader.

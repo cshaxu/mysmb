@@ -1,23 +1,23 @@
 # Project Status
 
-## M3 T48 S22 Packet
+## M3 T48 S23 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T48 S22, implementation closed. |
+| Identifier Mode | Continuation M3 T48 S23, implementation closed. |
 | Admission And Approval | Owner directly commissions repository-wide script cleanup and migration. |
-| Objective | Migrate the resource and title generators used by all shipped Mario builds. |
+| Objective | Retire the superseded reset code generator and its self-test. |
 | Non-goals | Preserve live tests, manual operating tools and applicable ROM evidence. |
-| Reference Baseline | 9dd99b27. |
-| Candidate Proposal | [S22 admission](../proposals/m3/script-toolchain-migration.md#s22-admission). |
-| Files And ABI Surface | Native and legacy build rules, synthetic resource fixtures and remaining Python reader imports. |
+| Reference Baseline | bc6c7ef7. |
+| Candidate Proposal | [S23 admission](../proposals/m3/script-toolchain-migration.md#s23-admission). |
+| Files And ABI Surface | M1 reset prototype, its unconsumed CMake outputs and self-test only. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
-| Verification | Compare generated resources on neutral and existing private inputs, run native configure/build/tests and legacy generation consumers. |
+| Verification | Confirm no generated reset consumer and run current boot/title tests at both widths. |
 | Expected Markers | Zero ROM scope and credit. Retained 1991/1992 nodes and 4260/4261 edges. |
-| Asset Needs | Owner local NROM and synthetic iNES inputs, private build outputs only. |
+| Asset Needs | Current boot C sources and existing local executable fixture inputs. |
 | Reporting Requirements | State each removed script, evidence of retirement, and exact remaining count. |
 | Stop Conditions | A live consumer or unique reproducible contract lacks a successor. |
-| Exit Criteria | Preserve iNES header checks, PRG/CHR bounds, title offsets, C declarations and graph dependencies. |
+| Exit Criteria | Retire only the disconnected prototype while preserving current boot and title comparisons. |
 | Original Owner Request | Audit every PowerShell and Python script. Delete obsolete scripts first. For retained scripts prefer CMD, then CMake, then JavaScript. |
 | Similar-Issue Sweep | All tracked PowerShell and Python, CMake commands, imports, and current documentation. |
 
