@@ -35,8 +35,12 @@ Configure with `cmake -S . -B build/library -G Ninja -DMYGAMES_BUILD_MARIO=OFF
 No ROM or app include path is needed. The DOS ISA fixture uses Node.js 20
 or newer and GNU objdump on PATH. Build and CTest that directory; use
 `mygames_win32_host_integration` for the real private-desktop window/Console
-probe. The Mario-enabled tree adds `mysmb_win32_host_integration` for app
-bindings, Tab, snapshots and borrowed/owned session lifecycles.
+probe. Configure the Mario-enabled tree with the owner-local ROM before
+running `mysmb_win32_host_integration` for app bindings, Tab, snapshots
+and borrowed/owned sessions, or `mysmb_win32_owned_console_integration`
+for the owned Console and DPI checks. A resource-free Mario build can
+open a window but cannot author the text scene used in these probes.
+`mine_win32_host_integration` exercises the corresponding Mine routes.
 
 Shared fixtures are built by their library CMake owner and live in matching
 `test/lib` directories. The cross-library dependency gate is

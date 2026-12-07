@@ -1372,3 +1372,186 @@ binary cannot author the text scene. Classic scrolling was exercised
 through conhost; the separate three-cycle owned run used native Terminal
 on this host. No product source or ROM conformance credit changed.
 Remaining baseline: zero PowerShell and zero Python scripts.
+
+## S60 admission
+
+Reconcile each baseline script with the commit and S receipt that handled it. Check
+the current test/build graph, record the integrated verification, and retain
+the complete proposal as task history. Zero ROM scope.
+
+
+## Baseline script dispositions
+
+The inventory is from `git ls-tree` at `5fc943cf`. Each row names the original path, its disposition, the admission and the commit that removed the original path. The corresponding closure records the successor or retirement evidence.
+
+| Original path | Disposition | Admission and change |
+| --- | --- | --- |
+| `test/app-mario/core/area/verify_area_chain_regression.py` | Migrated or consolidated | [S37](#s37-admission), `30ec1608` |
+| `test/app-mario/core/area/verify_area_helper_routes.py` | Migrated or consolidated | [S35](#s35-admission), `a7097f3d` |
+| `test/app-mario/core/area/verify_area_pointer_routes.py` | Migrated or consolidated | [S35](#s35-admission), `a7097f3d` |
+| `test/app-mario/core/area/verify_castle_column_routes.py` | Migrated or consolidated | [S34](#s34-admission), `69ba02cc` |
+| `test/app-mario/core/area/verify_castle_scene_routes.py` | Migrated or consolidated | [S34](#s34-admission), `69ba02cc` |
+| `test/app-mario/core/area/verify_hole_underpart_routes.py` | Migrated or consolidated | [S35](#s35-admission), `a7097f3d` |
+| `test/app-mario/core/area/verify_item_block_routes.py` | Migrated or consolidated | [S35](#s35-admission), `a7097f3d` |
+| `test/app-mario/core/area/verify_name_table_initialization.py` | Migrated or consolidated | [S38](#s38-admission), `24b09cf2` |
+| `test/app-mario/core/area/verify_parser_boundary_routes.py` | Migrated or consolidated | [S34](#s34-admission), `69ba02cc` |
+| `test/app-mario/core/area/verify_pipe_tail_routes.py` | Migrated or consolidated | [S34](#s34-admission), `69ba02cc` |
+| `test/app-mario/core/area/verify_staircase_routes.py` | Migrated or consolidated | [S34](#s34-admission), `69ba02cc` |
+| `test/app-mario/core/blocks/verify_block_address_routes.py` | Migrated or consolidated | [S36](#s36-admission), `d822b022` |
+| `test/app-mario/core/blocks/verify_block_bump_snapshots.py` | Migrated or consolidated | [S44](#s44-admission), `74ff6902` |
+| `test/app-mario/core/blocks/verify_block_chunks_snapshots.py` | Migrated or consolidated | [S44](#s44-admission), `74ff6902` |
+| `test/app-mario/core/blocks/verify_block_head_snapshots.py` | Migrated or consolidated | [S44](#s44-admission), `74ff6902` |
+| `test/app-mario/core/blocks/verify_block_lifetime_snapshots.py` | Migrated or consolidated | [S44](#s44-admission), `74ff6902` |
+| `test/app-mario/core/blocks/verify_block_replacement_snapshots.py` | Migrated or consolidated | [S44](#s44-admission), `74ff6902` |
+| `test/app-mario/core/blocks/verify_block_row_column_routes.py` | Migrated or consolidated | [S36](#s36-admission), `d822b022` |
+| `test/app-mario/core/enemy/verify_enemy_background_snapshots.py` | Migrated or consolidated | [S57](#s57-admission), `ccf9bed0` |
+| `test/app-mario/core/enemy/verify_enemy_loop_snapshots.py` | Migrated or consolidated | [S57](#s57-admission), `ccf9bed0` |
+| `test/app-mario/core/enemy/verify_normal_movement_snapshots.py` | Migrated or consolidated | [S57](#s57-admission), `ccf9bed0` |
+| `test/app-mario/core/fireball/verify_bubble_core_snapshots.py` | Migrated or consolidated | [S45](#s45-admission), `5c26d3a1` |
+| `test/app-mario/core/fireball/verify_fireball_core_snapshots.py` | Migrated or consolidated | [S45](#s45-admission), `5c26d3a1` |
+| `test/app-mario/core/fireball/verify_fireball_dispatch_snapshots.py` | Migrated or consolidated | [S45](#s45-admission), `5c26d3a1` |
+| `test/app-mario/core/player/verify_player_animation_friction_snapshots.py` | Migrated or consolidated | [S47](#s47-admission), `ddd2c606` |
+| `test/app-mario/core/player/verify_player_climbing_snapshots.py` | Migrated or consolidated | [S47](#s47-admission), `ddd2c606` |
+| `test/app-mario/core/player/verify_player_control_snapshots.py` | Migrated or consolidated | [S46](#s46-admission), `fddef32c` |
+| `test/app-mario/core/player/verify_player_end_level_snapshots.py` | Migrated or consolidated | [S46](#s46-admission), `fddef32c` |
+| `test/app-mario/core/player/verify_player_mode_chain_regression.py` | Migrated or consolidated | [S37](#s37-admission), `30ec1608` |
+| `test/app-mario/core/player/verify_player_modes_snapshots.py` | Migrated or consolidated | [S46](#s46-admission), `fddef32c` |
+| `test/app-mario/core/player/verify_player_movement_snapshots.py` | Migrated or consolidated | [S47](#s47-admission), `ddd2c606` |
+| `test/app-mario/core/player/verify_player_physics_snapshots.py` | Migrated or consolidated | [S47](#s47-admission), `ddd2c606` |
+| `test/app-mario/core/player/verify_player_transition_snapshots.py` | Migrated or consolidated | [S46](#s46-admission), `fddef32c` |
+| `test/app-mario/core/test_smb_asm_index.py` | Migrated or consolidated | [S32](#s32-admission), `752c464b` |
+| `test/app-mario/core/test_smb_boot_codegen.py` | Test unique to retired reset prototype | [S23](#s23-admission), `acab4879` |
+| `test/app-mario/core/test_smb_complete_analysis.py` | Migrated or consolidated | [S42](#s42-admission), `eed9eef8` |
+| `test/app-mario/core/test_smb_enemy_data_audit.py` | Migrated or consolidated | [S33](#s33-admission), `10ee9705` |
+| `test/app-mario/core/test_smb_listing_layout.py` | Migrated or consolidated | [S40](#s40-admission), `1b318915` |
+| `test/app-mario/core/test_smb_listing_reconcile.py` | Migrated or consolidated | [S42](#s42-admission), `eed9eef8` |
+| `test/app-mario/core/test_smb_rom_codegen.py` | Migrated or consolidated | [S22](#s22-admission), `bc6c7ef7` |
+| `test/app-mario/core/test_smb_static_analysis.py` | Migrated or consolidated | [S41](#s41-admission), `314c8e5e` |
+| `test/app-mario/core/test_smb_title_codegen.py` | Migrated or consolidated | [S22](#s22-admission), `bc6c7ef7` |
+| `test/app-mario/core/test_smb_title_demo_data.py` | Migrated or consolidated | [S31](#s31-admission), `19928af3` |
+| `test/app-mario/core/verify_cannon_dispatch_routes.py` | Migrated or consolidated | [S39](#s39-admission), `df744e29` |
+| `test/app-mario/core/verify_cannon_routes.py` | Migrated or consolidated | [S36](#s36-admission), `d822b022` |
+| `test/app-mario/core/verify_coin_allocation_snapshots.py` | Migrated or consolidated | [S55](#s55-admission), `05fa10dd` |
+| `test/app-mario/core/verify_dispatch_chain_regression.py` | Migrated or consolidated | [S37](#s37-admission), `30ec1608` |
+| `test/app-mario/core/verify_dispatcher_static_contract.py` | Migrated or consolidated | [S54](#s54-admission), `bfe18e69` |
+| `test/app-mario/core/verify_engine_environment_routes.py` | Migrated or consolidated | [S39](#s39-admission), `df744e29` |
+| `test/app-mario/core/verify_engine_slots_routes.py` | Migrated or consolidated | [S39](#s39-admission), `df744e29` |
+| `test/app-mario/core/verify_engine_tail_routes.py` | Migrated or consolidated | [S39](#s39-admission), `df744e29` |
+| `test/app-mario/core/verify_engine_warp_routes.py` | Migrated or consolidated | [S39](#s39-admission), `df744e29` |
+| `test/app-mario/core/verify_entrance_snapshots.py` | Migrated or consolidated | [S54](#s54-admission), `bfe18e69` |
+| `test/app-mario/core/verify_game_entry_routes.py` | Migrated or consolidated | [S43](#s43-admission), `86fbc6c3` |
+| `test/app-mario/core/verify_hammer_chain_snapshots.py` | Migrated or consolidated | [S56](#s56-admission), `ef257617` |
+| `test/app-mario/core/verify_joypad_current_equivalence.py` | Migrated or consolidated | [S38](#s38-admission), `24b09cf2` |
+| `test/app-mario/core/verify_jumpspring_routes.py` | Migrated or consolidated | [S36](#s36-admission), `d822b022` |
+| `test/app-mario/core/verify_jumpspring_snapshots.py` | Migrated or consolidated | [S56](#s56-admission), `ef257617` |
+| `test/app-mario/core/verify_misc_lifetime_snapshots.py` | Migrated or consolidated | [S56](#s56-admission), `ef257617` |
+| `test/app-mario/core/verify_power_up_actor_snapshots.py` | Migrated or consolidated | [S55](#s55-admission), `05fa10dd` |
+| `test/app-mario/core/verify_power_up_init_snapshots.py` | Migrated or consolidated | [S55](#s55-admission), `05fa10dd` |
+| `test/app-mario/core/verify_score_hud_snapshots.py` | Migrated or consolidated | [S55](#s55-admission), `05fa10dd` |
+| `test/app-mario/core/verify_screen_palette_route.py` | Migrated or consolidated | [S43](#s43-admission), `86fbc6c3` |
+| `test/app-mario/core/verify_scroll_snapshots.py` | Migrated or consolidated | [S54](#s54-admission), `bfe18e69` |
+| `test/app-mario/core/verify_timer_snapshots.py` | Migrated or consolidated | [S45](#s45-admission), `5c26d3a1` |
+| `test/app-mario/core/verify_timeup_route.py` | Migrated or consolidated | [S43](#s43-admission), `86fbc6c3` |
+| `test/app-mario/core/verify_vine_actor_snapshots.py` | Migrated or consolidated | [S55](#s55-admission), `05fa10dd` |
+| `test/app-mario/core/verify_vine_setup_snapshots.py` | Migrated or consolidated | [S55](#s55-admission), `05fa10dd` |
+| `test/app-mario/core/verify_vram_current_equivalence.py` | Migrated or consolidated | [S38](#s38-admission), `24b09cf2` |
+| `test/app-mario/core/world/verify_gravity_snapshots.py` | Migrated or consolidated | [S48](#s48-admission), `49c71b62` |
+| `test/app-mario/core/world/verify_horizontal_snapshots.py` | Migrated or consolidated | [S48](#s48-admission), `49c71b62` |
+| `test/app-mario/core/world/verify_vertical_snapshots.py` | Migrated or consolidated | [S48](#s48-admission), `49c71b62` |
+| `test/app-mario/kvm/app/test_platform_purity.py` | Migrated or consolidated | [S24](#s24-admission), `49db948d` |
+| `test/app-mario/kvm/io/writable_tempdir.py` | Unused helper after its callers migrated | [S41](#s41-admission), `314c8e5e` |
+| `test/app-mario/kvm/platform/dos16/test_cache_matrix.py` | Migrated or consolidated | [S28](#s28-admission), `7f9abcc3` |
+| `test/app-mario/kvm/platform/dos16/test_cache_receipt.py` | Migrated or consolidated | [S27](#s27-admission), `b359a160` |
+| `test/app-mario/kvm/platform/dos16/test_dos16_memory_receipt.py` | Migrated or consolidated | [S15](#s15-admission), `2e5fcd73` |
+| `test/app-mario/kvm/platform/win32/test_audio_exit.py` | Migrated or consolidated | [S1](#s1-admission), `7dc4a4c9` |
+| `test/app-mario/test_product_packaging.py` | Migrated or consolidated | [S49](#s49-admission), `bb112bb7` |
+| `test/app-mine/kvm/platform/win32/integration.py` | Migrated or consolidated | [S59](#s59-admission), `6d189035` |
+| `test/lib/dos16/test_isa_audit.py` | Migrated or consolidated | [S16](#s16-admission), `e4d24178` |
+| `test/lib/test_dependency_purity.py` | Migrated or consolidated | [S1](#s1-admission), `7dc4a4c9` |
+| `test/lib/win16/test_mz_binding.py` | Migrated or consolidated | [S5](#s5-admission), `3e2d538b` |
+| `tools/Audit-Dos16Isa.py` | Migrated or consolidated | [S16](#s16-admission), `e4d24178` |
+| `tools/Build-Dos16CacheProbe.ps1` | Migrated or consolidated | [S21](#s21-admission), `9dd99b27` |
+| `tools/Build-Dos16LibraryProbe.ps1` | Migrated or consolidated | [S19](#s19-admission), `549eee9f` |
+| `tools/Build-Dos16NativeVideoProbe.ps1` | Migrated or consolidated | [S14](#s14-admission), `66ff8cd5` |
+| `tools/Build-DosBoxIoProbe.ps1` | Migrated or consolidated | [S18](#s18-admission), `e2c5540c` |
+| `tools/Build-DosLink365.ps1` | Migrated or consolidated | [S20](#s20-admission), `8915508f` |
+| `tools/Build-Mario8086.ps1` | Migrated or consolidated | [S3](#s3-admission), `98473672` |
+| `tools/Build-MarioProducts.ps1` | Migrated or consolidated | [S3](#s3-admission), `98473672` |
+| `tools/Build-Mine16.ps1` | Migrated or consolidated | [S8](#s8-admission), `bd7bf975` |
+| `tools/Build-OpenNt16Core.ps1` | Migrated or consolidated | [S1](#s1-admission), `7dc4a4c9` |
+| `tools/Build-OpenNt16DeviceProbe.ps1` | Migrated or consolidated | [S14](#s14-admission), `66ff8cd5` |
+| `tools/Build-OpenNt16Dos.ps1` | Migrated or consolidated | [S7](#s7-admission), `b2d99bd8` |
+| `tools/Build-OpenNt16InputProbe.ps1` | Migrated or consolidated | [S14](#s14-admission), `66ff8cd5` |
+| `tools/Build-OpenNt16Windows.ps1` | Migrated or consolidated | [S6](#s6-admission), `86b9cf69` |
+| `tools/Build-ReferenceBumpProbe.ps1` | Migrated or consolidated | [S9](#s9-admission), `3dbd5e6f` |
+| `tools/Build-ReferenceFrameRecorder.ps1` | Migrated or consolidated | [S9](#s9-admission), `3dbd5e6f` |
+| `tools/Build-ReferencePlayerDifferenceProbe.ps1` | Migrated or consolidated | [S9](#s9-admission), `3dbd5e6f` |
+| `tools/Build-Win16LibraryProbe.ps1` | Migrated or consolidated | [S19](#s19-admission), `549eee9f` |
+| `tools/BuildM2CurrentAuditRegistry.py` | Migrated or consolidated | [S52](#s52-admission), `ea3c3041` |
+| `tools/Compare-M2FrameTrace.ps1` | Migrated or consolidated | [S13](#s13-admission), `eaef3ed3` |
+| `tools/CompareSnapshotContinuation.py` | Migrated or consolidated | [S30](#s30-admission), `6df70dd5` |
+| `tools/Extract-M2RomGraph.py` | Migrated or consolidated | [S52](#s52-admission), `ea3c3041` |
+| `tools/ExtractM2RomDataAccesses.py` | Migrated or consolidated | [S52](#s52-admission), `ea3c3041` |
+| `tools/Generate-RomMigrationInventory.ps1` | Obsolete initial inventory generator | [S2](#s2-admission), `c1af01be` |
+| `tools/Get-Dos16DeviceProbeMembers.ps1` | Migrated or consolidated | [S14](#s14-admission), `66ff8cd5` |
+| `tools/Inspect-ExecutableFootprint.py` | Migrated or consolidated | [S30](#s30-admission), `6df70dd5` |
+| `tools/Invoke-Dos16CacheProbe.ps1` | Migrated or consolidated | [S21](#s21-admission), `9dd99b27` |
+| `tools/Invoke-DosBoxAudioProbe.ps1` | Migrated or consolidated | [S17](#s17-admission), `7f08e429` |
+| `tools/Invoke-DosBoxIoProbe.ps1` | Migrated or consolidated | [S18](#s18-admission), `e2c5540c` |
+| `tools/Invoke-DosBoxSnapshotProbe.ps1` | Migrated or consolidated | [S18](#s18-admission), `e2c5540c` |
+| `tools/Legacy16Build.ps1` | Migrated or consolidated | [S7](#s7-admission), `b2d99bd8` |
+| `tools/MeasureDos16CacheMatrix.py` | Migrated or consolidated | [S28](#s28-admission), `7f9abcc3` |
+| `tools/Package-MySMB.ps1` | Migrated or consolidated | [S4](#s4-admission), `741480d5` |
+| `tools/Prepare-Dos16I86Benchmark.py` | Migrated or consolidated | [S26](#s26-admission), `68e40435` |
+| `tools/Prepare-DosQualification.ps1` | Migrated or consolidated | [S20](#s20-admission), `8915508f` |
+| `tools/PrepareDosLink365Omf.py` | Migrated or consolidated | [S29](#s29-admission), `8a18e6da` |
+| `tools/Profile-Win32Presentation.py` | Obsolete Make-tree profiler | [S58](#s58-admission), `0c4032af` |
+| `tools/Run-Dos16IsaBenchmark.py` | Migrated or consolidated | [S53](#s53-admission), `d7f0da61` |
+| `tools/Run-TitleOracle.ps1` | Obsolete title transfer checkpoint | [S2](#s2-admission), `e7777aed` |
+| `tools/RunDos16SlotCopyProbe.py` | Migrated or consolidated | [S26](#s26-admission), `68e40435` |
+| `tools/Verify-DocumentationGovernance.ps1` | Migrated or consolidated | [S10](#s10-admission), `ea8c490e` |
+| `tools/Verify-EnemyGraphicsTables.py` | Migrated or consolidated | [S31](#s31-admission), `19928af3` |
+| `tools/Verify-NodeProgress.ps1` | Migrated or consolidated | [S11](#s11-admission), `451e6b2f` |
+| `tools/Verify-Win16Product.py` | Migrated or consolidated | [S50](#s50-admission), `a0f1bad4` |
+| `tools/Verify-Win32OwnedConsole.py` | Migrated or consolidated | [S59](#s59-admission), `6d189035` |
+| `tools/Verify-Win32StartupConsole.py` | Migrated or consolidated | [S59](#s59-admission), `6d189035` |
+| `tools/VerifyDos16CacheReceipt.py` | Migrated or consolidated | [S27](#s27-admission), `b359a160` |
+| `tools/VerifyDos16Memory.py` | Migrated or consolidated | [S15](#s15-admission), `2e5fcd73` |
+| `tools/VerifyDos16StartupConsumers.py` | Migrated or consolidated | [S15](#s15-admission), `2e5fcd73` |
+| `tools/VerifyDosBoxColdInputReceipt.py` | Migrated or consolidated | [S25](#s25-admission), `675672d6` |
+| `tools/VerifyDosBoxIoReceipt.py` | Migrated or consolidated | [S25](#s25-admission), `675672d6` |
+| `tools/VerifyDosBoxSnapshotReceipt.py` | Migrated or consolidated | [S25](#s25-admission), `675672d6` |
+| `tools/VerifyDosBoxTextReceipt.py` | Migrated or consolidated | [S25](#s25-admission), `675672d6` |
+| `tools/VerifyM2AuditLedger.py` | Migrated or consolidated | [S51](#s51-admission), `243d4bbd` |
+| `tools/VerifyM2CurrentAuditRegistry.py` | Migrated or consolidated | [S51](#s51-admission), `243d4bbd` |
+| `tools/bind_win16_mz.py` | Migrated or consolidated | [S5](#s5-admission), `3e2d538b` |
+| `tools/node_task_ledger.py` | Migrated or consolidated | [S12](#s12-admission), `e5682f25` |
+| `tools/run_scoped_tests.py` | Migrated or consolidated | [S24](#s24-admission), `49db948d` |
+| `tools/smb_asm_index.py` | Migrated or consolidated | [S32](#s32-admission), `752c464b` |
+| `tools/smb_boot_codegen.py` | Obsolete reset generator prototype | [S23](#s23-admission), `acab4879` |
+| `tools/smb_complete_analysis.py` | Migrated or consolidated | [S42](#s42-admission), `eed9eef8` |
+| `tools/smb_enemy_data_audit.py` | Migrated or consolidated | [S33](#s33-admission), `10ee9705` |
+| `tools/smb_listing_layout.py` | Migrated or consolidated | [S40](#s40-admission), `1b318915` |
+| `tools/smb_listing_reconcile.py` | Migrated or consolidated | [S42](#s42-admission), `eed9eef8` |
+| `tools/smb_rom_codegen.py` | Migrated or consolidated | [S22](#s22-admission), `bc6c7ef7` |
+| `tools/smb_static_analysis.py` | Migrated or consolidated | [S41](#s41-admission), `314c8e5e` |
+| `tools/smb_title_codegen.py` | Migrated or consolidated | [S22](#s22-admission), `bc6c7ef7` |
+
+## S60 P1 and T48 closure
+
+All 150 baseline paths are accounted for. Six obsolete scripts or helpers
+were retired and 144 were migrated or consolidated. No tracked PowerShell
+or Python scripts remain, and no tracked CMake, CMD or CI entry invokes
+one. PowerShell is still one of the shells in the Windows startup test
+matrix. CMD handles the direct legacy compiler invocation, CMake owns
+build and test orchestration, and JavaScript handles structured tooling.
+Native Win32 test helpers own the private desktop APIs.
+
+Both native builds and all 288 configured tests on each width passed,
+including the six-profile packaging contract with neutral inputs. S59
+records the separate local Mario and Mine host runs. Earlier per-S receipts
+distinguish real legacy compilation and DOSBox cases from neutral fixtures.
+There is no new actual Win3.1 host run. The M2 audit registry retains the
+pre-existing stale source fingerprint reported by S51. Archived replays
+that were unavailable during migration retain their previous evidence scope.
+No game code, product publication or ROM conformance credit in S60.
