@@ -1,23 +1,23 @@
 # Project Status
 
-## M3 T48 S20 Packet
+## M3 T48 S21 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T48 S20, implementation closed. |
+| Identifier Mode | Continuation M3 T48 S21, implementation closed. |
 | Admission And Approval | Owner directly commissions repository-wide script cleanup and migration. |
-| Objective | Migrate the DOS LINK 3.65 build driver and physical qualification packager. |
+| Objective | Migrate the remaining DOS cache probe PowerShell drivers to CMake. |
 | Non-goals | Preserve live tests, manual operating tools and applicable ROM evidence. |
-| Reference Baseline | 549eee9f. |
-| Candidate Proposal | [S20 admission](../proposals/m3/script-toolchain-migration.md#s20-admission). |
-| Files And ABI Surface | Alternate LINK driver and physical qualification staging entry. |
+| Reference Baseline | 8915508f. |
+| Candidate Proposal | [S21 admission](../proposals/m3/script-toolchain-migration.md#s21-admission). |
+| Files And ABI Surface | Cache allocation, benchmark and slot-copy build/run routes and current Ninja consumers. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
-| Verification | Verify the real alternate link and byte-compare qualification output. |
+| Verification | Build all diagnostic entries and verify bounded DOSBox execution with an unchanged owner config. |
 | Expected Markers | Zero ROM scope and credit. Retained 1991/1992 nodes and 4260/4261 edges. |
-| Asset Needs | Private installed tools, owner-supplied local ROM and ignored build-only artifacts. |
+| Asset Needs | Local OpenNT, DOSBox and existing owner-local product dependencies in build. |
 | Reporting Requirements | State each removed script, evidence of retirement, and exact remaining count. |
 | Stop Conditions | A live consumer or unique reproducible contract lacks a successor. |
-| Exit Criteria | Preserve OMF grouping, guest LINK transport, map and qualification receipt. |
+| Exit Criteria | Preserve default, benchmark, slot-copy, link-only and pressure contracts. |
 | Original Owner Request | Audit every PowerShell and Python script. Delete obsolete scripts first. For retained scripts prefer CMD, then CMake, then JavaScript. |
 | Similar-Issue Sweep | All tracked PowerShell and Python, CMake commands, imports, and current documentation. |
 

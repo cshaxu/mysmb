@@ -516,3 +516,26 @@ Map and OutputDirectory. On a synthetic build all four qualification
 outputs matched byte for byte and a non-MZ input was rejected. No
 physical testing, ROM credit or product publication. Remaining
 baseline: 112 scripts, 2 PowerShell and 110 Python.
+
+## S21 admission
+
+Migrate the last PowerShell cache build and run drivers to CMake.
+Preserve the allocator, factorial and slot-copy profiles, legacy
+compile/link ordering, owner configuration and host verification joins.
+Use existing local product dependencies and installed tools, with all
+generated probes and outputs below build. Zero ROM scope.
+
+### S21 P1 closure
+
+The last two tracked PowerShell scripts were replaced by CMake.
+The three Ninja target consumers and private 8086 timing preparation
+now invoke the new drivers directly. A bounded Node buffer write
+retains the exact DOS COM fixture for the 64 KiB pressure test.
+
+OpenNT compiled/linked allocation, factorial, slot-copy and timed
+8086 probes. DOSBox passed seven allocation cases, the 64 KiB
+pressure case and the 36 valid/9 invalid slot-copy cases. One AB/ABC
+pair produced 32 matching RAM/palette/pixel records with the
+unchanged DOSBox configuration. The two cache CTests passed on both
+widths. No production EXE refresh or ROM credit. Remaining baseline:
+110 scripts, zero PowerShell and 110 Python.

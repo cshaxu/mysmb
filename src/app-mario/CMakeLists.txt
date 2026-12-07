@@ -23,6 +23,7 @@ set(MYSMB_ROM_PATH "" CACHE FILEPATH "Owner-local SMB1 NROM image")
 set(MYSMB_ASM_PATH "" CACHE FILEPATH "Owner-local reviewed SMBDIS listing")
 set(MYSMB_OPENNT_CL16 "" CACHE FILEPATH "Owner-local OpenNT 16-bit cl16.exe")
 set(MYSMB_DOS_RUNTIME_DIR "" CACHE PATH "Owner-local reviewed 16-bit large-model runtime directory")
+set(MYSMB_DOS_TOOLCHAIN_DIR "${CMAKE_SOURCE_DIR}/tools/dos16" CACHE PATH "Installed legacy toolchain for DOS probes")
 set(MYSMB_CACHE_PRODUCT_DIR "" CACHE PATH "Existing optimized DOS16 product objects for cache qualification")
 set(MYSMB_DOSBOX_EXECUTABLE "" CACHE FILEPATH "Installed DOSBox for explicit host qualification")
 set(MYSMB_DOSBOX_CONFIG "" CACHE FILEPATH "Unmodified owner DOSBox configuration")
@@ -32,31 +33,35 @@ add_test(NAME mysmb.dos16-cache-matrix COMMAND ${Python3_EXECUTABLE}
     "${CMAKE_SOURCE_DIR}/test/app-mario/kvm/platform/dos16/test_cache_matrix.py")
 if(WIN32)
     add_custom_target(mysmb_dos16_cache_integration
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-Dos16CacheProbe.ps1"
-            -ProductDirectory "${MYSMB_CACHE_PRODUCT_DIR}"
-            -OutputDirectory "${CMAKE_BINARY_DIR}/dos16-cache-probe"
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-Dos16CacheProbe.ps1"
-            -ProductDirectory "${MYSMB_CACHE_PRODUCT_DIR}"
-            -OutputDirectory "${CMAKE_BINARY_DIR}/dos16-cache-probe" -LinkOnly
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Invoke-Dos16CacheProbe.ps1"
-            -ProbeDirectory "${CMAKE_BINARY_DIR}/dos16-cache-probe"
-            -DosBoxExecutable "${MYSMB_DOSBOX_EXECUTABLE}"
-            -DosBoxConfiguration "${MYSMB_DOSBOX_CONFIG}"
+        COMMAND "${CMAKE_COMMAND}"
+            "-DProductDirectory=${MYSMB_CACHE_PRODUCT_DIR}"
+            "-DOutputDirectory=${CMAKE_BINARY_DIR}/dos16-cache-probe"
+            "-DToolchainDirectory=${MYSMB_DOS_TOOLCHAIN_DIR}"
+            -P "${CMAKE_SOURCE_DIR}/tools/Build-Dos16CacheProbe.cmake"
+        COMMAND "${CMAKE_COMMAND}"
+            "-DProductDirectory=${MYSMB_CACHE_PRODUCT_DIR}"
+            "-DOutputDirectory=${CMAKE_BINARY_DIR}/dos16-cache-probe" -DLinkOnly=ON
+            "-DToolchainDirectory=${MYSMB_DOS_TOOLCHAIN_DIR}"
+            -P "${CMAKE_SOURCE_DIR}/tools/Build-Dos16CacheProbe.cmake"
+        COMMAND "${CMAKE_COMMAND}"
+            "-DProbeDirectory=${CMAKE_BINARY_DIR}/dos16-cache-probe"
+            "-DDosBoxExecutable=${MYSMB_DOSBOX_EXECUTABLE}"
+            "-DDosBoxConfiguration=${MYSMB_DOSBOX_CONFIG}"
+            -P "${CMAKE_SOURCE_DIR}/tools/Invoke-Dos16CacheProbe.cmake"
         COMMAND ${Python3_EXECUTABLE} "${CMAKE_SOURCE_DIR}/tools/VerifyDos16CacheReceipt.py"
             "${CMAKE_BINARY_DIR}/dos16-cache-probe"
         USES_TERMINAL VERBATIM)
     add_custom_target(mysmb_dos16_cache_matrix_integration
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-Dos16CacheProbe.ps1"
-            -ProductDirectory "${MYSMB_CACHE_PRODUCT_DIR}"
-            -OutputDirectory "${CMAKE_BINARY_DIR}/dos16-cache-matrix-probe" -Benchmark
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-Dos16CacheProbe.ps1"
-            -ProductDirectory "${MYSMB_CACHE_PRODUCT_DIR}"
-            -OutputDirectory "${CMAKE_BINARY_DIR}/dos16-cache-matrix-probe" -Benchmark -LinkOnly
+        COMMAND "${CMAKE_COMMAND}"
+            "-DProductDirectory=${MYSMB_CACHE_PRODUCT_DIR}"
+            "-DOutputDirectory=${CMAKE_BINARY_DIR}/dos16-cache-matrix-probe" -DProbe=Benchmark
+            "-DToolchainDirectory=${MYSMB_DOS_TOOLCHAIN_DIR}"
+            -P "${CMAKE_SOURCE_DIR}/tools/Build-Dos16CacheProbe.cmake"
+        COMMAND "${CMAKE_COMMAND}"
+            "-DProductDirectory=${MYSMB_CACHE_PRODUCT_DIR}"
+            "-DOutputDirectory=${CMAKE_BINARY_DIR}/dos16-cache-matrix-probe" -DProbe=Benchmark -DLinkOnly=ON
+            "-DToolchainDirectory=${MYSMB_DOS_TOOLCHAIN_DIR}"
+            -P "${CMAKE_SOURCE_DIR}/tools/Build-Dos16CacheProbe.cmake"
         COMMAND ${Python3_EXECUTABLE} "${CMAKE_SOURCE_DIR}/tools/MeasureDos16CacheMatrix.py"
             --probe "${CMAKE_BINARY_DIR}/dos16-cache-matrix-probe/mysmb-dos16.exe"
             --dosbox "${MYSMB_DOSBOX_EXECUTABLE}"
@@ -64,14 +69,16 @@ if(WIN32)
             --output "${CMAKE_BINARY_DIR}/dos16-cache-matrix"
         USES_TERMINAL VERBATIM)
     add_custom_target(mysmb_dos16_slot_copy_integration
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-Dos16CacheProbe.ps1"
-            -ProductDirectory "${MYSMB_CACHE_PRODUCT_DIR}"
-            -OutputDirectory "${CMAKE_BINARY_DIR}/dos16-slot-copy" -SlotCopy
-        COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-            "${CMAKE_SOURCE_DIR}/tools/Build-Dos16CacheProbe.ps1"
-            -ProductDirectory "${MYSMB_CACHE_PRODUCT_DIR}"
-            -OutputDirectory "${CMAKE_BINARY_DIR}/dos16-slot-copy" -SlotCopy -LinkOnly
+        COMMAND "${CMAKE_COMMAND}"
+            "-DProductDirectory=${MYSMB_CACHE_PRODUCT_DIR}"
+            "-DOutputDirectory=${CMAKE_BINARY_DIR}/dos16-slot-copy" -DProbe=SlotCopy
+            "-DToolchainDirectory=${MYSMB_DOS_TOOLCHAIN_DIR}"
+            -P "${CMAKE_SOURCE_DIR}/tools/Build-Dos16CacheProbe.cmake"
+        COMMAND "${CMAKE_COMMAND}"
+            "-DProductDirectory=${MYSMB_CACHE_PRODUCT_DIR}"
+            "-DOutputDirectory=${CMAKE_BINARY_DIR}/dos16-slot-copy" -DProbe=SlotCopy -DLinkOnly=ON
+            "-DToolchainDirectory=${MYSMB_DOS_TOOLCHAIN_DIR}"
+            -P "${CMAKE_SOURCE_DIR}/tools/Build-Dos16CacheProbe.cmake"
         COMMAND ${Python3_EXECUTABLE} "${CMAKE_SOURCE_DIR}/tools/RunDos16SlotCopyProbe.py"
             --probe "${CMAKE_BINARY_DIR}/dos16-slot-copy/mysmb-dos16.exe"
             --dosbox "${MYSMB_DOSBOX_EXECUTABLE}"

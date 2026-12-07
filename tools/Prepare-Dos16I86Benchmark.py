@@ -39,13 +39,11 @@ def main():
         '        whole_start=start=mygames_dos16_clock_stamp();mysmb_game_tick(&game,&input,&frame);\n'
         '        logic=elapsed(start,&raw_logic);')
     (output / 'probe.c').write_text(probe)
-    probe_builder = (repository / 'tools/Build-Dos16CacheProbe.ps1').read_text()
-    probe_builder = probe_builder.replace('$repository=Split-Path -Parent $PSScriptRoot',
-        "$repository='" + str(repository) + "'")
-    probe_builder = probe_builder.replace("(Join-Path $repository 'test/app-mario/kvm/platform/dos16/cache_factorial_probe.c')",
-        "'" + str(output / 'probe.c') + "'")
-    probe_builder = probe_builder.replace('/AL\',\'/Gs', '/AL\',\'/G0\',\'/Gs')
-    (output / 'Build-Probe.ps1').write_text(probe_builder)
+    # The timed fixture and ISA now enter the same cache probe builder.
+    (output / 'Build-Probe.cmake').write_text(
+        'set(Probe Benchmark)\nset(InstructionSet 8086)\n'
+        'set(BenchmarkSource [=[' + (output / 'probe.c').as_posix() + ']=])\n'
+        'include([=[' + (repository / 'tools/Build-Dos16CacheProbe.cmake').as_posix() + ']=])\n')
     print('Prepared private8086 build profile and common timed probe')
 
 

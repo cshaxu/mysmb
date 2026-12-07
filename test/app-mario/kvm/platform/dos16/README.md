@@ -1,7 +1,7 @@
 # DOS16 application integration checks
 
 cache_allocation_probe.c observes the actual separately compiled product main
-and root. Build-Dos16CacheProbe.ps1 substitutes only allocator, preflight and
+and root. Build-Dos16CacheProbe.cmake substitutes only allocator, preflight and
 root-step symbols in that test executable; its startup hooks, device lifetime,
 resource bindings and remaining optimized product objects are retained.
 No production C file is included in the test and no diagnostic EXE is published.
@@ -24,7 +24,7 @@ provenance. A public palette-source callback observes the original product
 reader/presenter join:15bands must borrow the root RAM workspace, never VGA. Standard CRT pools may retain freed DOS blocks until process exit;
 the after-shutdown MCB census is not a leak assertion by itself.
 
-Invoke-Dos16CacheProbe.ps1 additionally supports ConventionalPressureKiB64.
+Invoke-Dos16CacheProbe.cmake additionally supports `-DConventionalPressureKiB=64`.
 It creates a local, project-authored DOS COM helper, frees that helper's copied
 environment and retains64KiB including its PSP (plus the DOS MCB). Run the same
 probe without allocation denial; an actual smaller largest-free block must
@@ -47,7 +47,7 @@ publication as the product. D and its full-screen implementation are removed.
 
 The named mysmb_dos16_cache_matrix_integration target uses the same host
 configuration variables above. Equivalent manual commands are
-Build-Dos16CacheProbe.ps1 -Benchmark, then -Benchmark -LinkOnly, followed by
+Build-Dos16CacheProbe.cmake with -DProbe=Benchmark, then -DProbe=Benchmark -DLinkOnly=ON, followed by
 MeasureDos16CacheMatrix.py --probe <diagnostic-exe> --dosbox <installed-exe>
 --configuration <owner-config> --output <ignored-build-directory>.
 The diagnostic and matrix tools never publish product executables.
@@ -74,7 +74,7 @@ from the selected product build, not a host reimplementation. Heights include
 remain non-overlapping and within their64KiB segments.
 
 The named mysmb_dos16_slot_copy_integration target uses the same configuration
-variables and Build-Dos16CacheProbe.ps1 -SlotCopy, followed by -SlotCopy -LinkOnly
+variables and Build-Dos16CacheProbe.cmake with -DProbe=SlotCopy, followed by -DProbe=SlotCopy -DLinkOnly=ON
 and RunDos16SlotCopyProbe.py. The runner uses an unchanged owner configuration,
 a private hidden DOSBox process,180second timeout and only neutral receipts.
 Its --expect-span-rejection option demonstrates the old16-row limit using the
