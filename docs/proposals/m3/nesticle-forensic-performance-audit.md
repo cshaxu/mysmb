@@ -1694,3 +1694,37 @@ All six profiles built and passed local packaging. Both 8086 ISA scans
 reported zero newer instruction candidates. No new full-game DOS/Win16
 interactive run or rendering performance measurement. No ROM node or
 edge matches changed. Q12 area and audio source ownership remain open.
+
+## S24 admission - Area output ownership
+
+Implement the command and status portion of Q12. Move the existing area
+palette, status forwarding and text command routines together. Preserve
+the public API and leave parser and object state with their current owner.
+Zero ROM scope.
+
+### S24 P1 closure
+
+Area command output lives in core/area/output.c. Its twelve unchanged
+bodies are step_palette_rotation, queue_top_status_line,
+queue_bottom_status_line, queue_timer_status, queue_score_coin_status,
+queue_title_score, queue_game_text, queue_player_palette,
+sync_player_palette, apply_palette, apply_special_palette, and
+apply_message, with the mysmb_area_ prefix. The 32 referenced symbolic
+offset values match the baseline. The existing status.c remains the
+number/status implementation. Area initialization, parser and dispatch
+are unchanged. Native, DOS, Win16 and optional OpenNT direct-compile
+source lists were checked. Win16 discovers the new core source recursively.
+
+Both native widths passed 289/289 and the three owner-local area output,
+palette rotation and victory-message tests. Six product builds packaged
+locally with passing Win32 product self-tests and zero newer-ISA candidates
+in each 8086 scan. No fresh legacy interactive run. Zero ROM credit.
+
+The moved definitions provide a source relocation receipt for the open
+M2 certification task. The fixed historical M2 hash inventory retains
+its evidence boundary. Against it, HEAD already had 24 source binding
+mismatches and this move adds area.c to the list. The current-registry
+source path entries mentioning these symbols include 53 nodes, 36 controls,
+and 21 material receipts. Reconciliation must account for any mixed
+parser/output dependencies alongside that existing backlog. This S
+does not rebind ROM proofs or certify that backlog.

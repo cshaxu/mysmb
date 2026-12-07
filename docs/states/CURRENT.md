@@ -1,25 +1,25 @@
 # Project Status
 
-## M3 T47 S23 Packet
+## M3 T47 S24 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T47 S23, implementation closed. |
+| Identifier Mode | Continuation M3 T47 S24, implementation closed. |
 | Admission And Approval | Owner delegates S5 remediation. |
-| Objective | Separate PPU cache preparation from composition. |
-| Non-goals | Preserve frame pixels, cache dependencies, public ABI and cache lifetimes. |
-| Reference Baseline | 1e655b27. |
-| Candidate Proposal | [S23 admission](../proposals/m3/nesticle-forensic-performance-audit.md#s23-admission---ppu-cache-ownership). |
-| Files And ABI Surface | Mario PPU cache/frame sources and compiler source lists. |
+| Objective | Separate area command and status output from parsing. |
+| Non-goals | Preserve state writes, data identities and all call ordering. |
+| Reference Baseline | 31f3b7e9. |
+| Candidate Proposal | [S24 admission](../proposals/m3/nesticle-forensic-performance-audit.md#s24-admission---area-output-ownership). |
+| Files And ABI Surface | Area output source and native and legacy build lists. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
-| Verification | Pixel and damage fixtures, native suites, legacy builds and six local products. |
+| Verification | Moved body equality, native suites, local output tests and six-product packaging. |
 | Expected Markers | Zero ROM scope and additions. Retained 1991/1992 nodes and 4260/4261 edges. |
 | Asset Needs | Previously admitted local build inputs and archive tools. |
-| Reporting Requirements | Report moved owners and parity evidence. |
-| Stop Conditions | Correctness drift, new render-loop dispatch or a legacy product failure. |
-| Exit Criteria | Pixel and damage checks pass and all six products validate. |
+| Reporting Requirements | Report moved owners, checks and remaining area boundaries. |
+| Stop Conditions | Changed output, ABI, test ownership or a legacy link failure. |
+| Exit Criteria | Output tests and all build profiles pass. |
 | Original Owner Request | Set an implementation goal and apply audit fixes. |
-| Similar-Issue Sweep | All cache bind and prepare calls, source lists and DOS optimization settings. |
+| Similar-Issue Sweep | Area commands, existing status owner, and all build source lists. |
 
 ## Current Technical Baseline
 
@@ -29,11 +29,6 @@ alternatives stay in DOS adapters. Win16 now publishes after a slow tick batch
 instead of waiting indefinitely for debt to vanish. Research stays unadmitted.
 Historical1992/1992;retained local1991/1992nodes and4260/4261feasible controls
 unchanged,not an end-to-end certificate.
-
-## S16 Closure
-
-The Mario packager owns the six profile definitions. The packaging contract
-passed on x86 and x64, and six real staged outputs matched installed hashes.
 
 ## S17 Closure
 
@@ -74,3 +69,8 @@ locally.
 
 PPU cache preparation has a separate source owner. Native suites and both
 synthetic DOS video probes passed. Six products were packaged locally.
+
+## S24 Closure
+
+Area palette, HUD and message commands have a separate source owner.
+Both native suites, focused area output and the six local products passed.
