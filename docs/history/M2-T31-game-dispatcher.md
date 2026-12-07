@@ -260,7 +260,7 @@ labels and both outcomes of the Y, star-zero, star-four, interval, palette
 speed, pending-task and signed-scroll decisions. The controller-six early
 return is covered by exact source audit and the isolated native seam;
 these NMI fixtures do not cover it because NMI clears that input. This
-limitation is explicit in the [verifier](../../test/verify_engine_tail_routes.py).
+limitation is explicit in the [verifier](../../test/app-mario/core/verify_engine_frame_routes.js) (`tail`).
 No PC/stack/ROM/output patch or synthetic return is used.
 
 The previously observed eight-byte palette command residual is gone.
@@ -322,7 +322,7 @@ routes exercise inactive enemy slots with inactive or active floatey numbers.
 Both native widths match all 1,782 persistent RAM bytes and complete output;
 the reference executes six enemy/floatey entries, five loop backedges, one
 loop exit and two block entries. The
-[slot verifier](../../test/verify_engine_slots_routes.py) preserves exact
+[slot verifier](../../test/app-mario/core/verify_engine_frame_routes.js) (`slots`) preserves exact
 counts and comparison exclusions. PC totals alone do not prove ordering;
 source audit and the independent native call observations establish that
 part. These routes do not certify active enemy child behavior.
@@ -420,7 +420,7 @@ inputs explicitly account for that increment. Every one of the nine source
 conditional branches has both outcomes in the reference PC evidence. All
 eight labels execute. Both native widths match all 1,782 persistent RAM bytes
 and the entire recorded output, with no output exceptions. The
-[environment verifier](../../test/verify_engine_environment_routes.py)
+[environment verifier](../../test/app-mario/core/verify_engine_frame_routes.js) (`environment`)
 checks these claims against ignored evidence. This is controlled route proof,
 not an ordinary water-level playthrough. Three-target packaging, cannon
 implementation and the combined S2 delivery remain pending; no tracker
@@ -567,9 +567,9 @@ $078e timer. The source vector/table binding is checked against the owner ROM.
 Independent tests establish native callback order, exact argument/state inputs,
 all six erase-slot write sets and cannon-specific graphics working bytes.
 The prior fifteen tail routes also remain fully matched. Verifiers:
-[slots](../../test/verify_engine_slots_routes.py),
-[whirlpools](../../test/verify_engine_environment_routes.py),
-[cannons and child corrections](../../test/verify_cannon_dispatch_routes.py).
+[slots](../../test/app-mario/core/verify_engine_frame_routes.js) (`slots`),
+[whirlpools](../../test/app-mario/core/verify_engine_frame_routes.js) (`environment`),
+[cannons and child corrections](../../test/app-mario/core/verify_engine_frame_routes.js) (`cannon`).
 
 Implementation follows source owners: engine_slots supplies fireball and six
 enemy/floatey pairs, then explicit block slots 1/0; whirlpool.c and cannon.c
@@ -725,7 +725,7 @@ both bitwise-AND outcomes including a noncanonical high byte, control wrap,
 and exact EraseEnemyObject entry. Both original conditionals take both edges.
 All 1,782 persistent RAM bytes and the complete output match both native
 widths, with no output exception. The
-[warp verifier](../../test/verify_engine_warp_routes.py) also binds all
+[warp verifier](../../test/app-mario/core/verify_engine_frame_routes.js) (`warp`) also binds all
 34 original enemy-vector entries to their reviewed target addresses in the
 owner ROM. That table check is not runtime evidence for every target.
 The fixture uses RAM inputs at NMI, never PC, stack, ROM or output patching.

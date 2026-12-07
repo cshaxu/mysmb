@@ -926,3 +926,26 @@ fields, PC coverage and branch outcomes and returned 64 for invalid
 argument counts. No active caller referenced these scripts by path.
 No product, configured test or ROM credit changed. Remaining baseline:
 64 Python scripts.
+
+## S39 admission
+
+Migrate five single-frame engine verifiers and share the two-width RAM/output
+comparison, hit ledger and branch recorder parsing. Preserve each verifier
+threshold, vector binding and state witness. Zero ROM scope.
+
+### S39 P1 closure
+
+One engine matrix command replaces the five single-frame Python
+comparers. Run `node test/app-mario/core/verify_engine_frame_routes.js`
+with `environment`, `slots`, `tail`, `warp` or `cannon` followed by
+the recorder directory, and the ROM path for warp and cannon.
+The common loop retains the 1,782 persistent-byte comparison and full
+output comparison. Native-width identity retains the former route scope.
+The modes still check their own branch, call count, ROM vector, table and
+RAM witnesses, and the former engine-tail reader has no live consumers.
+
+Old and new reports matched across 64 synthetic cases. Both tools rejected
+22 mutations spanning frame headers, persistent RAM, recorded output, missing
+PC hits, incomplete branch outcomes and synthetic ROM bytes. Historical
+replay packages were unavailable. No product or configured test command
+changed. Remaining baseline: 59 Python scripts.
