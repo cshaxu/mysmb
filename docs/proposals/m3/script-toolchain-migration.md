@@ -971,3 +971,25 @@ directives. Six focused configured tests passed after reconfiguration.
 No original listing was needed for these neutral fixtures. No product
 code or ROM conformance credit changed. Remaining baseline: 57 Python
 scripts plus two transitional Python helpers.
+
+## S41 admission
+
+Migrate the direct-ROM analyzer to the shared 6502 metadata and ROM reader.
+Check CFG, optional local claims and report parity, then retire the test-only
+Python workspace helper. Keep the old analyzer module until both reports port. Zero ROM scope.
+
+### S41 P1 closure
+
+The direct-ROM static analyzer and its CTest now use JavaScript.
+The existing NROM loader and shared metadata supply the input and decoder.
+The old analyzer is retained under a transitional name for the two pending
+report migrations. The Python temporary-directory utility has no other
+consumers and was removed.
+
+Report rows agreed on two neutral fixtures (37 with ROM alone and 38
+with listing claims) and on 244 rows with the local owner-supplied ROM,
+without a source listing. No input or generated report was staged. A
+synthetic test also confirms an invalid dispatch target remains a frontier
+rather than causing endless refinement. Six focused configured checks passed.
+No ROM conformance credit or product change. Remaining baseline: 54 Python
+scripts and three transitional Python modules.

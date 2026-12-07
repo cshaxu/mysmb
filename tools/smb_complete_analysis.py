@@ -7,7 +7,7 @@ from pathlib import Path
 
 from smb_listing_layout_legacy import layout
 from smb_nrom import read_nrom
-from smb_static_analysis import analyze, contiguous_ranges
+from smb_static_analysis_legacy import analyze, contiguous_ranges
 
 
 SHIFT_BREAK = 0xAEB8
@@ -34,7 +34,7 @@ def reconciled_data(layout_result):
 
 
 def reconciled_code(prg, layout_result):
-    from smb_static_analysis import decode
+    from smb_static_analysis_legacy import decode
 
     result = set()
     for source_address, opcode, size, _, _ in layout_result["instructions"]:

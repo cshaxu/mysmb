@@ -14,7 +14,7 @@ address for this ROM revision.
 
 ## Method And Coverage
 
-`smb_static_analysis.py` decodes official 2A03 instruction metadata directly
+`smb_static_analysis.js` decodes official 2A03 instruction metadata directly
 from the PRG. It starts at all three vectors, follows direct branches, calls,
 and jumps, and separately resolves the ROM's `JumpEngine` dispatch idiom. The
 analysis found 18 static dispatch tables with 177 candidate target entries,

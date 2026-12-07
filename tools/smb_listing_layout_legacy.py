@@ -9,7 +9,7 @@ can inform translation work.
 import re
 from pathlib import Path
 
-from smb_static_analysis import MNEMONICS, MODE_BY_OPCODE, SIZE_BY_MODE
+from smb_static_analysis_legacy import MNEMONICS, MODE_BY_OPCODE, SIZE_BY_MODE
 
 
 BRANCHES = set(("bcc", "bcs", "beq", "bmi", "bne", "bpl", "bvc", "bvs"))

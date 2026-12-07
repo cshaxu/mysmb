@@ -8,7 +8,7 @@ from pathlib import Path
 
 from smb_listing_layout_legacy import layout
 from smb_nrom import read_nrom
-from smb_static_analysis import analyze
+from smb_static_analysis_legacy import analyze
 
 
 def signature_from_listing(instructions, start, count):
