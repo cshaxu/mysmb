@@ -1,16 +1,16 @@
 # Project Status
 
-## M3 T48 S42 Packet
+## M3 T48 S43 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T48 S42, implementation closed. |
+| Identifier Mode | Continuation M3 T48 S43, implementation closed. |
 | Admission And Approval | Owner directly commissions repository-wide script cleanup and migration. |
-| Objective | Migrate both remaining PRG reports and remove the transitional Python modules. |
+| Objective | Migrate screen palette, Time Up and entry trace checkers. |
 | Non-goals | Preserve live tests, manual operating tools and applicable ROM evidence. |
-| Reference Baseline | 314c8e5e. |
-| Candidate Proposal | [S42 admission](../proposals/m3/script-toolchain-migration.md#s42-admission). |
-| Files And ABI Surface | Listing reconciliation, PRG ledger, two configured tests and three transitional helpers. |
+| Reference Baseline | eed9eef8. |
+| Candidate Proposal | [S43 admission](../proposals/m3/script-toolchain-migration.md#s43-admission). |
+| Files And ABI Surface | Screen and GameRoutines trace checkers and historical command references. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
 | Verification | Verify generated fixtures against the old tools and validate required recorder predicates. |
 | Expected Markers | Zero ROM scope and credit. Retained 1991/1992 nodes and 4260/4261 edges. |

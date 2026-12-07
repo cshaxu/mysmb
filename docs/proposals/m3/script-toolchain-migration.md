@@ -1015,3 +1015,23 @@ reconciled code additions. The old and new commands agreed on all
 Six related configured tests passed. No original listing was available
 for this comparison. No game code, assets or ROM conformance credit changed.
 Remaining baseline and tracked Python scripts: 50.
+
+## S43 admission
+
+Migrate the two screen task checkers and the GameRoutines entry verifier.
+Reuse fixed-frame I/O and compare neutral traces across normal and negative
+scenarios with the same original boundaries and output. Zero ROM scope.
+
+### S43 P1 closure
+
+The palette, Time Up and GameRoutines frame tools now share
+`node test/app-mario/core/verify_screen_entry_routes.js` with mode
+`palette`, `timeup` or `entry`. The former mode-specific arguments
+and RAM exclusions remain. Evidence links point to the new entry point.
+
+Old and new checks agreed on five palette selectors, two Time Up
+routes, four entry routes and both 600-frame runs. All inputs were
+neutral synthetic data. Both rejected 12 mutations, including output
+and width differences and a wrong vector. No current-equivalence
+classifications, configured tests or product artifacts changed.
+Remaining baseline: 47 Python scripts.

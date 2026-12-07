@@ -154,7 +154,7 @@ Original output differs solely in PPU-control NMI-enable bit at cold-screen
 samples: Start samples 1 and 202, idle sample 1 (original $90, native $10).
 This unchanged snapshot/prologue debt is recorded separately; it is not
 silently masked into output equivalence. The
-[entry verifier](../../test/verify_game_entry_routes.py) checks exact
+[entry verifier](../../test/app-mario/core/verify_screen_entry_routes.js) (mode `entry`) checks exact
 vectors, PC routes, state and every declared residual. It takes an ignored
 evidence directory and owner ROM argument; raw evidence remains only in
 build/m2-t31-s1, below 20 MB, with twenty-second recorder limits. S1 owns
