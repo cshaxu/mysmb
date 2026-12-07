@@ -328,7 +328,7 @@ mysmb_power_up_actor_snapshot_check, mysmb_power_up_actor_caller_check and
 mysmb_power_up_actor_child_check targets with the owner-local ROM binding.
 Record fixtures 1596-1645 using reference_frame_recorder's
 --power-up-actor-snapshot option, and run
-`python test/verify_power_up_actor_snapshots.py <ignored-directory> <owner-rom>`.
+`node test/app-mario/core/verify_collectible_snapshots.js power-up-actor <ignored-directory> <owner-rom>`.
 The child checker consumes each corresponding .calls file. Raw artifacts
 remain ignored and bounded under build/m2-t37-s1; no raw RAM is committed.
 

@@ -1267,3 +1267,23 @@ dispatcher fixture. The migrated snapshot tools matched the earlier
 reports across 46 neutral inputs, including nonzero actual-production
 diagnostics and both corrupted-capture rejections. No program or ROM
 equivalence change. Remaining baseline: 16 Python scripts.
+
+## S55 admission
+
+Migrate six linked actor and HUD inspectors onto shared snapshot I/O.
+Keep exact child IDs, collection/retirement, coin slot/carry, HUD fields,
+source table witnesses, and two-way coverage. Zero ROM scope.
+
+### S55 P1 closure
+
+Six independently scoped routes share the collectible snapshot command
+with vine-setup, vine-actor, coin-allocation, score-hud, power-up-init,
+or power-up-actor. It preserves exact frame pairs, trace branch coverage,
+source table witnesses, output differences and the individual RAM, slot,
+collection, retirement and child scope rules.
+
+Old and new JSON agreed for all 248 neutral input cases, including
+deliberately nonzero actual-child results and successful native setup
+checks. Six corrupt captures were rejected. Historical traces were not
+used. No configured test, product or ROM credit changed. Remaining
+baseline: 10 Python scripts.

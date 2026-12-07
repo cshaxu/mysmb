@@ -178,7 +178,7 @@ Neither the full actor's visual output nor full-frame equivalence is claimed.
 Reproduce vine_actor_fixture.h cases 0..41 with one frame, warmup one, zero
 buttons, --fixture=t36-vine=N, --vine-actor-snapshot and --control-children.
 Repeat with --pc-coverage and without observers. Build both modes of
-vine_actor_snapshot_check.c and run verify_vine_actor_snapshots.py against
+vine_actor_snapshot_check.c and run `node test/app-mario/core/verify_collectible_snapshots.js vine-actor` against
 the contained batch and owner ROM. The caller test has explicit child
 substitutions; the separate actual test links the real game children.
 
@@ -464,7 +464,7 @@ zero buttons, --fixture=t36-coin=N, --coin-allocation-snapshot and
 --control-children; repeat with --pc-coverage and without observers. Build
 both modes of coin_allocation_snapshot_check.c; the caller mode explicitly
 replays original score-child returns and the actual mode links real game code.
-verify_coin_allocation_snapshots.py checks all branches, labels, slot/carry
+`node test/app-mario/core/verify_collectible_snapshots.js coin-allocation` checks all branches, labels, slot/carry
 variants, observer neutrality and cross-width results without masking failures.
 
 Independent native tests pass 16,400 cases per width, checking all allocator
@@ -734,7 +734,7 @@ Reproduce `score_hud_fixture.h` cases 0-55 with one frame, warmup one, zero
 buttons, `--fixture=t36-score=N`, `--score-hud-snapshot` and
 `--control-children`; repeat with `--pc-coverage` and with no observers.
 Run both modes of `score_hud_snapshot_check.c`, then
-`verify_score_hud_snapshots.py` against the contained directory and local ROM.
+`node test/app-mario/core/verify_collectible_snapshots.js score-hud` against the contained directory and local ROM.
 Raw outputs stay ignored. This proves the declared chain; existing full-frame,
 child and old core-test debts remain, so M2 is not complete.
 
@@ -837,7 +837,7 @@ Reproduce power_up_init_fixture.h cases 0-35: one frame, warmup one, zero
 buttons, --fixture=t36-power-init=N, --power-up-init-snapshot and
 --control-children; repeat with --pc-coverage and without observers. Run
 power_up_init_snapshot_check.c at both widths and
-verify_power_up_init_snapshots.py against those contained outputs/local ROM.
+`node test/app-mario/core/verify_collectible_snapshots.js power-up-init` against those contained outputs/local ROM.
 This chain only writes RAM, not CIRAM/palette/PPU/hardware audio. Reveal
 sound is an original queue write; later sound processing is not credited.
 

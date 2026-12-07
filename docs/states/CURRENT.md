@@ -1,16 +1,16 @@
 # Project Status
 
-## M3 T48 S54 Packet
+## M3 T48 S55 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T48 S54, implementation closed. |
+| Identifier Mode | Continuation M3 T48 S55, implementation closed. |
 | Admission And Approval | Owner directly commissions repository-wide script cleanup and migration. |
-| Objective | Migrate dispatcher static ordering and scroll/entrance route checks. |
+| Objective | Migrate six collectible and score/HUD snapshot tools. |
 | Non-goals | Preserve live tests, manual operating tools and applicable ROM evidence. |
-| Reference Baseline | d7f0da61. |
-| Candidate Proposal | [S54 admission](../proposals/m3/script-toolchain-migration.md#s54-admission). |
-| Files And ABI Surface | Dispatcher ordering, ScrollHandler and entrance validators. |
+| Reference Baseline | bfe18e69. |
+| Candidate Proposal | [S55 admission](../proposals/m3/script-toolchain-migration.md#s55-admission). |
+| Files And ABI Surface | Vine setup and actor, coin allocation, score/HUD and power-up initialization and actor. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
 | Verification | Verify generated fixtures against the old tools and validate required recorder predicates. |
 | Expected Markers | Zero ROM scope and credit. Retained 1991/1992 nodes and 4260/4261 edges. |

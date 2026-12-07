@@ -413,7 +413,7 @@ native argument tests cover all six enemy slots and both block slots.
 Reproduce vine_setup_fixture.h cases 0..15 with one frame, warmup one, zero
 buttons, --fixture=t35-vine-setup=N and --vine-setup-snapshot. Repeat with
 PC coverage and without observation. Build vine_setup_snapshot_check.c with
-game/vine.c for both widths, then run verify_vine_setup_snapshots.py against
+game/vine.c for both widths, then run `node test/app-mario/core/verify_collectible_snapshots.js vine-setup` against
 the contained batch and owner ROM. No ROM-derived fixture is tracked.
 
 Focused tests pass 12,288 combinations per width, checking the complete
