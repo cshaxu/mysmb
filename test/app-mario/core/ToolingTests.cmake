@@ -9,7 +9,7 @@ add_test(NAME mysmb.title-codegen
          COMMAND "${CMAKE_COMMAND}" -DResource=Title
                  -P "${CMAKE_SOURCE_DIR}/test/app-mario/core/test_mario_resource_codegen.cmake")
 add_test(NAME mysmb.platform-purity
-         COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/test/app-mario/kvm/app/test_platform_purity.py)
+         COMMAND "${CMAKE_COMMAND}" -P "${CMAKE_SOURCE_DIR}/test/app-mario/kvm/app/test_platform_purity.cmake")
 add_test(NAME mysmb.static-analysis
          COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/test/app-mario/core/test_smb_static_analysis.py)
 add_test(NAME mysmb.listing-layout

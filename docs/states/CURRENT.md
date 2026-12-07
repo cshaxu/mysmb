@@ -1,23 +1,23 @@
 # Project Status
 
-## M3 T48 S23 Packet
+## M3 T48 S24 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T48 S23, implementation closed. |
+| Identifier Mode | Continuation M3 T48 S24, implementation closed. |
 | Admission And Approval | Owner directly commissions repository-wide script cleanup and migration. |
-| Objective | Retire the superseded reset code generator and its self-test. |
+| Objective | Migrate Mario platform purity and exact-scope CTest orchestration to CMake. |
 | Non-goals | Preserve live tests, manual operating tools and applicable ROM evidence. |
-| Reference Baseline | bc6c7ef7. |
-| Candidate Proposal | [S23 admission](../proposals/m3/script-toolchain-migration.md#s23-admission). |
-| Files And ABI Surface | M1 reset prototype, its unconsumed CMake outputs and self-test only. |
+| Reference Baseline | acab4879. |
+| Candidate Proposal | [S24 admission](../proposals/m3/script-toolchain-migration.md#s24-admission). |
+| Files And ABI Surface | One registered architecture check and one exact-scope operational command. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
-| Verification | Confirm no generated reset consumer and run current boot/title tests at both widths. |
+| Verification | Compare synthetic architecture defects, both width gates and exact-scope build/run receipts. |
 | Expected Markers | Zero ROM scope and credit. Retained 1991/1992 nodes and 4260/4261 edges. |
-| Asset Needs | Current boot C sources and existing local executable fixture inputs. |
+| Asset Needs | Production source paths for static checks and neutral test outputs below build. |
 | Reporting Requirements | State each removed script, evidence of retirement, and exact remaining count. |
 | Stop Conditions | A live consumer or unique reproducible contract lacks a successor. |
-| Exit Criteria | Retire only the disconnected prototype while preserving current boot and title comparisons. |
+| Exit Criteria | Preserve owner checks, exact CTest selections, explicit build targets and bounded logs. |
 | Original Owner Request | Audit every PowerShell and Python script. Delete obsolete scripts first. For retained scripts prefer CMD, then CMake, then JavaScript. |
 | Similar-Issue Sweep | All tracked PowerShell and Python, CMake commands, imports, and current documentation. |
 

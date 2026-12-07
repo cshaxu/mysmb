@@ -586,3 +586,26 @@ The boot/NMI boundary and title demo smoke tests both built and passed
 on x86 and x64, with the deleted probe absent from the graph. No
 product or ROM credit. Remaining original baseline: 104 Python
 scripts, plus one transitional reader.
+
+## S24 admission
+
+Migrate the Mario source boundary gate and exact-scope CTest
+wrapper to CMake. Retain the existing test name, every source check
+and the scope verification before compile and execution. Exercise
+the live project and controlled negative inputs. Zero ROM scope.
+
+### S24 P1 closure
+
+The registered Mario platform gate and exact-scope CTest runner now
+use CMake. Run `tools/Run-ScopedTests.cmake` with -DBuildTree,
+-DOutputDirectory and -DTests as a semicolon-separated list. Optional
+Targets, Jobs and Timeout retain the previously admitted bounds.
+Historical evidence names the original script used at the time.
+Elapsed times now report whole seconds.
+
+The platform gate rejected all 11 controlled defects rejected by
+the previous gate. The new runner found the same exact tests and
+native target as the old tool at x64, and the selection passed at
+both x86 and x64. Five invalid scope/budget requests stopped before
+CTest. No EXE publication or ROM credit. Remaining original baseline:
+102 Python files, plus one transitional reader.
