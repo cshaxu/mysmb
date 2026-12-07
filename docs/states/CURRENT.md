@@ -1,16 +1,16 @@
 # Project Status
 
-## M3 T48 S48 Packet
+## M3 T48 S49 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Continuation M3 T48 S48, implementation closed. |
+| Identifier Mode | Continuation M3 T48 S49, implementation closed. |
 | Admission And Approval | Owner directly commissions repository-wide script cleanup and migration. |
-| Objective | Migrate horizontal, vertical and gravity snapshot verifiers. |
+| Objective | Migrate the six-product packaging test and prevent cross-build test lock contention. |
 | Non-goals | Preserve live tests, manual operating tools and applicable ROM evidence. |
-| Reference Baseline | ddd2c606. |
-| Candidate Proposal | [S48 admission](../proposals/m3/script-toolchain-migration.md#s48-admission). |
-| Files And ABI Surface | Three world-coordinate verifiers, shared snapshot I/O and historical usage. |
+| Reference Baseline | 49c71b62. |
+| Candidate Proposal | [S49 admission](../proposals/m3/script-toolchain-migration.md#s49-admission). |
+| Files And ABI Surface | Mario packaging CTest, synthetic header writer and Windows file-sharing test helper. |
 | Applicable Rules | Execution, architecture, coding and documentation rules. |
 | Verification | Verify generated fixtures against the old tools and validate required recorder predicates. |
 | Expected Markers | Zero ROM scope and credit. Retained 1991/1992 nodes and 4260/4261 edges. |

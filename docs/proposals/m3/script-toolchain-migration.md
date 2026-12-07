@@ -1144,3 +1144,25 @@ the prior vertical cohort used by gravity. All three rejected a shortened
 record and the vertical report retained nonzero diagnostics. The supplied
 listing for this test was synthetic. No configured test, product or ROM
 credit changed. Remaining baseline: 27 Python scripts.
+
+## S49 admission
+
+Use CMake as the CTest entry and serialize synthetic packaging tests across
+build trees. Node writes binary fixtures containing NULs; a native Windows
+test helper holds the actual file-share restriction through rollback.
+Retain all success and rejection cases and the production publisher. Zero ROM scope.
+
+### S49 P1 closure
+
+The six-product packaging CTest is now coordinated by CMake. Node
+constructs synthetic headers and receipt files and drives the positive and
+negative cases. A test-only Windows helper holds a real sharing restriction
+through the production packager invocation. The test verifies that an
+attempt to replace the sixth artifact rolls back all previous replacements.
+A test lock coordinates independent CTest build trees so they do not
+compete with each other for the publisher lock.
+
+The x86 and x64 test-only helpers built with the existing toolchain and
+both packaging suites passed when launched together. The production
+packager and product outputs were not changed. Remaining baseline:
+26 Python scripts.
