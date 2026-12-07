@@ -81,3 +81,12 @@ Its --expect-span-rejection option demonstrates the old16-row limit using the
 old product object: the first17-row test must be rejected. Run the fixed object
 without that option; all valid and invalid decisions must pass. The executable
 is named SPAN.EXE to avoid DOSBox's internal COPY command name.
+
+
+## DOSBox input and snapshot receipts
+
+`tools/Invoke-DosBoxIoProbe.cmake` uses
+`node tools/VerifyDosBoxReceipt.js <route> <build-directory>` for Play, Text
+and Snapshot. Node.js 22.2 or newer provides the saved-state CRC check.
+ColdInput is a separate manual receipt for the historic 640x400 title
+route. Each receipt describes only its observed behavior.

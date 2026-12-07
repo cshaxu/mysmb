@@ -609,3 +609,26 @@ native target as the old tool at x64, and the selection passed at
 both x86 and x64. Five invalid scope/budget requests stopped before
 CTest. No EXE publication or ROM credit. Remaining original baseline:
 102 Python files, plus one transitional reader.
+
+## S25 admission
+
+Consolidate play, text, snapshot and the earlier independent cold-input
+receipts in a JavaScript command with shared BMP and snapshot parsing.
+Use local S18 receipts and generated neutral inputs for parity and
+rejection tests. Captures remain below build and are never published.
+Cold-input observation is distinct from pause or load equivalence. Zero ROM scope.
+
+### S25 P1 closure
+
+One Node.js DOSBox receipt command replaces the four Python
+entry points. It shares bounded bitmap and snapshot validation,
+preserves each receipt schema, and is invoked directly by the
+CMake probe. The CRC service requires Node.js 22.2 or newer.
+
+Six previous positive cases matched exactly, including both snapshot
+variants and a synthetic historical cold-input frame. Both versions
+rejected a seeded cold-input claim, truncation, bad CRC, an unstable
+pause and an exceeded capture budget. A fresh DOSBox run passed the
+text route through the new CMake-to-Node call. No product change or
+ROM credit. Remaining baseline: 98 Python files and one transitional
+reader.
