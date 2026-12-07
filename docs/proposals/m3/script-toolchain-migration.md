@@ -1081,3 +1081,24 @@ All JSON reports matched and four inconsistent recorder snapshots were
 rejected. This verifies migrated tools without historical replay input.
 No product, configured test or ROM conformance credit changed.
 Remaining baseline: 38 Python scripts.
+
+## S46 admission
+
+Migrate control, transition, modes and end-level traces. Reuse the snapshot
+owner and native compare harness. Retain exact branch counts, source table
+threshold checks and the original boundaries of child substitution. Zero ROM scope.
+
+### S46 P1 closure
+
+Control, transition, modes and end-level share
+`node test/app-mario/core/player/verify_player_state_snapshots.js` with
+those mode names and the same build-directory and ROM arguments.
+The common verifier retains the exact branch counts and per-width
+caller and actual results. End level still skips the inline data table
+when decoding and checks all sixteen hidden 1-Up threshold inputs.
+
+All 129 synthetic cases agreed on reports with actual failures retained.
+Four corrupt observed snapshots were rejected by both tools. The
+fixtures cover the migrated verifier contract; the historical game
+recordings were unavailable. No configured test, product or ROM credit
+changed. Remaining baseline: 34 Python scripts.

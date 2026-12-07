@@ -178,7 +178,7 @@ stack, records each immediate child's entry and return, and never mutates
 execution. All fifty frame records equal both coverage-only and completely
 unobserved runs. Raw evidence is 2,872,371 bytes under the 4 MB cap.
 
-The [reproducible verifier](../../test/verify_player_control_snapshots.py)
+The [reproducible verifier](../../test/app-mario/core/player/verify_player_state_snapshots.js) (mode `control`)
 decodes every instruction in `$b0e9-$b1c6`, checks both outcomes of all 23
 conditional branches and confirms all thirteen admitted entry labels execute.
 Fifty [caller-boundary checks](../../test/player_control_caller_check.c)
@@ -324,7 +324,7 @@ or whole-game equivalence is claimed by this boundary proof.
 Reproduce the original observation using the reference recorder's
 `--fixture=t32-transition=N` for N=0..27, `--transition-snapshot` and
 `--control-children`, followed by the
-[verification harness](../../test/verify_player_transition_snapshots.py).
+[verification harness](../../test/app-mario/core/player/verify_player_state_snapshots.js) (mode `transition`).
 Owner ROM, original traces, fixtures and generated data stay below ignored
 build outputs and are not committed. Tests contain neutral harness logic.
 
@@ -444,7 +444,7 @@ No child credit or complete gameplay claim follows from scoped caller proof.
 
 Reproduce with reference `--fixture=t32-modes=N` for N=0..21,
 `--modes-snapshot` and `--control-children`, then the
-[verification harness](../../test/verify_player_modes_snapshots.py).
+[verification harness](../../test/app-mario/core/player/verify_player_state_snapshots.js) (mode `modes`).
 Original material, recorded RAM/frames and generated data remain local ignored
 outputs. Only project-owned harnesses and neutral conclusions are tracked.
 
@@ -566,7 +566,7 @@ caller equivalence, not complete flagpole motion or playable end-level proof.
 
 Reproduce using reference `--fixture=t32-end-level=N`, N=0..28, with
 `--end-level-snapshot`, `--control-children` and the
-[verification harness](../../test/verify_player_end_level_snapshots.py).
+[verification harness](../../test/app-mario/core/player/verify_player_state_snapshots.js) (mode `end-level`).
 Fixtures read threshold inputs from the owner ROM without changing executed
 code, PC or stack. Raw traces/data and generated assets stay ignored/local.
 
