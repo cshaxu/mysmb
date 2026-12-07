@@ -1,23 +1,23 @@
 # Project Status
 
-## M3 T48 S61 Packet
+## M3 T48 S62 Packet
 
 | Field | Required record |
 | --- | --- |
-| Identifier Mode | Corrective M3 T48 S61, implementation closed. |
+| Identifier Mode | Continuation M3 T48 S62, implementation closed. |
 | Admission And Approval | Owner reopens T48 and approves three consecutive S tasks. |
-| Objective | Reconcile all 46 MyNES C probes and prove the test fixture boundary. |
+| Objective | Move native probes to their test owner and migrate the common controlled-record group to an independent JavaScript command. |
 | Non-goals | Preserve product code and existing ROM certification scope. |
-| Reference Baseline | f53524fa. |
-| Candidate Proposal | [S61 admission](../history/M3-T48-script-toolchain-migration.md#s61-admission). |
+| Reference Baseline | f9c1f05c. |
+| Candidate Proposal | [S62 admission](../history/M3-T48-script-toolchain-migration.md#s62-admission). |
 | Files And ABI Surface | Reference recorder sources, CMake project, reference usage records. |
 | Applicable Rules | Execution, architecture, coding, documentation and source policy. |
-| Verification | Audit references and formats; build and exercise one default and one optional reference target. |
+| Verification | Build the full optional roster and compare unchanged default records and migrated binary records against the local reference baseline. |
 | Expected Markers | No new game logic or ROM conformance credit. |
 | Asset Needs | Read-only sibling NXVM/MyNES MIT-licensed source at e8106c056, exported below ignored build for fixture comparison. Owner-supplied Nintendo ROM is nonredistributable and may be used locally below build for focused recorder parity only. No upstream code or protected data enters Git. |
 | Reporting Requirements | Give each probe an explicit disposition and give test scope and remaining count. |
 | Stop Conditions | Evidence lineage, observable behavior or native-reference ABI is lost. |
-| Exit Criteria | Inventory reconciled and default/custom reference target boundary tested. |
+| Exit Criteria | Tools has no C sources; every independently auditable route remains invocable and the migrated formats have byte parity. |
 | Original Owner Request | Follow win16style and move C tooling to CMD, CMake or JavaScript where equivalent. |
 | Similar-Issue Sweep | All 46 tools C sources, project and optional entry points, documented and recorded evidence. |
 

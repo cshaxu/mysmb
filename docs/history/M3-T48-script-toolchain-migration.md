@@ -1637,3 +1637,30 @@ probe. Both rejected missing arguments with status 64. With the local ROM
 they produced a 4,421-byte frame record and four 4,112-byte EnemyJump
 records plus their header. These are migration baselines, with zero ROM
 conformance credit.
+
+## S62 admission
+
+Move the three default and remaining optional reference fixtures under the
+Mario core test owner. Keep the standalone CMake configure entry and custom
+target support. Replace the compatible same-shape recorders, including EnemyJump,
+EnemyLanding and FireballBGCollision, with declarative JavaScript cases and
+one machine-execution fixture. The existing PlayerEnemyDiff default joins
+this group and takes the script entry instead of a standalone executable.
+Compare default and grouped outputs with the prior commands using the same
+local MyNES and ROM. Leave trace-specific native observers with their tests.
+
+### S62 P1 closure
+
+No C sources remain under tools. Forty original native fixtures and their
+two headers moved under the Mario core tests. Six record encoders and their
+case setup share one JavaScript command and one bounded native runner. All
+27 cases matched their former output byte for byte, including headers and
+both full RAM blocks. Missing arguments, short requests and missing ROMs
+were rejected. The all-fixture compile and the custom target passed; the
+custom terrain probe ran 12,288 cases. One MSFR frame matched the baseline.
+
+KillEnemyAboveBlock returned 66 both before and after relocation and wrote
+identical partial evidence, so it retains its original C fixture. This
+change does not certify that route under the selected MyNES/ROM inputs.
+Historical command names remain in the original evidence. No game code,
+product publication or ROM conformance credit changed.

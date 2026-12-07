@@ -63,7 +63,7 @@ not valid M2 gameplay output and cannot satisfy the snapshot contract.
 
 ## T9 Remaining Work
 
-1. Use `tools/reference_frame_recorder.c` through the isolated
+1. Use `test/app-mario/core/reference/reference_frame_recorder.c` through the isolated
    `mysmb_reference_frame_recorder` target from `tools/reference-build` to
    record reference frames at
    ROM `$8181`, immediately before the NMI `RTI`. Its `MSFR` v1 raw record is

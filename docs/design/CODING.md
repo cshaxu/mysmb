@@ -42,6 +42,14 @@ for the owned Console and DPI checks. A resource-free Mario build can
 open a window but cannot author the text scene used in these probes.
 `mine_win32_host_integration` exercises the corresponding Mine routes.
 
+Reference-only MyNES fixtures live in `test/app-mario/core/reference`.
+Configure `tools/reference-build` with the documented local MyNES driver
+revision. `BuildAllReferenceFixtures=ON` compiles every in-tree native
+route. `ProbeSource` still permits a custom fixture. Use
+`tools/Record-ReferenceCases.js` for the six controlled record routes
+listed by its usage output. Pass the `mysmb_reference_machine_runner`
+executable, an explicit ROM input and a destination below ignored `build/`.
+
 Shared fixtures are built by their library CMake owner and live in matching
 `test/lib` directories. The cross-library dependency gate is
 `test/lib/test_dependency_purity.cmake`; Mario's separate gate covers app/core/PPU
